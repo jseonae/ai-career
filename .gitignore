@@ -1,0 +1,35 @@
+# ── 운영체제·편집기 ─────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+.idea/
+
+# ── 비밀 정보 (공개 저장소) ──────────────────
+.env
+.env.*
+*.pem
+*.key
+secrets/
+credentials*
+
+# ── 발주처 문서·내부 자료 (올리지 않음) ─────
+_private/
+_docs-private/
+*.hwp
+*.hwpx
+*.xlsx
+*.pptx
+*.pdf
+
+# ── 디자인 원본·임시 파일 ───────────────────
+*.fig
+*.psd
+*.ai
+_temp/
+_backup/
+
+# ── 빌드·패키지 ─────────────────────────────
+node_modules/
+dist/

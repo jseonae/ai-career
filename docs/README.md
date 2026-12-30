@@ -1,0 +1,210 @@
+# ai-career
+
+충청남도교육청 인공지능직업교육센터 진로탐색 온라인 서비스(AI진로탐색 온라인서비스, 26-010) 사용자 화면 퍼블리싱 저장소입니다.
+
+- 디자인: Figma 「26_010 인공지능직업체험 WRDS」
+- 화면 목록·진행 현황: 업무진행현황표(구글시트, 「업무진행현황표」 탭) · 폴더 설명: 같은 시트 「디렉토리구조」 탭
+- 작업: UIUX디자인부
+
+> 공개 저장소입니다. 발주처 문서(제안요청서·화면설계서 원본·업무진행현황표), 사내 서버 주소, 계정·비밀번호·API 키, 발주처 제공 원본 리소스는 올리지 않습니다.
+
+---
+
+## 한눈에 보기
+
+이 저장소는 **두 덩어리**로 나뉘고, 둘 다 26-003 특수교육원(nise.go.kr/sedata) 개발 서버와 경로가 똑같습니다. 테마 이름만 이 사업 이름(`krds-career`, 26-003은 `krds-sedis`)입니다.
+
+| 폴더 | 무엇 | 서버로 가는 방식 | 작성 |
+|---|---|---|---|
+| `vendor/krds/` | KRDS 공식 원본 | **폴더째 그대로 복사** | 외부(수정 금지) |
+| `public-ui/themes/krds-career/pub/` | 퍼블리싱 CSS · JS · 이미지 · **HTML** | **폴더째 그대로 복사** | UIUX디자인부 |
+
+퍼블리싱 HTML은 26-003 작업 서버처럼 `pub/kr/html/` 안에 둡니다(26-003: `pub/kr/html/guide/…`). 서버에도 같은 자리에 올라가고, 개발팀은 이 HTML을 보고 CMS 템플릿 · 콘텐츠로 옮깁니다.
+
+## 폴더 구조
+
+```
+ai-career/
+├─ vendor/krds/                            ① KRDS 공식 원본 (krds-uiux 1.1.0) — 수정 금지
+│  ├─ css/ token · component · common · plugin
+│  ├─ js/  component · plugin
+│  ├─ fonts/
+│  └─ img/component/ icon · favicon
+│
+├─ public-ui/themes/krds-career/pub/       ② 퍼블리싱 결과물
+│  ├─ _common/resources/                   사이트 공통
+│  │  ├─ css/ krds-base.css · krds-custom.css
+│  │  ├─ js/  krds-base.js · krds-display.js · krds-custom.js
+│  │  ├─ font/                             KRDS 외 글꼴
+│  │  └─ img/ common · ico · logo · sns
+│  └─ kr/                                  프로젝트 전용
+│     ├─ css/                              main.css, event-mbti.css …
+│     ├─ js/                               main.js …
+│     ├─ img/ main …
+│     ├─ video/
+│     └─ html/                             퍼블리싱 HTML
+│        ├─ index.html                     메인 화면
+│        ├─ sub-layout.html                서브레이아웃 — 새 서브 화면은 복사해서 시작
+│        ├─ _inc/
+│        │  ├─ header.html                 공통 머리(헤더 · 전체메뉴 · 설정 창) → 서버 chrome.html
+│        │  ├─ footer.html                 공통 푸터                           → 서버 chrome.html
+│        │  ├─ include.js                  머리 · 푸터를 화면에 붙이는 확인용 스크립트
+│        │  └─ page-top.html               페이지 타이틀 공통 마크업 견본 (타입별 모양은 CSS)
+│        ├─ sub01/                         1차 메뉴: 진로 진단
+│        ├─ sub02/                         1차 메뉴: 직업 알아보기
+│        ├─ sub03/                         1차 메뉴: 진학 정보
+│        ├─ sub04/                         1차 메뉴: 참여·소식 (공지사항 = 게시판 기준 화면)
+│        ├─ sub05/                         1차 메뉴: 센터 소개
+│        ├─ event/                         이벤트 페이지 (MBTI · 타로, 메뉴 밖 · 별도 스타일)
+│        └─ sitemap/                       메뉴 밖 화면 (사이트맵 · 개인정보처리방침 등 푸터 링크)
+│
+└─ docs/                                   문서 (md 파일은 모두 여기)
+   ├─ README.md                            이 문서 — 폴더 구조 · 규칙 · 작업 기록
+   └─ UI-PROJECT.md                        프로젝트 특이사항 · 원본 수정 기록
+```
+
+### 이 저장소에 두지 않는 것 (CMS · 개발팀 몫)
+
+서버에는 있지만 퍼블리싱에는 필요 없는 파일입니다. 개발팀이 퍼블리싱 결과를 보고 만들거나 누리지음 CMS가 이미 가지고 있습니다.
+
+| 파일 | 하는 일 | 퍼블리싱에서는 |
+|---|---|---|
+| `public-ui/themes/krds-career/theme.css` · `theme.js` | CMS 마크업 · 데이터를 퍼블리싱 모양에 맞추는 보정 | 만들지 않음 |
+| `home-stats.js` | 메인 통계 숫자를 실제 데이터로 채움 | 숫자는 고정값으로 넣음 |
+| `public-ui/menu-popup.js` | 전체메뉴를 CMS 메뉴 데이터로 그림 | 메뉴는 고정 마크업 |
+| `public-ui/page-feedback.js` | 만족도 조사 | 모양이 필요하면 마크업만 |
+| `public-ui/board-skin.*` · `cms-public.css` | CMS 게시판 · 공통 화면 기본 스타일 | 게시판 모양은 개발팀과 맞춤 |
+| `templates/` (`chrome.html`, `preview.html`, `board-*.html` …) | 서버가 HTML을 조립하는 틀 | `pub/kr/html/`을 보고 개발팀이 옮김 |
+| 기능 앱(26-003의 `sedis/assets/` 같은 폴더), `vendor/echarts` 등 | 통계 · 차트 등 기능 동작 | 만들지 않음 |
+
+---
+
+## 퍼블리싱 HTML이 서버로 가는 길
+
+서버(누리지음 CMS)는 화면마다 HTML 파일을 두지 않습니다. **화면 종류별 틀 몇 개 + 공통 조각 하나**에 데이터를 채워 화면을 만듭니다.
+
+| 우리가 만드는 것 (`pub/kr/html/`) | 서버에서 들어가는 곳 (CMS 템플릿) |
+|---|---|
+| `_inc/header.html` · `_inc/footer.html` | `fragments/chrome.html` (모든 화면 공통) |
+| 메인 화면 | `pages/preview.html` (메인) |
+| 서브 화면의 `content:start` ~ `content:end` 사이 (페이지 타이틀 포함) | `pages/preview.html` 본문 자리 — CMS 콘텐츠 또는 기능 화면 |
+| 공지사항 목록 · 상세 (`sub04_01`, `sub04_01_view`) | `pages/board-list.html` · `board-post.html` |
+
+그래서 퍼블리싱 HTML은 **개발팀이 나누기 쉽게** 아래 규칙으로 만듭니다.
+
+## 작성 규칙
+
+1. **새 서브 화면은 서브레이아웃(`sub-layout.html`)을 복사해서 시작합니다.** CSS · JS 불러오는 순서와 페이지 타이틀 · 본문 자리가 이미 들어 있습니다.
+2. **머리 · 푸터는 `_inc/` 파일 하나만 고칩니다.** 화면마다 복사하지 않습니다.
+3. **본문은 `<!-- content:start -->` ~ `<!-- content:end -->` 사이에만 씁니다.**
+4. **데이터로 채울 자리는 주석으로 표시합니다.** 예) `<!-- data: 공지사항 최근 3건 -->`
+5. **경로는 루트 절대경로로 씁니다.** `/vendor/…`, `/public-ui/…` — 개발팀은 `@{/…}`로 감싸기만 하면 됩니다.
+6. **스타일 · 스크립트는 파일에만 씁니다.** 화면 안 `<style>` · 인라인 `style=""` · `<script>` 코드는 쓰지 않습니다.
+7. **게시판은 공지사항 목록 · 상세(`sub04/sub04_01`, `sub04_01_view`) 한 쌍을 기준으로 만듭니다.** 26-003 게시판 마크업을 유지하고, 다른 게시판도 같은 틀을 씁니다.
+8. **화면 ID를 맨 위 주석에 적습니다.** 화면 이름 · 서버 틀(preview / board)도 같이 적습니다.
+9. **페이지 타이틀은 공통 마크업 하나로 쓰고, 디자인은 CSS로 나눕니다.** 개발팀은 타이틀을 템플릿 조각으로 만들어 CMS 메뉴 데이터(메뉴 이름 · 설명 등)를 채웁니다. 그래서 모든 화면이 `_inc/page-top.html`의 같은 구조를 복사해 `content:start` 바로 아래에 두고 문구만 바꿉니다. 타입은 수정자 클래스(`cm-page-top--emphasis` / `--emphasis2` / `--basic`) 하나로 구분하고, 모양 차이는 `krds-custom.css`에서만 처리합니다. 타입 전용 래퍼를 만들거나 화면마다 구조를 바꾸지 않습니다. 브라우저 탭 제목(`<title>`)은 서버가 메뉴 이름으로 만듭니다.
+
+### 파일 이름 — 메뉴 뎁스 구조
+
+화면 HTML은 **1차 메뉴 폴더(`sub01`~`sub05`) 안에 메뉴 번호로** 짓습니다. 번호는 실제 메뉴 순서(사이트맵)를 따르고, 화면 ID(업무진행현황표)는 파일 맨 위 주석에 적습니다.
+
+- 2차 메뉴가 화면 하나면 `sub01_04.html`, 3차까지 있으면 `sub01_01_01.html`
+- 게시판 상세 · 하위 화면은 뒤에 붙임: `sub04_01_view.html`, 같은 화면의 상태는 `sub03_01_01_list.html`처럼
+- 경로는 모두 `pub/kr/html/` 아래 — 예) `pub/kr/html/sub01/sub01_01_01.html`
+- 메뉴 밖 화면: 이벤트 `event/mbti_01.html`, 푸터 링크 `sitemap/privacy.html`
+- CSS · JS: 영문 소문자와 하이픈만. 프로젝트 전용 파일은 메뉴 번호나 화면 이름으로 — 예) `kr/css/sub03.css`, `kr/css/event-tarot.css`
+
+| 폴더 · 파일 | 메뉴 | 화면 ID |
+|---|---|---|
+| **sub01/** | **진로 진단** | |
+| sub01_01_01 · _02 · _03 | 학생 진단 — 기본 정보 입력 · 직업흥미 진단 · 결과지 | U-01-01-01 · 02 · 03 |
+| sub01_02_01 · _02 · _03 | 학부모 진단 — 기본 정보 입력 · 자녀 관찰 진단 · 결과지 | U-01-02-01 · 01Q · 02 |
+| sub01_03_01 · _02 | 홍보관 체험 결과 — 결과 연계 · 결과지 | U-01-03-01 · 02 |
+| sub01_04 | 진단 이용 안내 | U-01-04-01 |
+| **sub02/** | **직업 알아보기** | |
+| sub02_01_01 · _02 | 직업 소개 — 직업 목록 · 직업 상세 | U-02-01-01 · 02 |
+| sub02_02 | 흥미 유형별 직업 | U-02-02-01 |
+| sub02_03 | 이달의 직업 | U-02-04-01 |
+| **sub03/** | **진학 정보** | |
+| sub03_01_01 (+ `_list`) | 직업계고 찾기 — 학교 목록 (충남 지도 / 지역 학교 목록 상태) | U-03-01-01 |
+| sub03_01_02 | 직업계고 찾기 — 학교 비교 (학교 변경 창 포함) | U-03-01-05 |
+| sub03_01_view_01 ~ _06 | 학교 상세 — 학교 소개 · 학과·교육과정 · 입학 정보 · 홍보영상 · 시설 탐방 · 위치·통학 | U-COM-01-T01 ~ T06 |
+| sub03_02_01 · _02 | 관심 학과 찾기 — 학과 목록 · 학과 상세 | U-03-02-01 · 02 |
+| sub03_03_01 · _02 | 지도로 학교 찾기 — 학교 지도 · 통학 정보 | U-03-03-01 · 02 |
+| sub03_04_01 · _02 | 미리 가보는 학교 — 홍보영상 목록 · 시설 탐방 목록 | U-03-05-01 · 02 |
+| **sub04/** | **참여·소식** | |
+| sub04_01 · sub04_01_view | 공지사항 — 목록 · 상세 (**게시판 기준 화면**, 26-003 게시판 마크업 유지) | U-04-03-01 · 02 |
+| sub04_02 | 자주 묻는 질문 | U-04-04-01 |
+| **sub05/** | **센터 소개** | |
+| sub05_01 | 기관 소개 | U-04-05-01 |
+| sub05_02 | 홍보관 체험 안내 | U-04-05-02 |
+| **event/** | **이벤트 (메뉴 밖)** | |
+| mbti_01 · _02 · _03 | MBTI 직업 탐색 — 인트로 · 문항 · 결과 | U-04-01-01 · 01Q · 02 |
+| tarot_01 · _02 | 진로 행운 타로 — 카드 선택 · 결과 | U-04-02-01 · 02 |
+| **sitemap/** | **메뉴 밖** | |
+| privacy | 개인정보처리방침 | U-90-03 |
+
+- 화면 ID와 메뉴 번호가 다른 곳(이달의 직업 U-02-04 → `sub02_03`, 미리 가보는 학교 U-03-05 → `sub03_04`, 센터 소개 U-04-05 → `sub05`)은 메뉴 순서를 따랐습니다.
+- AI 진로 도우미(U-90-01)는 학생 진단 화면 안의 플로팅 요소라 별도 파일 없이 해당 화면에 넣습니다. 모달(영상 · 사진 보기, 결과 QR)은 스타일가이드 모달로 처리해 파일을 만들지 않습니다.
+
+### CSS · JS 불러오는 순서
+
+| 순서 | 파일 | 위치 |
+|---|---|---|
+| 1 | `/vendor/krds/css/plugin/swiper-bundle.min.css` (슬라이드 쓸 때만) | head |
+| 2 | `/vendor/krds/css/component/output.css` | head |
+| 3 | `…/pub/_common/resources/css/krds-base.css` | head |
+| – | (서버) `theme.css` — 개발팀 | head |
+| 4 | `…/pub/_common/resources/css/krds-custom.css` | head |
+| 5 | `…/pub/kr/css/(프로젝트 전용).css` | head |
+| 6 | `…/pub/_common/resources/js/krds-display.js` | head |
+| 7 | `/vendor/krds/js/plugin/swiper-bundle.min.js` (슬라이드 쓸 때만) | body 끝 |
+| 8 | `/vendor/krds/js/component/ui-script.js` | body 끝 |
+| 9 | `…/pub/_common/resources/js/krds-custom.js` | body 끝 |
+| 10 | `…/pub/_common/resources/js/krds-base.js` | body 끝 |
+| – | (서버) `theme.js` · `menu-popup.js` — 개발팀 | body 끝 |
+| 11 | `…/pub/kr/js/(프로젝트 전용).js` | body 끝 |
+
+`…`는 `/public-ui/themes/krds-career`입니다. 26-003 실서버와 같은 순서입니다.
+
+### 어디에 쓸지 판단하는 순서
+
+1. 이미 있는 공통 스타일 · 컴포넌트로 되는지 먼저 확인 → `_common/resources/css/krds-custom.css`
+2. KRDS 모양을 바꿔야 하면 `vendor/krds/`는 두고 `krds-custom.css`에서 덮어쓰기
+3. 모든 화면 공통 마크업(머리 · 푸터 · 설정 창) → `pub/kr/html/_inc/`
+4. 프로젝트 전용 스타일 · 동작 → `kr/css/`, `kr/js/`
+5. 이벤트 페이지는 사이트 스타일과 섞지 않고 `kr/css/event-*.css`
+6. `vendor/krds/`나 `krds-base.*`를 꼭 고쳐야 하면 멈추고 확인한 뒤, 고친 내용을 `docs/UI-PROJECT.md`에 기록
+
+---
+
+## 로컬에서 확인하기
+
+저장소 폴더 **맨 위**에서 간단한 서버를 띄웁니다. 맨 위에서 띄워야 `/vendor/…`, `/public-ui/…` 경로가 서버와 같아집니다.
+
+```bash
+python3 -m http.server 8000
+```
+
+브라우저에서 `http://127.0.0.1:8000/public-ui/themes/krds-career/pub/kr/html/` (메인)을 엽니다. 파일을 더블클릭해서 열면 머리 · 푸터가 붙지 않습니다.
+
+---
+
+## 브랜치
+
+| 브랜치 | 용도 |
+|---|---|
+| `main` | 확인을 마친 결과물. 개발팀 전달 기준 |
+| `design/이름` | 각자 작업 브랜치. 예) `design/jseonae` |
+
+작업 브랜치에서 작업하고, 확인이 끝나면 `main`으로 합칩니다(PR).
+
+---
+
+## 작업 기록
+
+PR을 올리거나 `main`에 합칠 때마다 아래에 한 줄씩 남깁니다. 작업 폴더별로 무엇이 바뀌었는지 적습니다.
+
+| 날짜 | 작업자 | 화면·폴더 | 변경 내용 |
+|---|---|---|---|
+| 2026-12-30 | UIUX디자인부 | 전체 | 저장소 초기 세팅 — 26-003 특수교육원 개발 서버 구조(`vendor/krds/`, `public-ui/themes/krds-career/pub/`, 퍼블리싱 HTML `pub/kr/html/`), KRDS 원본(krds-uiux 1.1.0), KRDS 기본 보정 파일(26-003), 서브레이아웃 · 공통 조각, 문서(`docs/`) |

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI진로탐색 온라인서비스</title>
+  <!--
+    화면 ID : MAIN
+    화면 이름 : 메인
+    서버 틀 : preview(메인)
+    경로는 루트 절대경로(/vendor/…, /public-ui/…)로 씁니다. 개발팀은 @{/…} 로 감싸기만 하면 됩니다.
+  -->
+
+  <!-- ① KRDS -->
+  <link rel="stylesheet" href="/vendor/krds/css/plugin/swiper-bundle.min.css"><!-- 슬라이드 쓸 때만 -->
+  <link rel="stylesheet" href="/vendor/krds/css/component/output.css">
+  <!-- ② 공통 -->
+  <link rel="stylesheet" href="/public-ui/themes/krds-career/pub/_common/resources/css/krds-base.css">
+  <!-- (서버) theme.css — 개발팀 -->
+  <link rel="stylesheet" href="/public-ui/themes/krds-career/pub/_common/resources/css/krds-custom.css">
+  <!-- ③ 프로젝트 전용 (있을 때만) -->
+  <link rel="stylesheet" href="/public-ui/themes/krds-career/pub/kr/css/main.css">
+
+  <script src="/public-ui/themes/krds-career/pub/_common/resources/js/krds-display.js"></script>
+</head>
+<body>
+  <div id="wrap">
+    <script src="/public-ui/themes/krds-career/pub/kr/html/_inc/include.js" data-inc="header"></script>
+
+    <main id="container">
+      <!-- content:start ─ 여기부터 본문. 서버에서는 CMS 콘텐츠 · 기능 화면으로 들어갑니다 -->
+
+      <!-- 페이지 타이틀 : 화면마다 직접 작성 (공통 조각으로 만들지 않음)
+           - 타입은 클래스로 구분 : cm-page-top--emphasis / --emphasis2 / --basic (디자인 확정 후 이름 확정)
+           - 서버 CMS 기본 상단 타이틀(.cm-page-top)은 이 화면에서 쓰지 않음 → 개발팀 확인 -->
+      <div class="cm-page-top cm-page-top--basic">
+        <div class="inner">
+          <div class="cm-page-title">
+            <h1 class="h-tit">페이지 타이틀</h1>
+            <p class="desc">페이지 설명</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- data: 데이터로 채울 자리는 이렇게 표시합니다. 예) data: 공지사항 최근 3건 -->
+
+      <!-- content:end -->
+    </main>
+
+    <script src="/public-ui/themes/krds-career/pub/kr/html/_inc/include.js" data-inc="footer"></script>
+  </div>
+
+  <!-- ① KRDS -->
+  <script src="/vendor/krds/js/plugin/swiper-bundle.min.js"></script><!-- 슬라이드 쓸 때만 -->
+  <script src="/vendor/krds/js/component/ui-script.js"></script>
+  <!-- ② 공통 -->
+  <script src="/public-ui/themes/krds-career/pub/_common/resources/js/krds-custom.js"></script>
+  <script src="/public-ui/themes/krds-career/pub/_common/resources/js/krds-base.js"></script>
+  <!-- (서버) theme.js · menu-popup.js — 개발팀 -->
+  <!-- ③ 프로젝트 전용 (있을 때만) -->
+  <script src="/public-ui/themes/krds-career/pub/kr/js/main.js"></script>
+</body>
+</html>

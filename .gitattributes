@@ -1,0 +1,5 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# KRDS 원본은 줄바꿈까지 그대로 보관
+vendor/** -text
