@@ -104,6 +104,7 @@ ai-career/
 7. **게시판은 공지사항 목록 · 상세(`sub04/sub04_01`, `sub04_01_view`) 한 쌍을 기준으로 만듭니다.** 26-003 게시판 마크업을 유지하고, 다른 게시판도 같은 틀을 씁니다.
 8. **화면 ID를 맨 위 주석에 적습니다.** 화면 이름 · 서버 틀(preview / board)도 같이 적습니다.
 9. **페이지 타이틀은 공통 마크업 하나(`kr/tmpl/cm-page-top.html`)로 씁니다.** 모든 서브 화면이 이 마크업을 복사해 `content:start` 바로 아래에 두고 문구 · 경로만 바꿉니다(개발팀은 템플릿 조각으로 만들어 CMS 메뉴 데이터로 채움). 클래스 이름 · 요소 순서는 화면마다 바꾸지 않고, 타입은 `.cm-page-top`에 수정자 클래스(`--basic` · `--emphasis` · `--h360` · `--title-hidden`)만 덧붙여 구분합니다. 모양은 `kr/css/common.css`에서 처리하고, 메뉴별 배경 이미지는 `style="--page-top-img:url(…)"` 변수 하나로 넘깁니다. 메인(index.html)에는 페이지 타이틀을 두지 않습니다.
+10. **`href="#"`는 쓰지 않습니다.** 갈 곳이 아직 없는 링크는 `href="javascript:void(0);"`로 두어 눌러도 아무 반응이 없게 하고, 주소가 정해지면 실제 경로로 바꿉니다. 페이지를 옮기지 않고 동작만 하는 것(열기 · 닫기 · 탭 등)은 `<a>` 대신 `<button type="button">`을 씁니다.
 
 ### 파일 이름 — 메뉴 뎁스 구조
 
@@ -224,3 +225,4 @@ PR을 올리거나 `main`에 합칠 때마다 아래에 한 줄씩 남깁니다.
 | 2026-12-30 | UIUX디자인부 | `kr/html/styleguide/styleguide.html` · `kr/css/styleguide.css` · `kr/img/styleguide/krds-icon/` · `kr/img/job/hero.png` · `krds-custom.css` | 스타일가이드 페이지 — `guide/components.html`을 `styleguide/styleguide.html`로 바꾸고 Figma 「프로젝트 스타일가이드」 20개 구역(컬러~배지)을 같은 순서 · 문구로 구현. 견본은 실제 CSS로 그리고 마우스 올림 · 누름은 견본 전용 클래스로 고정. KRDS 아이콘 157개 SVG 추가. krds-custom : 체크박스 일부 선택(indeterminate) 추가, 체크박스 small 선택 표시 오류 수정 |
 | 2026-12-30 | UIUX디자인부 | `kr/html/styleguide/styleguide.html` · `kr/css/styleguide.css` | 스타일가이드를 탭 6개(전체 · 기초 · 입력·선택 · 컴포넌트 · 레이아웃 · 프로젝트 에셋)로 묶음. 탭바는 위에 붙고 탭 아래 구역 목록으로 이동, 주소 끝(#form 등)에 탭 기억. 20개 구역 폭을 모두 같게(화면 폭 · 내용 1440, 1920 견본만 끝까지) 맞춤 |
 | 2026-12-30 | UIUX디자인부 | `krds-custom.css` · `kr/css/styleguide.css` | 버튼 tertiary navy를 Figma 변경안으로 수정(기본 흰 바탕 · 올림 navygray-10 · 누름 navygray-20 · 비활성 테두리 없음, 변수 button-navy-line-fill-hover/pressed 추가). 스타일가이드 구역 목록에 선택 상태(지금 보는 구역) 추가 |
+| 2026-12-30 | UIUX디자인부 | `kr/tmpl/*` · `kr/html/sub-layout.html` · `kr/html/styleguide/styleguide.html` · `docs/README.md` | `href="#"`를 모두 `href="javascript:void(0);"`로 바꿈(눌러도 위로 튀지 않게), 작업 규칙 10번 추가 |
