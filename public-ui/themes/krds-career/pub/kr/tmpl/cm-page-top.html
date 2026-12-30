@@ -5,9 +5,13 @@
      - 규칙
        1) 기존 클래스 이름 · 요소 순서는 26-003과 같게 둡니다. 디자인에 필요한 요소는 기존 요소 사이가 아닌 앞뒤 정해진 자리에 덧붙이고, 무엇을 넣는 자리인지 주석으로 적습니다.
           .cm-page-top > .inner > ( .cm-page-top-util > 브레드크럼 + .cm-btn-group ) + ( .cm-page-title > h1.h-tit + p.desc )
-       2) 디자인 타입은 .cm-page-top 에 수정자 클래스 하나만 덧붙여 구분합니다 : cm-page-top--emphasis / --emphasis2 / --basic
-          (이름은 디자인 확정 후 확정) — 모양 차이는 krds-custom.css 에서만 처리합니다.
-       3) p.desc 는 설명이 없는 메뉴에서는 요소째 뺍니다(서버도 값이 없으면 출력하지 않음).
+       2) 디자인 타입은 .cm-page-top 에 수정자 클래스만 덧붙여 구분합니다 — 모양은 kr/css/common.css
+            cm-page-top--basic      기본형 (흰 바탕)
+            cm-page-top--emphasis   강조형 (파란 바탕 · 높이 520 · 오른쪽 장식 그림)
+            + cm-page-top--h360        강조형 높이 360
+            + cm-page-top--title-hidden 제목 줄을 화면에서 숨김(화면낭독기는 읽음) — 그 자리에 .cm-page-top-cnt 소개 영역
+       3) (선택) 요소는 쓰지 않으면 요소째 뺍니다(서버도 값이 없으면 출력하지 않음).
+          이 사업에서 덧붙인 요소 : h1 안 .h-tit-sub(부제) · ol.cm-page-step(단계) · .cm-page-title-actions(버튼) · .cm-page-top-cnt(화면별 영역)
        4) 메뉴마다 다른 배경 이미지만 바뀌는 경우에는 요소를 늘리지 말고
           .cm-page-top 에 style="--page-top-img:url(…)" 변수 하나만 둡니다(데이터 자리). 위치 · 크기는 CSS에서.
      ========================================================================== -->
@@ -24,7 +28,7 @@
       <div class="cm-btn-group">
         <div class="krds-contextual-help bottom left cm-share">
           <div class="tooltip-action">
-            <button type="button" class="krds-btn xlarge icon border tooltip-btn" aria-haspopup="dialog" aria-controls="cm_share_popover" aria-expanded="false">
+            <button type="button" class="krds-btn medium icon border tooltip-btn" aria-haspopup="dialog" aria-controls="cm_share_popover" aria-expanded="false">
               <span class="sr-only">공유하기</span>
               <i class="svg-icon ico-share"></i>
             </button>
@@ -44,15 +48,24 @@
             </div>
           </div>
         </div>
-        <button type="button" class="krds-btn xlarge icon border" data-cm-print>
+        <button type="button" class="krds-btn medium icon border" data-cm-print>
           <span class="sr-only">인쇄하기</span>
           <i class="svg-icon ico-print"></i>
         </button>
       </div>
     </div>
     <div class="cm-page-title">
-      <h1 class="h-tit">페이지 타이틀</h1>                        <!-- data: 메뉴 이름 -->
-      <p class="desc">페이지 설명</p>                             <!-- (선택) data: 메뉴 설명 -->
+      <h1 class="h-tit">페이지 타이틀<span class="h-tit-sub">부제</span></h1>   <!-- data: 메뉴 이름 · (선택) 부제 -->
+      <p class="desc">페이지 설명</p>                                        <!-- (선택) data: 메뉴 설명 -->
+      <ol class="cm-page-step">                                                <!-- (선택) 단계 — 현재 단계에 aria-current="step" -->
+        <li>STEP 01 기본 정보 입력</li>
+        <li>STEP 02 문항 응답</li>
+        <li aria-current="step">STEP 03 결과 확인</li>
+      </ol>
+      <div class="cm-page-title-actions">                                      <!-- (선택) 화면 기능 버튼 -->
+        <button type="button" class="krds-btn tertiary navy medium">이미지</button>
+      </div>
     </div>
+    <!-- <div class="cm-page-top-cnt"> … </div>                                     (선택) 화면별 영역 : 유형 탭, 소개 등 -->
   </div>
 </div>

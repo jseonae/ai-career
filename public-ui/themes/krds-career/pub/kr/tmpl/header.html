@@ -1,11 +1,49 @@
 <!-- ==========================================================================
-     공통 머리 (헤더 · 전체메뉴 · 화면 표시 설정)
+     공통 머리 (헤더) — Figma Header / PC
      → 서버 : 누리지음 CMS templates/public/themes/krds-career/fragments/chrome.html 의 머리 부분
      - 모든 화면이 이 파일 하나를 씁니다. 화면마다 복사하지 않습니다.
      - 메뉴는 고정 마크업으로 작성합니다. (서버에서는 CMS 메뉴 데이터로 채움)
-     - 디자인 확정 후 작성합니다.
+     - 메인 화면 : <body class="cm-is-main"> 이면 바탕 없는 흰 글자 헤더가 되고 2차 메뉴 줄이 숨겨집니다.
+     - 현재 메뉴 : 1차 · 2차 메뉴 모두 해당 a 에 aria-current="page"
+     - 전체메뉴 · 모바일 메뉴는 시안이 나오면 추가합니다.
      ========================================================================== -->
-<a href="#container" class="skip-link">본문 바로가기</a>
-<header id="krds-header">
-  <!-- data: 사이트 메뉴 (CMS 메뉴 데이터) -->
+<div id="krds-skip-link"><a href="#container">본문 바로가기</a></div>
+<header id="cm-header" class="cm-header">
+  <div class="cm-header-top">
+    <div class="inner">
+      <h1 class="cm-logo">
+        <a href="/public-ui/themes/krds-career/pub/kr/html/index.html">
+          <svg class="cm-logo-emblem" viewBox="0 0 35 35" fill="none" aria-hidden="true" focusable="false"><path d="M2 17.2346H32.4691M6.46191 6.46204L28.007 28.0071M17.2346 2V32.4691M28.007 6.46204L6.46191 28.0071" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+          <span class="cm-logo-txt"><em>AI</em>진로탐색 온라인서비스</span>
+        </a>
+      </h1>
+      <nav class="cm-gnb" aria-label="주메뉴">                       <!-- data: 1차 메뉴 -->
+        <ul>
+          <li><a href="#" aria-current="page">진로 진단</a></li>
+          <li><a href="#">직업 알아보기</a></li>
+          <li><a href="#">진학 정보</a></li>
+          <li><a href="#">센터소개</a></li>
+          <li><a href="#">소식</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="cm-header-sub">
+    <div class="inner">
+      <nav class="cm-snb" aria-label="진로 진단 하위 메뉴">           <!-- data: 현재 1차 메뉴의 2차 메뉴 -->
+        <ul>
+          <li><a href="#">진단 이용 안내</a></li>
+          <li><a href="#">홍보관 체험 결과</a></li>
+          <li><a href="#" aria-current="page">학생 진단</a></li>
+          <li><a href="#">학부모 진단</a></li>
+        </ul>
+      </nav>
+      <div class="cm-event-link">                                      <!-- 이벤트 바로가기 (한 줄씩 바뀜) -->
+        <ul>
+          <li><a href="#">MBTI로 진로 탐색하기 <img src="/public-ui/themes/krds-career/pub/kr/img/common/ico-mbti.svg" alt=""></a></li>
+          <li><a href="#">진로 행운 타로 바로가기 <img src="/public-ui/themes/krds-career/pub/kr/img/common/ico-tarot.svg" alt=""></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </header>
