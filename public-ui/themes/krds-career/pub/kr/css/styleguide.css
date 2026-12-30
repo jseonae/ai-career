@@ -190,6 +190,11 @@
 .sg-box--img {
   padding: var(--krds-padding-10);
 }
+/* 선 상자 : 바탕색 없이 테두리만 (Figma 이미지 없음 · 직업 카드 견본) */
+.sg-box--line {
+  border: 0.1rem solid var(--krds-light-color-border-gray-light);
+  background-color: transparent;
+}
 .sg-box--navygray {
   background-color: var(--krds-color-light-navygray-40);
 }
