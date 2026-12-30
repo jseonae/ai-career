@@ -248,3 +248,4 @@ PR을 올리거나 `main`에 합칠 때마다 아래에 한 줄씩 남깁니다.
 | 2026-12-30 | UIUX디자인부 | 스타일가이드(`styleguide.html`) | 탭 구역 소제목 「tab_wrap」을 「라인 탭」으로 바꿈 |
 | 2026-12-30 | UIUX디자인부 | 스타일가이드(`styleguide.html`) | 탭바 구역 견본 4개(유형 탭 · 라인 탭 · 학교 상세 탭 · 학교 보기 본문 탭)에 코드 보기 · 코드 복사 추가 — 탭(aria-selected · aria-controls)과 탭 내용(role="tabpanel")을 잇는 마크업. 탭 전환 스크립트는 공통 JS에 없어 화면에서 붙인다고 적음 |
 | 2026-12-30 | UIUX디자인부 | `tools/styleguide/` | 스타일가이드 생성 스크립트를 저장소에 올림 — `gen_sg.py` · `styleguide_base.css`(styleguide.html · styleguide.css), `gen_icon.py`(icon.css), `data/` 생성용 자료. 경로는 스크립트 위치 기준이라 어느 컴퓨터에서나 실행됨. styleguide.html · styleguide.css · icon.css는 손으로 고치지 말고 스크립트를 고쳐 다시 만든다 |
+| 2026-12-30 | UIUX디자인부 | `kr/html/sub-layout.html` | 서브레이아웃에 본문 영역 추가 — 페이지 타이틀(cm-page-top) 아래 `<div class="inner cm-contents"><div class="cm-prose">…</div></div>`. 콘텐츠는 cm-prose 안에 발행된다. cm-contents · cm-prose 모양(CSS)은 아직 없음 |
