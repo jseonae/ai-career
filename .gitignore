@@ -33,3 +33,4 @@ _backup/
 # ── 빌드·패키지 ─────────────────────────────
 node_modules/
 dist/
+__pycache__/

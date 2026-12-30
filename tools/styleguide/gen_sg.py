@@ -3,6 +3,9 @@
 import json, re, os, html
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, 'data')
+# Python 3.10 · 3.11은 f-string {} 안에 백슬래시를 못 씀 → 따옴표가 든 조각은 미리 둔다
+ACTIVE_CLS = ' class="active"'
+TABIDX_OFF = ' tabindex="-1"'
 
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))  # 저장소 맨 위
 PUB = ROOT + '/public-ui/themes/krds-career/pub'
@@ -464,7 +467,7 @@ def field(kind, size, st):
     if kind == 'select':
         cls = {'completed': ' completed', 'error': ' is-error', 'focused': ' sg-focus', 'view': ' sg-view'}.get(st, '')
         dis = ' disabled' if st in ('disabled',) else ''
-        ctl = (f'<select class="krds-form-select {size}{cls}" id="{i}"{dis}{" tabindex=\"-1\"" if st == "view" else ""}>'
+        ctl = (f'<select class="krds-form-select {size}{cls}" id="{i}"{dis}{TABIDX_OFF if st == "view" else ""}>'
                f'<option value="">선택해주세요.</option></select>')
         return f'<div class="form-group{err}">{lab_}<div class="form-conts">{ctl}</div></div>'
     ph = 'YYYY.MM.DD' if kind == 'date' else '내용을 입력하세요'
@@ -609,7 +612,7 @@ def tab_body():
             f'<div class="sg-box sg-box--img sg-row">{one(0)}{one(1)}</div>'
             + code_block(type_code, '배지 그림은 badge-{r · i · a · s · e · c}.png 중 유형에 맞게 바꾼다. 배지는 꾸밈이라 alt를 비운다. ' + TAB_NOTE))
     tw = ['학교 소개', '개설 학과 <span class="sg-tab-num">5</span>', '학교 둘러보기', '홍보영상', '입학 정보']
-    lis = ''.join(f'<li{" class=\"active\"" if k == 0 else ""} role="presentation"><button type="button" class="btn-tab" role="tab" aria-selected="{"true" if k == 0 else "false"}">{t}</button></li>' for k, t in enumerate(tw))
+    lis = ''.join(f'<li{ACTIVE_CLS if k == 0 else ""} role="presentation"><button type="button" class="btn-tab" role="tab" aria-selected="{"true" if k == 0 else "false"}">{t}</button></li>' for k, t in enumerate(tw))
     line_code = tab_code('<div class="krds-tab-area">\n  <div class="tab line">\n    <ul role="tablist" aria-label="학교 정보">', '    </ul>\n  </div>\n</div>',
                          [(re.sub(r'<span class="sg-tab-num">(\d+)</span>', r'\1', t), k == 0) for k, t in enumerate(tw)],
                          '<li{act} role="presentation"><button type="button" class="btn-tab" role="tab" id="{tab}" aria-controls="{panel}" aria-selected="{sel}">{name}</button></li>', 'school', '      ')
@@ -960,7 +963,7 @@ for num, slug, fn, wide in SECS:
     t, d = HDR[int(num)-1]
     body += sec(num, slug, t, d, fn(), wide, GROUP[num])
 tab_li = ''.join(
-    f'<li role="presentation"{" class=\"active\"" if k == 0 else ""}><button type="button" class="btn-tab" role="tab" '
+    f'<li role="presentation"{ACTIVE_CLS if k == 0 else ""}><button type="button" class="btn-tab" role="tab" '
     f'id="sg-tab-{key}" data-sg-tab="{key}" aria-controls="sg-panel" aria-selected="{"true" if k == 0 else "false"}">{name}</button></li>'
     for k, (key, name) in enumerate(TABS))
 # data-sg-tabs : 이 항목이 보이는 탭. 아이콘 탭에서는 구역 대신 그 안의 두 묶음을 보여 줌
