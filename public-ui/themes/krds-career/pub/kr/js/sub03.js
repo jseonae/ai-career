@@ -411,6 +411,7 @@
 /* --------------------------------------------------------------------------
    학교 비교 (.school-vs)
    - 학교 사진의 X를 누르면 그 학교 열을 뺌. 모두 빼면 표 대신 안내를 보여 줌
+   - 아래로 스크롤하면 「비교 항목 + 학교 이름」 줄(.school-vs-bar)이 위에 붙음
    - 뺀 학교를 비교함에서도 지우는 것은 서버(개발)에서 처리
    -------------------------------------------------------------------------- */
 (function () {
@@ -419,6 +420,44 @@
   var table = box.querySelector('.school-vs-table');
   var empty = box.querySelector('.school-vs-empty');
   var num = document.querySelector('.school-vs-num');
+  var scroll = box.querySelector('.school-vs-scroll');
+
+  // 위에 붙는 학교 이름 줄. 표에 있는 내용을 다시 보여 주는 것이라 화면 낭독기 · 키보드에서는 뺌
+  var bar = document.createElement('div');
+  bar.className = 'school-vs-bar';
+  bar.hidden = true;
+  bar.setAttribute('aria-hidden', 'true');
+  bar.innerHTML = '<div class="school-vs-bar-inner"><div class="school-vs-bar-row"></div></div>';
+  box.insertBefore(bar, scroll);
+  var barRow = bar.querySelector('.school-vs-bar-row');
+
+  function barBuild() {
+    barRow.textContent = '';
+    [].forEach.call(table.tHead.rows[0].cells, function (th) {
+      var name = th.querySelector('.school-vs-name');
+      var cell = document.createElement(name ? 'a' : 'span');
+      cell.textContent = (name || th).textContent.trim();
+      if (name) {
+        cell.href = name.href;
+        cell.tabIndex = -1;
+      }
+      cell.style.width = th.getBoundingClientRect().width + 'px';
+      barRow.appendChild(cell);
+    });
+    barMove();
+  }
+  function barMove() {
+    var name = table.querySelector('.school-vs-name');
+    bar.hidden = !name || name.getBoundingClientRect().top > 16 || table.getBoundingClientRect().bottom < 120;
+    var x = scroll.scrollLeft;
+    barRow.style.transform = 'translateX(' + -x + 'px)';
+    if (barRow.firstChild) barRow.firstChild.style.transform = 'translateX(' + x + 'px)';     // 항목 칸은 왼쪽에 고정
+  }
+  window.addEventListener('scroll', barMove, { passive: true });
+  scroll.addEventListener('scroll', barMove, { passive: true });
+  window.addEventListener('resize', barBuild);
+  window.addEventListener('load', barBuild);
+  barBuild();
 
   table.addEventListener('click', function (e) {
     var del = e.target.closest('.school-vs-del');
@@ -431,6 +470,7 @@
     [].forEach.call(table.querySelectorAll('.school-vs-group'), function (th) { th.colSpan = left + 1; });
     table.style.setProperty('--school-vs-num', left);
     num.textContent = left + '곳';
+    barBuild();
     if (left) {
       table.querySelectorAll('.school-vs-del')[Math.min(idx, left) - 1].focus();
       return;
@@ -438,5 +478,87 @@
     [].forEach.call(box.querySelectorAll('.school-vs-scroll, .school-vs-note'), function (el) { el.hidden = true; });
     empty.hidden = false;
     empty.querySelector('a').focus();
+  });
+})();
+
+/* --------------------------------------------------------------------------
+   사진 확대보기 (.photo-zoom)
+   - 같은 목록(ul)의 사진끼리 이전 · 다음으로 넘김. 시설 분류로 걸러져 안 보이는 사진은 빼고 넘김
+   - 닫기 : X, 바깥 어두운 곳, Esc / 넘기기 : 좌우 버튼, 방향키, 모바일은 옆으로 밀기
+   - 큰 사진이 따로 있으면 img의 data-full 주소를 보여 줌
+   -------------------------------------------------------------------------- */
+(function () {
+  if (!document.querySelector('.photo-zoom')) return;
+  var view = document.createElement('dialog');
+  view.className = 'photo-view';
+  view.setAttribute('aria-label', '사진 크게 보기');
+  view.innerHTML =
+    '<p class="photo-view-num" aria-hidden="true"></p>' +
+    '<div class="photo-view-stage"><img alt="" draggable="false"></div>' +
+    '<p class="photo-view-txt" aria-live="polite"></p>' +
+    '<button type="button" class="photo-view-btn photo-view-prev"><i class="svg-icon ico-arrow-left" aria-hidden="true"></i><span class="sr-only">이전 사진</span></button>' +
+    '<button type="button" class="photo-view-btn photo-view-next"><i class="svg-icon ico-arrow-right" aria-hidden="true"></i><span class="sr-only">다음 사진</span></button>' +
+    '<button type="button" class="photo-view-btn photo-view-close"><i class="svg-icon ico-close" aria-hidden="true"></i><span class="sr-only">닫기</span></button>';
+  document.body.appendChild(view);
+  var img = view.querySelector('img');
+  var prev = view.querySelector('.photo-view-prev');
+  var next = view.querySelector('.photo-view-next');
+  var close = view.querySelector('.photo-view-close');
+  var items = [];
+  var now = 0;
+  var startX = null;
+  var startY = 0;
+
+  function show(i) {
+    now = (i + items.length) % items.length;
+    var photo = items[now].querySelector('img');
+    var name = items[now].closest('li').querySelector('p').textContent.trim();
+    img.src = photo.getAttribute('data-full') || photo.src;
+    img.alt = name;
+    view.querySelector('.photo-view-num').textContent = (now + 1) + ' / ' + items.length;
+    view.querySelector('.photo-view-txt').innerHTML = '<span class="sr-only">' + items.length + '장 중 ' + (now + 1) + '번째 </span>';
+    view.querySelector('.photo-view-txt').appendChild(document.createTextNode(name));
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.photo-zoom');
+    if (!btn) return;
+    items = [].filter.call(btn.closest('ul').querySelectorAll('.photo-zoom'), function (b) { return !b.closest('li').hidden; });
+    prev.hidden = next.hidden = items.length < 2;
+    show(items.indexOf(btn));
+    document.body.style.paddingRight = (window.innerWidth - document.documentElement.clientWidth) + 'px';   // 스크롤 막대가 사라져도 뒤 화면이 밀리지 않게
+    view.showModal();
+    close.focus();
+  });
+  view.addEventListener('close', function () { document.body.style.paddingRight = ''; });
+  close.addEventListener('click', function () { view.close(); });
+  prev.addEventListener('click', function () { show(now - 1); });
+  next.addEventListener('click', function () { show(now + 1); });
+  view.addEventListener('keydown', function (e) {
+    if (items.length < 2) return;
+    if (e.key === 'ArrowLeft') show(now - 1);
+    else if (e.key === 'ArrowRight') show(now + 1);
+  });
+  view.addEventListener('touchstart', function (e) {
+    startX = e.touches.length === 1 ? e.touches[0].clientX : null;      // 두 손가락 확대는 넘기기로 보지 않음
+    startY = e.touches[0].clientY;
+  }, { passive: true });
+  view.addEventListener('touchend', function (e) {
+    if (startX === null || items.length < 2) return;
+    var x = e.changedTouches[0].clientX - startX;
+    var y = e.changedTouches[0].clientY - startY;
+    startX = null;
+    if (Math.abs(x) > 50 && Math.abs(x) > Math.abs(y)) show(now + (x < 0 ? 1 : -1));
+  });
+  // 사진은 자리보다 작게 맞춰 그려질 수 있어, 실제 그려진 넓이 밖을 누르면 바깥으로 봄
+  view.addEventListener('click', function (e) {
+    if (e.target.closest('button')) return;
+    if (e.target === img && img.naturalWidth) {
+      var box = img.getBoundingClientRect();
+      var k = Math.min(box.width / img.naturalWidth, box.height / img.naturalHeight);
+      if (Math.abs(e.clientX - box.left - box.width / 2) <= img.naturalWidth * k / 2 &&
+          Math.abs(e.clientY - box.top - box.height / 2) <= img.naturalHeight * k / 2) return;
+    }
+    view.close();
   });
 })();
