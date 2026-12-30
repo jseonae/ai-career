@@ -650,12 +650,6 @@
   border-top: 0.1rem dashed var(--krds-light-color-divider-gray);
 }
 .sg-holder {
-  margin: 0 calc(var(--sg-side) * -1);
-}
-.sg-holder {
-  margin: 0 calc(var(--krds-padding-12) * -1);
-}
-.sg-holder {
   position: relative;
   overflow: hidden;
 }
