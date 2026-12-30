@@ -6,24 +6,78 @@
    - 클래스는 모두 sg- 로 시작합니다. 프로젝트 화면에서는 쓰지 않습니다.
    ========================================================================== */
 
-/* 바탕 · 구역 ------------------------------------------------------------ */
+/* 바탕 · 구역 ------------------------------------------------------------
+   - 모든 구역을 같은 폭(화면 폭 · 최대 1920)으로 둡니다.
+   - 안쪽 내용은 1440 폭(--sg-side 좌우 여백)으로 맞추고,
+     1920 견본(헤더 · 푸터 · 페이지 타이틀)만 구역 끝까지 붙입니다. */
 .sg-page {
   background-color: var(--krds-light-color-surface-gray-subtle);
 }
 .sg-wrap {
+  --sg-side: max(6.4rem, calc((100% - 144rem) / 2));
+  max-width: 192rem;
+  margin: 0 auto;
+  padding: 0 0 12rem;
+}
+.sg-panel {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--krds-gap-11, 6.4rem);
-  padding: 6.4rem 0 12rem;
+  gap: 6.4rem;
+  padding-top: 6.4rem;
 }
 .sg-sec {
-  width: 101.6rem;
+  --sg-side: max(6.4rem, calc((100% - 144rem) / 2));
+  width: 100%;
+  scroll-margin-top: 13.2rem; /* 위에 붙은 탭바 높이만큼 */
   background-color: var(--krds-light-color-background-white);
 }
-.sg-sec--wide {
+.sg-sec[hidden] {
+  display: none;
+}
+
+/* 묶음 탭바 (위에 붙음) */
+.sg-tabbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 0 var(--sg-side);
+  background-color: var(--krds-light-color-background-white);
+  box-shadow: 0 0.1rem 0 var(--krds-light-color-divider-gray-light);
+}
+.sg-tabbar .krds-tab-area {
+  margin: 0;
+}
+.sg-tabbar .tab.line,
+.sg-tabbar .tab.line > ul {
   width: 100%;
-  max-width: 204.8rem;
+}
+.sg-tabbar .tab.line .btn-tab {
+  min-width: 16rem;
+  justify-content: center;
+}
+.sg-toc ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--krds-gap-3) var(--krds-gap-7);
+  margin: 0;
+  padding: var(--krds-padding-5) 0;
+  list-style: none;
+}
+.sg-toc li[hidden] {
+  display: none;
+}
+.sg-toc a {
+  font-size: var(--krds-pc-font-size-body-small);
+  color: var(--krds-light-color-text-subtle);
+  text-decoration: none;
+}
+.sg-toc a:hover,
+.sg-toc a:focus {
+  color: var(--krds-light-color-text-bolder);
+  text-decoration: underline;
+}
+.sg-sec-tit:focus {
+  outline: none;
 }
 
 /* 구역 머리 (.section_header) */
@@ -31,7 +85,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--krds-gap-7);
-  padding: var(--krds-padding-10);
+  padding: var(--krds-padding-10) var(--sg-side);
   background-color: var(--krds-color-light-graphic-90);
   color: var(--krds-light-color-text-inverse-static);
 }
@@ -64,7 +118,7 @@
 .sg-sec-body {
   display: flex;
   flex-direction: column;
-  padding: var(--krds-padding-12);
+  padding: var(--krds-padding-12) var(--sg-side);
 }
 .sg-sub {
   display: flex;
@@ -248,7 +302,6 @@
   flex-direction: column;
   justify-content: space-between;
   min-width: 0;
-  max-width: 13.6rem;
   min-height: 6.4rem;
   padding: var(--krds-padding-3) 0.6rem;
   color: var(--krds-light-color-text-bolder);
@@ -417,16 +470,11 @@
   margin-left: var(--krds-gap-2);
 }
 
-/* 15 ~ 17 헤더 · 푸터 · 페이지 타이틀 : 1920 견본을 구역 끝까지 붙여 놓음 */
-.sg-sec--wide .sg-sec-body {
-  padding-right: 0;
-  padding-left: 0;
+/* 15 ~ 17 헤더 · 푸터 · 페이지 타이틀 : 1920 견본만 구역 끝까지 붙여 놓음 */
+.sg-sub > .sg-holder {
+  margin: 0 calc(var(--sg-side) * -1);
 }
-.sg-sec--wide .sg-sub {
-  padding-right: var(--krds-padding-12);
-  padding-left: var(--krds-padding-12);
-}
-.sg-sec--wide .sg-sub > .sg-holder {
+.sg-holder {
   margin: 0 calc(var(--krds-padding-12) * -1);
 }
 .sg-holder {

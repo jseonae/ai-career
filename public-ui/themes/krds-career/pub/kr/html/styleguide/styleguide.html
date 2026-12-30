@@ -29,10 +29,15 @@
       <!-- content:start -->
       <h1 class="sr-only">프로젝트 스타일가이드</h1>
 
+      <div class="sg-tabbar">
+        <div class="krds-tab-area"><div class="tab line"><ul role="tablist" aria-label="스타일가이드 묶음"><li role="presentation" class="active"><button type="button" class="btn-tab" role="tab" id="sg-tab-all" data-sg-tab="all" aria-controls="sg-panel" aria-selected="true">전체</button></li><li role="presentation"><button type="button" class="btn-tab" role="tab" id="sg-tab-foundation" data-sg-tab="foundation" aria-controls="sg-panel" aria-selected="false">기초</button></li><li role="presentation"><button type="button" class="btn-tab" role="tab" id="sg-tab-form" data-sg-tab="form" aria-controls="sg-panel" aria-selected="false">입력 · 선택</button></li><li role="presentation"><button type="button" class="btn-tab" role="tab" id="sg-tab-component" data-sg-tab="component" aria-controls="sg-panel" aria-selected="false">컴포넌트</button></li><li role="presentation"><button type="button" class="btn-tab" role="tab" id="sg-tab-layout" data-sg-tab="layout" aria-controls="sg-panel" aria-selected="false">레이아웃</button></li><li role="presentation"><button type="button" class="btn-tab" role="tab" id="sg-tab-asset" data-sg-tab="asset" aria-controls="sg-panel" aria-selected="false">프로젝트 에셋</button></li></ul></div></div>
+        <nav class="sg-toc" aria-label="이 탭의 구역"><ul><li data-sg-group="foundation"><a href="#sg-color">Color (컬러)</a></li><li data-sg-group="foundation"><a href="#sg-typography">Typography (타이포그라피)</a></li><li data-sg-group="foundation"><a href="#sg-spacing">Spacing (간격)</a></li><li data-sg-group="foundation"><a href="#sg-radius">Radius (모서리)</a></li><li data-sg-group="foundation"><a href="#sg-icon">Icon (아이콘)</a></li><li data-sg-group="component"><a href="#sg-button">Button (버튼)</a></li><li data-sg-group="component"><a href="#sg-tag">Tag (태그)</a></li><li data-sg-group="form"><a href="#sg-chip">Chip (칩)</a></li><li data-sg-group="form"><a href="#sg-text-input">Text input (텍스트 입력 필드)</a></li><li data-sg-group="form"><a href="#sg-date-input">Date input (날짜 입력 필드)</a></li><li data-sg-group="form"><a href="#sg-select">Select (셀렉트)</a></li><li data-sg-group="form"><a href="#sg-radio">Radio button (라디오버튼)</a></li><li data-sg-group="form"><a href="#sg-checkbox">Checkbox (체크박스)</a></li><li data-sg-group="layout"><a href="#sg-tab">Tab (탭바)</a></li><li data-sg-group="layout"><a href="#sg-header">Header (헤더)</a></li><li data-sg-group="layout"><a href="#sg-footer">Footer (푸터)</a></li><li data-sg-group="layout"><a href="#sg-page-title">Page title (페이지 타이틀)</a></li><li data-sg-group="asset"><a href="#sg-type-badge">Type badge (흥미 유형 배지)</a></li><li data-sg-group="asset"><a href="#sg-job-character">Job character (직업 캐릭터)</a></li><li data-sg-group="component"><a href="#sg-badge">Badge (배지)</a></li></ul></nav>
+      </div>
+      <div id="sg-panel" class="sg-panel" role="tabpanel" aria-labelledby="sg-tab-all">
       <!-- 01 Color (컬러) -->
-      <section class="sg-sec" id="sg-color" aria-labelledby="sg-color-tit">
+      <section class="sg-sec" id="sg-color" data-sg-group="foundation" aria-labelledby="sg-color-tit">
         <div class="sg-sec-head">
-          <h2 class="sg-sec-tit" id="sg-color-tit"><i class="sg-sec-ico" aria-hidden="true"></i>Color (컬러)</h2>
+          <h2 class="sg-sec-tit" id="sg-color-tit" tabindex="-1"><i class="sg-sec-ico" aria-hidden="true"></i>Color (컬러)</h2>
           <p class="sg-sec-desc">프로젝트에 등록된 색 변수(primitive)를 정리한다. light 색 세트와 브랜드, 차트, 흥미 유형 색을 모두 담았다. 견본은 변수에 연결되어 있어 변수 값을 바꾸면 함께 바뀐다.</p>
         </div>
         <div class="sg-sec-body">
@@ -84,9 +89,9 @@
         </div>
       </section>
       <!-- 02 Typography (타이포그라피) -->
-      <section class="sg-sec" id="sg-typography" aria-labelledby="sg-typography-tit">
+      <section class="sg-sec" id="sg-typography" data-sg-group="foundation" aria-labelledby="sg-typography-tit">
         <div class="sg-sec-head">
-          <h2 class="sg-sec-tit" id="sg-typography-tit"><i class="sg-sec-ico" aria-hidden="true"></i>Typography (타이포그라피)</h2>
+          <h2 class="sg-sec-tit" id="sg-typography-tit" tabindex="-1"><i class="sg-sec-ico" aria-hidden="true"></i>Typography (타이포그라피)</h2>
           <p class="sg-sec-desc">프로젝트에 등록된 글자 스타일 40개를 정리한다. 서체는 Pretendard이고, 크기는 PC와 모바일 값이 변수로 연결되어 있다. 견본은 글자 스타일에 연결되어 있다.</p>
         </div>
         <div class="sg-sec-body">
@@ -138,9 +143,9 @@
         </div>
       </section>
       <!-- 03 Spacing (간격) -->
-      <section class="sg-sec" id="sg-spacing" aria-labelledby="sg-spacing-tit">
+      <section class="sg-sec" id="sg-spacing" data-sg-group="foundation" aria-labelledby="sg-spacing-tit">
         <div class="sg-sec-head">
-          <h2 class="sg-sec-tit" id="sg-spacing-tit"><i class="sg-sec-ico" aria-hidden="true"></i>Spacing (간격)</h2>
+          <h2 class="sg-sec-tit" id="sg-spacing-tit" tabindex="-1"><i class="sg-sec-ico" aria-hidden="true"></i>Spacing (간격)</h2>
           <p class="sg-sec-desc">네 화면(학생 진단 결과지, 흥미 유형별 직업, 직업 목록, 직업 상세)에서 쓴 간격을 정리한다. 변수 없이 쓰던 값은 2026.12.30에 가장 가까운 변수 값으로 맞추고 연결했다.</p>
         </div>
         <div class="sg-sec-body">
@@ -162,9 +167,9 @@
         </div>
       </section>
       <!-- 04 Radius (모서리) -->
-      <section class="sg-sec" id="sg-radius" aria-labelledby="sg-radius-tit">
+      <section class="sg-sec" id="sg-radius" data-sg-group="foundation" aria-labelledby="sg-radius-tit">
         <div class="sg-sec-head">
-          <h2 class="sg-sec-tit" id="sg-radius-tit"><i class="sg-sec-ico" aria-hidden="true"></i>Radius (모서리)</h2>
+          <h2 class="sg-sec-tit" id="sg-radius-tit" tabindex="-1"><i class="sg-sec-ico" aria-hidden="true"></i>Radius (모서리)</h2>
           <p class="sg-sec-desc">네 화면(학생 진단 결과지, 흥미 유형별 직업, 직업 목록, 직업 상세)에서 쓴 모서리 값을 정리한다.</p>
         </div>
         <div class="sg-sec-body">
@@ -181,9 +186,9 @@
         </div>
       </section>
       <!-- 05 Icon (아이콘) -->
-      <section class="sg-sec" id="sg-icon" aria-labelledby="sg-icon-tit">
+      <section class="sg-sec" id="sg-icon" data-sg-group="foundation" aria-labelledby="sg-icon-tit">
         <div class="sg-sec-head">
-          <h2 class="sg-sec-tit" id="sg-icon-tit"><i class="sg-sec-ico" aria-hidden="true"></i>Icon (아이콘)</h2>
+          <h2 class="sg-sec-tit" id="sg-icon-tit" tabindex="-1"><i class="sg-sec-ico" aria-hidden="true"></i>Icon (아이콘)</h2>
           <p class="sg-sec-desc">프로젝트에서 쓰는 아이콘을 정리한다. KRDS 시스템 아이콘과 Phosphor 아이콘을 쓴다. 견본은 아이콘 컴포넌트에 연결되어 있다.</p>
         </div>
         <div class="sg-sec-body">
@@ -200,9 +205,9 @@
         </div>
       </section>
       <!-- 06 Button (버튼) -->
-      <section class="sg-sec" id="sg-button" aria-labelledby="sg-button-tit">
+      <section class="sg-sec" id="sg-button" data-sg-group="component" aria-labelledby="sg-button-tit">
         <div class="sg-sec-head">
-          <h2 class="sg-sec-tit" id="sg-button-tit"><i class="sg-sec-ico" aria-hidden="true"></i>Button (버튼)</h2>
+          <h2 class="sg-sec-tit" id="sg-button-tit" tabindex="-1"><i class="sg-sec-ico" aria-hidden="true"></i>Button (버튼)</h2>
           <p class="sg-sec-desc">네 화면(학생 진단 결과지, 흥미 유형별 직업, 직업 목록, 직업 상세)에서 쓴 버튼을 기준으로 상태별 모습을 정리한다. 견본은 WRDS 버튼 컴포넌트에 연결되어 있어 원본을 고치면 함께 바뀐다.</p>
         </div>
         <div class="sg-sec-body">
@@ -224,9 +229,9 @@
         </div>
       </section>
       <!-- 07 Tag (태그) -->
-      <section class="sg-sec" id="sg-tag" aria-labelledby="sg-tag-tit">
+      <section class="sg-sec" id="sg-tag" data-sg-group="component" aria-labelledby="sg-tag-tit">
         <div class="sg-sec-head">
-          <h2 class="sg-sec-tit" id="sg-tag-tit"><i class="sg-sec-ico" aria-hidden="true"></i>Tag (태그)</h2>
+          <h2 class="sg-sec-tit" id="sg-tag-tit" tabindex="-1"><i class="sg-sec-ico" aria-hidden="true"></i>Tag (태그)</h2>
           <p class="sg-sec-desc">네 화면(학생 진단 결과지, 흥미 유형별 직업, 직업 목록, 직업 상세)에서는 button 유형의 medium 사이즈만 쓴다. 같은 유형의 사이즈와 상태를 함께 정리한다. 견본은 WRDS 태그 컴포넌트에 연결되어 있다.</p>
         </div>
         <div class="sg-sec-body">
@@ -238,9 +243,9 @@
         </div>
       </section>
       <!-- 08 Chip (칩) -->
-      <section class="sg-sec" id="sg-chip" aria-labelledby="sg-chip-tit">
+      <section class="sg-sec" id="sg-chip" data-sg-group="form" aria-labelledby="sg-chip-tit">
         <div class="sg-sec-head">
-          <h2 class="sg-sec-tit" id="sg-chip-tit"><i class="sg-sec-ico" aria-hidden="true"></i>Chip (칩)</h2>
+          <h2 class="sg-sec-tit" id="sg-chip-tit" tabindex="-1"><i class="sg-sec-ico" aria-hidden="true"></i>Chip (칩)</h2>
           <p class="sg-sec-desc">네 화면(학생 진단 결과지, 흥미 유형별 직업, 직업 목록, 직업 상세)에서 쓴 칩은 프로젝트 컴포넌트인 유형 칩이다. WRDS 칩은 쓰지 않았고, 필요할 때 쓸 수 있게 사이즈와 상태를 함께 정리한다.</p>
         </div>
         <div class="sg-sec-body">
@@ -262,9 +267,9 @@
         </div>
       </section>
       <!-- 09 Text input (텍스트 입력 필드) -->
-      <section class="sg-sec" id="sg-text-input" aria-labelledby="sg-text-input-tit">
+      <section class="sg-sec" id="sg-text-input" data-sg-group="form" aria-labelledby="sg-text-input-tit">
         <div class="sg-sec-head">
-          <h2 class="sg-sec-tit" id="sg-text-input-tit"><i class="sg-sec-ico" aria-hidden="true"></i>Text input (텍스트 입력 필드)</h2>
+          <h2 class="sg-sec-tit" id="sg-text-input-tit" tabindex="-1"><i class="sg-sec-ico" aria-hidden="true"></i>Text input (텍스트 입력 필드)</h2>
           <p class="sg-sec-desc">네 화면(학생 진단 결과지, 흥미 유형별 직업, 직업 목록, 직업 상세)에서는 medium 사이즈를 한 곳(직업 목록의 검색어 입력)에 라벨 없이 쓴다. 사이즈와 상태를 함께 정리한다. 견본은 WRDS 컴포넌트에 연결되어 있다.</p>
         </div>
         <div class="sg-sec-body">
@@ -276,9 +281,9 @@
         </div>
       </section>
       <!-- 10 Date input (날짜 입력 필드) -->
-      <section class="sg-sec" id="sg-date-input" aria-labelledby="sg-date-input-tit">
+      <section class="sg-sec" id="sg-date-input" data-sg-group="form" aria-labelledby="sg-date-input-tit">
         <div class="sg-sec-head">
-          <h2 class="sg-sec-tit" id="sg-date-input-tit"><i class="sg-sec-ico" aria-hidden="true"></i>Date input (날짜 입력 필드)</h2>
+          <h2 class="sg-sec-tit" id="sg-date-input-tit" tabindex="-1"><i class="sg-sec-ico" aria-hidden="true"></i>Date input (날짜 입력 필드)</h2>
           <p class="sg-sec-desc">네 화면(학생 진단 결과지, 흥미 유형별 직업, 직업 목록, 직업 상세)에서는 쓰지 않았다. 필요할 때 쓸 수 있게 WRDS 컴포넌트의 사이즈와 상태를 정리한다. 견본은 WRDS 컴포넌트에 연결되어 있다.</p>
         </div>
         <div class="sg-sec-body">
@@ -290,9 +295,9 @@
         </div>
       </section>
       <!-- 11 Select (셀렉트) -->
-      <section class="sg-sec" id="sg-select" aria-labelledby="sg-select-tit">
+      <section class="sg-sec" id="sg-select" data-sg-group="form" aria-labelledby="sg-select-tit">
         <div class="sg-sec-head">
-          <h2 class="sg-sec-tit" id="sg-select-tit"><i class="sg-sec-ico" aria-hidden="true"></i>Select (셀렉트)</h2>
+          <h2 class="sg-sec-tit" id="sg-select-tit" tabindex="-1"><i class="sg-sec-ico" aria-hidden="true"></i>Select (셀렉트)</h2>
           <p class="sg-sec-desc">네 화면(학생 진단 결과지, 흥미 유형별 직업, 직업 목록, 직업 상세)에서는 쓰지 않았다. 필요할 때 쓸 수 있게 WRDS 컴포넌트의 사이즈와 상태를 정리한다. 견본은 WRDS 컴포넌트에 연결되어 있다.</p>
         </div>
         <div class="sg-sec-body">
@@ -304,9 +309,9 @@
         </div>
       </section>
       <!-- 12 Radio button (라디오버튼) -->
-      <section class="sg-sec" id="sg-radio" aria-labelledby="sg-radio-tit">
+      <section class="sg-sec" id="sg-radio" data-sg-group="form" aria-labelledby="sg-radio-tit">
         <div class="sg-sec-head">
-          <h2 class="sg-sec-tit" id="sg-radio-tit"><i class="sg-sec-ico" aria-hidden="true"></i>Radio button (라디오버튼)</h2>
+          <h2 class="sg-sec-tit" id="sg-radio-tit" tabindex="-1"><i class="sg-sec-ico" aria-hidden="true"></i>Radio button (라디오버튼)</h2>
           <p class="sg-sec-desc">네 화면(학생 진단 결과지, 흥미 유형별 직업, 직업 목록, 직업 상세)에서는 쓰지 않았다. 필요할 때 쓸 수 있게 WRDS 컴포넌트의 사이즈와 상태를 정리한다. 견본은 WRDS 컴포넌트에 연결되어 있다.</p>
         </div>
         <div class="sg-sec-body">
@@ -318,9 +323,9 @@
         </div>
       </section>
       <!-- 13 Checkbox (체크박스) -->
-      <section class="sg-sec" id="sg-checkbox" aria-labelledby="sg-checkbox-tit">
+      <section class="sg-sec" id="sg-checkbox" data-sg-group="form" aria-labelledby="sg-checkbox-tit">
         <div class="sg-sec-head">
-          <h2 class="sg-sec-tit" id="sg-checkbox-tit"><i class="sg-sec-ico" aria-hidden="true"></i>Checkbox (체크박스)</h2>
+          <h2 class="sg-sec-tit" id="sg-checkbox-tit" tabindex="-1"><i class="sg-sec-ico" aria-hidden="true"></i>Checkbox (체크박스)</h2>
           <p class="sg-sec-desc">네 화면(학생 진단 결과지, 흥미 유형별 직업, 직업 목록, 직업 상세)에서는 쓰지 않았다. 필요할 때 쓸 수 있게 WRDS 컴포넌트의 사이즈와 상태를 정리한다. 견본은 WRDS 컴포넌트에 연결되어 있다.</p>
         </div>
         <div class="sg-sec-body">
@@ -332,9 +337,9 @@
         </div>
       </section>
       <!-- 14 Tab (탭바) -->
-      <section class="sg-sec sg-sec--wide" id="sg-tab" aria-labelledby="sg-tab-tit">
+      <section class="sg-sec sg-sec--wide" id="sg-tab" data-sg-group="layout" aria-labelledby="sg-tab-tit">
         <div class="sg-sec-head">
-          <h2 class="sg-sec-tit" id="sg-tab-tit"><i class="sg-sec-ico" aria-hidden="true"></i>Tab (탭바)</h2>
+          <h2 class="sg-sec-tit" id="sg-tab-tit" tabindex="-1"><i class="sg-sec-ico" aria-hidden="true"></i>Tab (탭바)</h2>
           <p class="sg-sec-desc">프로젝트에 디자인되어 있는 탭을 정리한다. 흥미 유형별 직업 화면의 유형 탭과, 직업계고 찾기·학교 상세 화면의 탭이다. 견본은 프로젝트 컴포넌트에 연결되어 있다.</p>
         </div>
         <div class="sg-sec-body">
@@ -360,9 +365,9 @@
         </div>
       </section>
       <!-- 15 Header (헤더) -->
-      <section class="sg-sec sg-sec--wide" id="sg-header" aria-labelledby="sg-header-tit">
+      <section class="sg-sec sg-sec--wide" id="sg-header" data-sg-group="layout" aria-labelledby="sg-header-tit">
         <div class="sg-sec-head">
-          <h2 class="sg-sec-tit" id="sg-header-tit"><i class="sg-sec-ico" aria-hidden="true"></i>Header (헤더)</h2>
+          <h2 class="sg-sec-tit" id="sg-header-tit" tabindex="-1"><i class="sg-sec-ico" aria-hidden="true"></i>Header (헤더)</h2>
           <p class="sg-sec-desc">모든 화면 위쪽에 놓는 헤더다. 메인 화면용과 서브 화면용 두 가지가 있다. 견본은 프로젝트 컴포넌트 Header / PC에 연결되어 있다.</p>
         </div>
         <div class="sg-sec-body">
@@ -379,9 +384,9 @@
         </div>
       </section>
       <!-- 16 Footer (푸터) -->
-      <section class="sg-sec sg-sec--wide" id="sg-footer" aria-labelledby="sg-footer-tit">
+      <section class="sg-sec sg-sec--wide" id="sg-footer" data-sg-group="layout" aria-labelledby="sg-footer-tit">
         <div class="sg-sec-head">
-          <h2 class="sg-sec-tit" id="sg-footer-tit"><i class="sg-sec-ico" aria-hidden="true"></i>Footer (푸터)</h2>
+          <h2 class="sg-sec-tit" id="sg-footer-tit" tabindex="-1"><i class="sg-sec-ico" aria-hidden="true"></i>Footer (푸터)</h2>
           <p class="sg-sec-desc">모든 화면 아래쪽에 놓는 푸터다. 메인 화면용과 서브 화면용 두 가지가 있다. 견본은 프로젝트 컴포넌트 Footer / PC에 연결되어 있다.</p>
         </div>
         <div class="sg-sec-body">
@@ -397,9 +402,9 @@
         </div>
       </section>
       <!-- 17 Page title (페이지 타이틀) -->
-      <section class="sg-sec sg-sec--wide" id="sg-page-title" aria-labelledby="sg-page-title-tit">
+      <section class="sg-sec sg-sec--wide" id="sg-page-title" data-sg-group="layout" aria-labelledby="sg-page-title-tit">
         <div class="sg-sec-head">
-          <h2 class="sg-sec-tit" id="sg-page-title-tit"><i class="sg-sec-ico" aria-hidden="true"></i>Page title (페이지 타이틀)</h2>
+          <h2 class="sg-sec-tit" id="sg-page-title-tit" tabindex="-1"><i class="sg-sec-ico" aria-hidden="true"></i>Page title (페이지 타이틀)</h2>
           <p class="sg-sec-desc">서브 화면의 제목 영역이다. 핵심디자인 페이지에 등록된 컴포넌트 Page Title에서 네 화면에 쓴 두 가지 유형과, 강조형을 높이 360으로 쓰는 두 가지 모습을 정리한다. 견본은 그 컴포넌트에 연결되어 있다.</p>
         </div>
         <div class="sg-sec-body">
@@ -426,9 +431,9 @@
         </div>
       </section>
       <!-- 18 Type badge (흥미 유형 배지) -->
-      <section class="sg-sec" id="sg-type-badge" aria-labelledby="sg-type-badge-tit">
+      <section class="sg-sec" id="sg-type-badge" data-sg-group="asset" aria-labelledby="sg-type-badge-tit">
         <div class="sg-sec-head">
-          <h2 class="sg-sec-tit" id="sg-type-badge-tit"><i class="sg-sec-ico" aria-hidden="true"></i>Type badge (흥미 유형 배지)</h2>
+          <h2 class="sg-sec-tit" id="sg-type-badge-tit" tabindex="-1"><i class="sg-sec-ico" aria-hidden="true"></i>Type badge (흥미 유형 배지)</h2>
           <p class="sg-sec-desc">흥미 유형 여섯 가지를 나타내는 배지다. 핵심디자인 페이지의 컴포넌트 「흥미 유형 배지」에 연결되어 있고, 네 화면(학생 진단 결과지, 흥미 유형별 직업, 직업 목록, 직업 상세)에서 쓴 크기별로 정리한다.</p>
         </div>
         <div class="sg-sec-body">
@@ -445,9 +450,9 @@
         </div>
       </section>
       <!-- 19 Job character (직업 캐릭터) -->
-      <section class="sg-sec" id="sg-job-character" aria-labelledby="sg-job-character-tit">
+      <section class="sg-sec" id="sg-job-character" data-sg-group="asset" aria-labelledby="sg-job-character-tit">
         <div class="sg-sec-head">
-          <h2 class="sg-sec-tit" id="sg-job-character-tit"><i class="sg-sec-ico" aria-hidden="true"></i>Job character (직업 캐릭터)</h2>
+          <h2 class="sg-sec-tit" id="sg-job-character-tit" tabindex="-1"><i class="sg-sec-ico" aria-hidden="true"></i>Job character (직업 캐릭터)</h2>
           <p class="sg-sec-desc">직업을 나타내는 캐릭터 이미지다. 컴포넌트로 등록된 48종 가운데 네 화면(학생 진단 결과지, 흥미 유형별 직업, 직업 목록, 직업 상세)에서 쓴 12종을 정리한다. 견본은 컴포넌트에 연결되어 있다.</p>
         </div>
         <div class="sg-sec-body">
@@ -464,9 +469,9 @@
         </div>
       </section>
       <!-- 20 Badge (배지) -->
-      <section class="sg-sec" id="sg-badge" aria-labelledby="sg-badge-tit">
+      <section class="sg-sec" id="sg-badge" data-sg-group="component" aria-labelledby="sg-badge-tit">
         <div class="sg-sec-head">
-          <h2 class="sg-sec-tit" id="sg-badge-tit"><i class="sg-sec-ico" aria-hidden="true"></i>Badge (배지)</h2>
+          <h2 class="sg-sec-tit" id="sg-badge-tit" tabindex="-1"><i class="sg-sec-ico" aria-hidden="true"></i>Badge (배지)</h2>
           <p class="sg-sec-desc">상태나 분류를 짧게 표시하는 배지다. 네 화면(학생 진단 결과지, 흥미 유형별 직업, 직업 목록, 직업 상세)에서는 solid-pastel · success · large를 결과지 한 곳에 쓴다. WRDS 컴포넌트의 유형, 색, 사이즈를 함께 정리한다. 견본은 WRDS 컴포넌트에 연결되어 있다.</p>
         </div>
         <div class="sg-sec-body">
@@ -502,6 +507,7 @@
           </div>
         </div>
       </section>
+      </div>
       <!-- content:end -->
     </main>
   </div>
@@ -511,6 +517,57 @@
   <script>
     /* 견본 전용 : 체크박스 일부 선택(indeterminate)은 스크립트로만 켤 수 있습니다 */
     document.querySelectorAll('[data-sg-indeterminate]').forEach(function (el) { el.indeterminate = true; });
+
+    /* 묶음 탭 : 주소 끝(#form 등)에 탭을 남겨 새로고침 · 링크 공유 때 그 탭이 열립니다.
+       #sg-구역이름 으로 들어오면 그 구역이 든 탭을 열고 구역으로 이동합니다. */
+    (function () {
+      var tabs = [].slice.call(document.querySelectorAll('[data-sg-tab]'));
+      var secs = [].slice.call(document.querySelectorAll('.sg-sec[data-sg-group]'));
+      var toc = [].slice.call(document.querySelectorAll('.sg-toc li'));
+      var panel = document.getElementById('sg-panel');
+      var keys = tabs.map(function (t) { return t.getAttribute('data-sg-tab'); });
+      function show(key, keepHash) {
+        if (keys.indexOf(key) < 0) key = 'all';
+        tabs.forEach(function (t) {
+          var on = t.getAttribute('data-sg-tab') === key;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.parentNode.classList.toggle('active', on);
+          if (on) panel.setAttribute('aria-labelledby', t.id);
+        });
+        secs.concat(toc).forEach(function (el) {
+          el.hidden = !(key === 'all' || el.getAttribute('data-sg-group') === key);
+        });
+        if (!keepHash) history.replaceState(null, '', key === 'all' ? location.pathname : '#' + key);
+      }
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          show(t.getAttribute('data-sg-tab'));
+          window.scrollTo(0, 0);
+        });
+      });
+      function fromHash() {
+        var h = location.hash.slice(1);
+        var sec = h && document.getElementById(h);
+        if (sec && sec.classList.contains('sg-sec')) {
+          show(sec.getAttribute('data-sg-group'), true);
+          sec.scrollIntoView();
+        } else {
+          show(h || 'all', true);
+        }
+      }
+      /* 구역 목록 : 지금 탭을 그대로 두고 그 구역으로만 이동 */
+      document.querySelectorAll('.sg-toc a').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var sec = document.getElementById(a.getAttribute('href').slice(1));
+          if (!sec) return;
+          e.preventDefault();
+          sec.scrollIntoView();
+          sec.querySelector('.sg-sec-tit').focus({ preventScroll: true });
+        });
+      });
+      window.addEventListener('hashchange', fromHash);
+      fromHash();
+    })();
   </script>
 </body>
 </html>
