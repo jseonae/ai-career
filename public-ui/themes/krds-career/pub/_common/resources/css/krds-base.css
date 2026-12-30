@@ -10,7 +10,7 @@
 
 /* 프로젝트 글꼴 : Pretendard (Pretendard GOV는 쓰지 않음)
    - 파일 : _common/resources/font/Pretendard-*.subset.woff2 (Pretendard 1.3.9, OFL — Pretendard-LICENSE.txt)
-   - Figma 프로젝트 스타일가이드(타이포그라피)에 있는 굵기만 선언 : Regular 400 · Bold 700 · ExtraBold 800(display)
+   - 디자인에서 쓰는 굵기만 선언 : Regular 400 · Bold 700 · ExtraBold 800(display) · Black 900(메인 · 푸터 큰 문구)
      굵기가 추가되면 font/ 폴더의 같은 이름 파일로 @font-face를 더함
    - KRDS는 --krds-typo-font-type 변수로 글꼴을 지정하므로 그 값을 Pretendard로 바꿈 */
 @font-face {
@@ -33,6 +33,13 @@
   font-style: normal;
   font-display: swap;
   src: url("../font/Pretendard-ExtraBold.subset.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("../font/Pretendard-Black.subset.woff2") format("woff2");
 }
 :root {
   --krds-typo-font-type: "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;

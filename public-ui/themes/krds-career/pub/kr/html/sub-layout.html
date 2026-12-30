@@ -35,7 +35,6 @@
       <!-- content:start ─ 여기부터 본문. 서버에서는 CMS 콘텐츠 · 기능 화면으로 들어갑니다 -->
 
       <!-- 페이지 타이틀 : kr/tmpl/cm-page-top.html 공통 마크업을 그대로 복사하고 문구 · 경로 · 타입 클래스만 바꿉니다.
-           - 26-003(nise.go.kr/sedata)과 같은 구조 · 클래스 이름 (.cm-page-top)
            - 타입은 수정자 클래스로만 구분 : cm-page-top--emphasis / --emphasis2 / --basic (디자인 확정 후 이름 확정) -->
       <div class="cm-page-top cm-page-top--basic">                    <!-- data: 타이틀 타입 (메뉴별 설정) -->
         <div class="inner">
@@ -47,34 +46,6 @@
                 <li><a href="#" class="txt" aria-current="page">현재 메뉴</a></li>
               </ol>
             </nav>
-            <div class="cm-btn-group">
-              <div class="krds-contextual-help bottom left cm-share">
-                <div class="tooltip-action">
-                  <button type="button" class="krds-btn xlarge icon border tooltip-btn" aria-haspopup="dialog" aria-controls="cm_share_popover" aria-expanded="false">
-                    <span class="sr-only">공유하기</span>
-                    <i class="svg-icon ico-share"></i>
-                  </button>
-                  <div class="tooltip-popover" id="cm_share_popover" role="dialog" aria-labelledby="cm_share_title">
-                    <h2 class="tooltip-title" id="cm_share_title">공유하기</h2>
-                    <ul class="tooltip-contents cm-share-list">
-                      <li><a href="#" class="cm-share-btn" data-share="facebook" target="_blank" rel="noopener noreferrer" title="새 창 열림"><img src="/public-ui/themes/krds-career/pub/_common/resources/img/sns/cm_share_facebook.svg" alt="페이스북에 공유하기"></a></li>
-                      <li><a href="#" class="cm-share-btn" data-share="x" target="_blank" rel="noopener noreferrer" title="새 창 열림"><img src="/public-ui/themes/krds-career/pub/_common/resources/img/sns/cm_share_x.svg" alt="X(트위터)에 공유하기"></a></li>
-                      <li><a href="#" class="cm-share-btn" data-share="band" target="_blank" rel="noopener noreferrer" title="새 창 열림"><img src="/public-ui/themes/krds-career/pub/_common/resources/img/sns/cm_share_band.svg" alt="네이버 밴드에 공유하기"></a></li>
-                      <li><a href="#" class="cm-share-btn" data-share="naver_blog" target="_blank" rel="noopener noreferrer" title="새 창 열림"><img src="/public-ui/themes/krds-career/pub/_common/resources/img/sns/cm_share_naver_blog.svg" alt="네이버 블로그에 공유하기"></a></li>
-                      <li><button type="button" class="cm-share-btn" data-share="url"><img src="/public-ui/themes/krds-career/pub/_common/resources/img/sns/cm_share_url.svg" alt="페이지 주소 복사하기"></button></li>
-                    </ul>
-                    <button type="button" class="krds-btn xsmall icon tooltip-close">
-                      <span class="sr-only">닫기</span>
-                      <i class="svg-icon ico-modal-close"></i>
-                    </button>
-                  </div>
-                </div>
-              </div>
-              <button type="button" class="krds-btn xlarge icon border" data-cm-print>
-                <span class="sr-only">인쇄하기</span>
-                <i class="svg-icon ico-print"></i>
-              </button>
-            </div>
           </div>
           <div class="cm-page-title">
             <h1 class="h-tit">페이지 타이틀</h1>                        <!-- data: 메뉴 이름 -->
