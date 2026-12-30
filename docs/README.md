@@ -212,3 +212,4 @@ PR을 올리거나 `main`에 합칠 때마다 아래에 한 줄씩 남깁니다.
 | 2026-12-30 | UIUX디자인부 | 전체 | 저장소 초기 세팅 — 26-003 특수교육원 개발 서버 구조(`vendor/krds/`, `public-ui/themes/krds-career/pub/`, 퍼블리싱 HTML `pub/kr/html/`), KRDS 원본(krds-uiux 1.1.0), KRDS 기본 보정 파일(26-003), 서브레이아웃 · 공통 조각, 문서(`docs/`) |
 | 2026-12-30 | UIUX디자인부 | `pub/kr/` | 공통 조각 폴더 `html/_inc/` → `kr/tmpl/`로 이름 변경 · html 밖으로 이동 (디자인팀 원본 퍼블리싱의 `kr/tmpl/`과 같은 위치) |
 | 2026-12-30 | UIUX디자인부 | `_common/resources/font/` | Pretendard 1.3.9 웹폰트(woff2 subset 9개 굵기) + OFL 라이선스 추가 |
+| 2026-12-30 | UIUX디자인부 | `_common/resources/img/ico/` | 화면에서 쓴 아이콘 추가 — KRDS 시스템 12개(Figma 추출), Phosphor 54개 모양 × 선·채움 108개(공식 패키지 2.1.1, MIT) |

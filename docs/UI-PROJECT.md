@@ -16,6 +16,11 @@
 
 - 폴더 구조: `vendor/krds/` · `public-ui/themes/krds-career/pub/`는 26-003 특수교육원 개발 서버 경로를 그대로 따릅니다(개발팀이 폴더째 복사). 퍼블리싱 HTML도 26-003 작업 서버처럼 `pub/kr/html/` 안에 둡니다(폴더째 같이 복사, 개발팀이 보고 누리지음 CMS 템플릿 · 콘텐츠로 옮김). 테마 이름은 `krds-career`입니다.
 - KRDS 원본은 npm 공식 패키지(krds-uiux 1.1.0, 2026-12-29 받음)를 그대로 넣었습니다. scss · cdn · html · tokens 폴더는 빼고 css · js · fonts · img만 넣었습니다. 26-003 로컬 사본은 아이콘 경로가 data URI로 바뀐 수정본이라 쓰지 않았습니다.
+- 아이콘: Figma 「미리보기」 페이지에서 보이는 레이어만 확인해 실제로 쓴 아이콘만 넣었습니다(2026-12-30).
+  - `_common/resources/img/ico/` — KRDS 시스템 아이콘 12개(arrow-down·left·right·top, btn-more, close, copy, home, home_fill, open-new-window, play_fill, reset). Figma 컴포넌트를 SVG로 받아 배경을 빼고 색을 `currentColor`로 바꿈. 이름은 Figma `icon/이름` 그대로.
+  - `_common/resources/img/ico/ph/` — Phosphor 54개 모양 × 선·채움(`_fill`) = 108개. 공식 패키지 `@phosphor-icons/core` 2.1.1(MIT, `Phosphor-LICENSE.txt`)에서 가져옴. 화면에서 쓴 5개(check, graduation-cap, minus, map-pin, arrow-right) + 비슷한 용도로 쓰일 49개.
+  - 화면에 직접 그려 넣은 아이콘은 같은 모양의 등록 아이콘으로 대체: CaretRight·ph-caret-right·다음 단계 화살표 → `arrow-right`, 펼침 표시 → `arrow-down`, 홈 → `home_fill`, 체크 → `ph-check`, MapPin → `ph-map-pin`, 버튼 안 화살표 → `ph-arrow-right`.
+  - 새 아이콘이 필요하면 Figma 규칙대로 KRDS 아이콘 → Phosphor 순서로 찾아 같은 방식으로 추가합니다.
 - 서체 Pretendard: npm 공식 패키지 `pretendard` 1.3.9(OFL-1.1)의 `dist/web/static/woff2-subset` 9개 굵기를 그대로 `_common/resources/font/`에 넣었습니다(라이선스 `Pretendard-LICENSE.txt` 함께 보관). KRDS의 Pretendard GOV와 같은 subset 방식입니다.
 - `krds-base.css`·`krds-base.js`·`krds-display.js`는 26-003 퍼블리싱의 KRDS 기본 보정 파일을 그대로 가져왔습니다(사업 디자인이 아닌 KRDS 사이트 공통 보정).
 - 이벤트 페이지(MBTI 직업 탐색, 진로 행운 타로)는 사이트와 다른 별도 스타일이라 스타일은 `kr/css/event-*.css`로 따로 둡니다. 화면은 `pub/kr/html/event/`에 두고, 서버에서 별도 틀을 쓸지는 개발팀과 정합니다.
