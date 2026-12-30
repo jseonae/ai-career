@@ -26,7 +26,7 @@
 - 이벤트 페이지(MBTI 직업 탐색, 진로 행운 타로)는 사이트와 다른 별도 스타일이라 스타일은 `kr/css/event-*.css`로 따로 둡니다. 화면은 `pub/kr/html/event/`에 두고, 서버에서 별도 틀을 쓸지는 개발팀과 정합니다.
 - 서브 레이아웃은 강조형·강조형 타입2·기본형으로 나뉩니다. (자세한 값은 프로젝트 스타일 MD에 정리 예정)
 
-- 간격 번호 주의: Figma `gap` · `size-height` 변수는 10px · 28px 단계가 끼어 있어 KRDS 번호와 하나씩 밀립니다(예: Figma gap/5 = 12px = `--krds-gap-4`). KRDS 컴포넌트가 `--krds-gap-N`을 쓰므로 CSS 번호는 KRDS 그대로 두고, 새 단계만 `--krds-gap-10px` · `--krds-size-height-28px`로 추가했습니다. 대응표는 `krds-custom.css` ④ 간격 주석에 있습니다.
+- 간격 이름: Figma `gap` · `size-height` 변수 번호는 KRDS와 같습니다(2026-12-30 Figma에서 KRDS 번호로 이름을 맞춤). KRDS에 없는 단계는 Figma `gap/10px` · `size-height/28px`, CSS `--krds-gap-10px` · `--krds-size-height-28px`입니다.
 
 ## 3. 원본 수정 기록
 
