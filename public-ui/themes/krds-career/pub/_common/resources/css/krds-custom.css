@@ -1,9 +1,487 @@
 @charset "UTF-8";
 /* ==========================================================================
    사업 커스텀 스타일 (공통) — 26-010 AI진로탐색 온라인서비스
-   - 이 사업 디자인(Figma 「26_010 인공지능직업체험 WRDS」)에 맞춘 변형·추가 스타일입니다.
+   - 이 사업 디자인(Figma 「26_010 인공지능직업체험 WRDS」 › 프로젝트 스타일가이드)에 맞춘 변형·추가 스타일입니다.
    - KRDS 가 안내만 하고 코드를 주지 않는 기본 스타일은 krds-base.css 에 둡니다.
    - KRDS 원본(/vendor/krds/)은 수정하지 않고 여기서 덮어씁니다.
    - 불러오는 순서 : KRDS output.css → krds-base.css → krds-custom.css(이 파일) → [프로젝트 전용] kr/css/*.css
-   - 서체 : Pretendard (Pretendard GOV 아님)
+   - 서체 : Pretendard (선언은 krds-base.css)
+   - 단위 : rem (1rem = 10px, KRDS와 같음)
+
+   KRDS와 다른 점 요약 (2026-12-30, Figma 변수와 KRDS 1.1.0 토큰 비교)
+   ① 기본 색  : secondary 90 값 변경, navygray · bluegray · 브랜드(파랑 · 노랑 · 투명) · 차트 4세트 · 흥미 유형 6색 추가
+   ② 역할 색  : 화면의 회색 계열(글자 · 테두리 · 구분선 · 바탕 · 아이콘 · 입력)을 KRDS gray → navygray 로 바꿈
+                버튼 primary 는 파랑 50/60/70 → 60/70/80, 버튼 색 6종(danger · success · warning · gray · navy · white) 추가
+                text-placeholder · text-subtler · divider-gray-lighter · background-gray-subtlest · 차트 · 토스트 색 추가
+   ③ 글자    : display 굵기 ExtraBold, heading/medium-large(28/22) · body/xxsmall(11) 크기 추가
+   ④ 간격    : 10px · 28px 단계 추가(번호는 KRDS 유지 — 아래 표), padding 11~13 · 화면 좌우 여백 240 추가
+   ⑤ 그림자   : y · blur 3~4단계 추가
+   ⑥ 컴포넌트 : 누르거나 입력하는 요소 모서리 2px, 버튼 · 입력 · 셀렉트 · 칩 높이 46 / 58, 버튼 글자 Bold,
+                버튼 xxsmall · 입력 xsmall · 셀렉트 xsmall · 배지 small 크기 추가
+   ※ light 모드만 바꿨습니다. 고대비(high-contrast) 모드는 KRDS 값 그대로입니다.
    ========================================================================== */
+
+:root {
+
+  /* ── ① 기본 색(primitive) — 값이 바뀐 것 ── */
+  --krds-color-light-secondary-90: #071e3d; /* KRDS #031f3f */
+
+  /* ── ① 기본 색 — 추가 — 네이비 회색 (화면 회색 계열은 KRDS gray 대신 이것을 씀) ── */
+  --krds-color-light-navygray-0: #ffffff;
+  --krds-color-light-navygray-2: #fafcff;
+  --krds-color-light-navygray-5: #f7f9fd;
+  --krds-color-light-navygray-10: #e9eef7;
+  --krds-color-light-navygray-20: #d3dae6;
+  --krds-color-light-navygray-30: #b3bdce;
+  --krds-color-light-navygray-40: #8d99ae;
+  --krds-color-light-navygray-50: #66758f;
+  --krds-color-light-navygray-60: #5a6880;
+  --krds-color-light-navygray-70: #3b4a63;
+  --krds-color-light-navygray-80: #213450;
+  --krds-color-light-navygray-90: #071e3d;
+  --krds-color-light-navygray-95: #041429;
+
+  /* ── ① 기본 색 — 추가 — 블루 회색 (Figma에 정의만 있고 화면에는 아직 안 씀) ── */
+  --krds-color-light-bluegray-0: #ffffff;
+  --krds-color-light-bluegray-5: #f2f4fc;
+  --krds-color-light-bluegray-10: #e3e8f4;
+  --krds-color-light-bluegray-20: #c9d0e5;
+  --krds-color-light-bluegray-30: #adb7d3;
+  --krds-color-light-bluegray-40: #8693b6;
+  --krds-color-light-bluegray-50: #67759f;
+  --krds-color-light-bluegray-60: #515e87;
+  --krds-color-light-bluegray-70: #3e4a6e;
+  --krds-color-light-bluegray-80: #2c3551;
+  --krds-color-light-bluegray-90: #192033;
+  --krds-color-light-bluegray-95: #0f1320;
+  --krds-color-light-bluegray-100: #000000;
+
+  /* ── ① 기본 색 — 추가 — 브랜드 파랑 (KRDS primary와 같은 값을 가리킴) ── */
+  --krds-color-brand-blue-5: var(--krds-color-light-primary-5);
+  --krds-color-brand-blue-10: var(--krds-color-light-primary-10);
+  --krds-color-brand-blue-20: var(--krds-color-light-primary-20);
+  --krds-color-brand-blue-30: var(--krds-color-light-primary-30);
+  --krds-color-brand-blue-40: var(--krds-color-light-primary-40);
+  --krds-color-brand-blue-50: var(--krds-color-light-primary-50);
+  --krds-color-brand-blue-60: var(--krds-color-light-primary-60);
+  --krds-color-brand-blue-70: var(--krds-color-light-primary-70);
+  --krds-color-brand-blue-80: var(--krds-color-light-primary-80);
+  --krds-color-brand-blue-90: var(--krds-color-light-primary-90);
+  --krds-color-brand-blue-95: var(--krds-color-light-primary-95);
+
+  /* ── ① 기본 색 — 추가 — 브랜드 노랑 ── */
+  --krds-color-brand-yellow-5: #fff6dc;
+  --krds-color-brand-yellow-10: #ffe9ad;
+  --krds-color-brand-yellow-20: #ffc94d;
+  --krds-color-brand-yellow-30: #f2ab00;
+  --krds-color-brand-yellow-40: #c78a00;
+  --krds-color-brand-yellow-50: #9c6c00;
+  --krds-color-brand-yellow-60: #6b4e00;
+  --krds-color-brand-yellow-70: #523b00;
+  --krds-color-brand-yellow-80: #3d2c00;
+  --krds-color-brand-yellow-90: #2b1f00;
+  --krds-color-brand-yellow-95: #1f1600;
+
+  /* ── ① 기본 색 — 추가 — 브랜드 투명 ── */
+  --krds-color-brand-alpha-60-10: #0b50d01a;
+
+  /* ── ① 기본 색 — 추가 — 차트 색 pastel ── */
+  --krds-color-chart-pastel-1: var(--krds-color-brand-blue-50);
+  --krds-color-chart-pastel-2: var(--krds-color-light-information-30);
+  --krds-color-chart-pastel-3: var(--krds-color-light-success-30);
+  --krds-color-chart-pastel-4: var(--krds-color-light-warning-30);
+  --krds-color-chart-pastel-5: var(--krds-color-light-point-40);
+
+  /* ── ① 기본 색 — 추가 — 차트 색 vivid ── */
+  --krds-color-chart-vivid-1: var(--krds-color-brand-blue-50);
+  --krds-color-chart-vivid-2: var(--krds-color-light-point-50);
+  --krds-color-chart-vivid-3: var(--krds-color-light-warning-30);
+  --krds-color-chart-vivid-4: var(--krds-color-light-success-30);
+  --krds-color-chart-vivid-5: var(--krds-color-light-information-30);
+
+  /* ── ① 기본 색 — 추가 — 차트 색 blue-yellow ── */
+  --krds-color-chart-blue-yellow-1: var(--krds-color-brand-blue-50);
+  --krds-color-chart-blue-yellow-2: var(--krds-color-light-secondary-70);
+  --krds-color-chart-blue-yellow-3: var(--krds-color-light-information-30);
+  --krds-color-chart-blue-yellow-4: var(--krds-color-light-graphic-50);
+  --krds-color-chart-blue-yellow-5: var(--krds-color-light-warning-30);
+
+  /* ── ① 기본 색 — 추가 — 차트 색 blue ── */
+  --krds-color-chart-blue-1: var(--krds-color-brand-blue-80);
+  --krds-color-chart-blue-2: var(--krds-color-brand-blue-60);
+  --krds-color-chart-blue-3: var(--krds-color-brand-blue-40);
+  --krds-color-chart-blue-4: var(--krds-color-brand-blue-30);
+  --krds-color-chart-blue-5: var(--krds-color-brand-blue-10);
+
+  /* ── ① 기본 색 — 추가 — 흥미 유형 색 (main 바탕 · text 글자) ── */
+  --krds-color-type-artistic-main: #ae5fd6;
+  --krds-color-type-artistic-text: #892cb7;
+  --krds-color-type-conventional-main: #0a7796;
+  --krds-color-type-conventional-text: #035876;
+  --krds-color-type-enterprising-main: #fd6833;
+  --krds-color-type-enterprising-text: #c75228;
+  --krds-color-type-investigative-main: #0399ee;
+  --krds-color-type-investigative-text: #027cc1;
+  --krds-color-type-realistic-main: #fda003;
+  --krds-color-type-realistic-text: #a66902;
+  --krds-color-type-social-main: #07b07a;
+  --krds-color-type-social-text: #07875d;
+}
+
+:root {
+
+  /* ── ② 역할 색(light 모드) — 값이 바뀐 것 (회색은 navygray로, 버튼 primary는 brand blue 60/70/80로) ── */
+  --krds-light-color-action-disabled: var(--krds-color-light-navygray-20); /* KRDS #cdd1d5 */
+  --krds-light-color-background-gray-subtle: var(--krds-color-light-navygray-10); /* KRDS #e6e8ea */
+  --krds-light-color-background-gray-subtler: var(--krds-color-light-navygray-5); /* KRDS #f4f5f6 */
+  --krds-light-color-background-inverse: var(--krds-color-light-navygray-90); /* KRDS #1e2124 */
+  --krds-light-color-border-disabled: var(--krds-color-light-navygray-30); /* KRDS #b1b8be */
+  --krds-light-color-border-gray: var(--krds-color-light-navygray-30); /* KRDS #b1b8be */
+  --krds-light-color-border-gray-dark: var(--krds-color-light-navygray-60); /* KRDS #58616a */
+  --krds-light-color-border-gray-darker: var(--krds-color-light-navygray-90); /* KRDS #1e2124 */
+  --krds-light-color-border-gray-light: var(--krds-color-light-navygray-20); /* KRDS #cdd1d5 */
+  --krds-light-color-button-disabled-border: var(--krds-color-light-navygray-30); /* KRDS #b1b8be */
+  --krds-light-color-button-disabled-fill: var(--krds-color-light-navygray-20); /* KRDS #cdd1d5 */
+  --krds-light-color-button-primary-fill: var(--krds-color-brand-blue-60); /* KRDS #256ef4 */
+  --krds-light-color-button-primary-fill-hover: var(--krds-color-brand-blue-70); /* KRDS #0b50d0 */
+  --krds-light-color-button-primary-fill-pressed: var(--krds-color-brand-blue-80); /* KRDS #083891 */
+  --krds-light-color-button-secondary-border: var(--krds-color-brand-blue-60); /* KRDS #256ef4 */
+  --krds-light-color-button-tertiary-border: var(--krds-color-light-navygray-60); /* KRDS #58616a */
+  --krds-light-color-button-tertiary-fill-hover: var(--krds-color-light-navygray-5); /* KRDS #f4f5f6 */
+  --krds-light-color-button-tertiary-fill-pressed: var(--krds-color-light-navygray-10); /* KRDS #e6e8ea */
+  --krds-light-color-divider-gray: var(--krds-color-light-navygray-40); /* KRDS #8a949e */
+  --krds-light-color-divider-gray-dark: var(--krds-color-light-navygray-50); /* KRDS #6d7882 */
+  --krds-light-color-divider-gray-darker: var(--krds-color-light-navygray-90); /* KRDS #1e2124 */
+  --krds-light-color-divider-gray-light: var(--krds-color-light-navygray-20); /* KRDS #cdd1d5 */
+  --krds-light-color-element-disabled-dark: var(--krds-color-light-navygray-40); /* KRDS #8a949e */
+  --krds-light-color-element-disabled-light: var(--krds-color-light-navygray-20); /* KRDS #cdd1d5 */
+  --krds-light-color-element-gray: var(--krds-color-light-navygray-50); /* KRDS #6d7882 */
+  --krds-light-color-element-gray-dark: var(--krds-color-light-navygray-60); /* KRDS #58616a */
+  --krds-light-color-element-gray-light: var(--krds-color-light-navygray-10); /* KRDS #e6e8ea */
+  --krds-light-color-element-gray-lighter: var(--krds-color-light-navygray-5); /* KRDS #f4f5f6 */
+  --krds-light-color-icon-disabled: var(--krds-color-light-navygray-40); /* KRDS #8a949e */
+  --krds-light-color-icon-disabled-on: var(--krds-color-light-navygray-50); /* KRDS #6d7882 */
+  --krds-light-color-icon-gray: var(--krds-color-light-navygray-80); /* KRDS #33363d */
+  --krds-light-color-icon-gray-fill: var(--krds-color-light-navygray-20); /* KRDS #cdd1d5 */
+  --krds-light-color-icon-gray-light: var(--krds-color-light-navygray-70); /* KRDS #464c53 */
+  --krds-light-color-icon-gray-static: var(--krds-color-light-navygray-80); /* KRDS #33363d */
+  --krds-light-color-input-border: var(--krds-color-light-navygray-60); /* KRDS #58616a */
+  --krds-light-color-input-border-disabled: var(--krds-color-light-navygray-30); /* KRDS #b1b8be */
+  --krds-light-color-input-surface-disabled: var(--krds-color-light-navygray-20); /* KRDS #cdd1d5 */
+  --krds-light-color-surface-disabled: var(--krds-color-light-navygray-20); /* KRDS #cdd1d5 */
+  --krds-light-color-surface-gray-subtle: var(--krds-color-light-navygray-10); /* KRDS #e6e8ea */
+  --krds-light-color-surface-gray-subtler: var(--krds-color-light-navygray-5); /* KRDS #f4f5f6 */
+  --krds-light-color-surface-inverse: var(--krds-color-light-navygray-90); /* KRDS #1e2124 */
+  --krds-light-color-surface-inverse-static: var(--krds-color-light-navygray-90); /* KRDS #1e2124 */
+  --krds-light-color-text-basic: var(--krds-color-light-navygray-90); /* KRDS #1e2124 */
+  --krds-light-color-text-bolder: var(--krds-color-light-navygray-95); /* KRDS #131416 */
+  --krds-light-color-text-disabled: var(--krds-color-light-navygray-40); /* KRDS #8a949e */
+  --krds-light-color-text-disabled-on: var(--krds-color-light-navygray-50); /* KRDS #6d7882 */
+  --krds-light-color-text-static: var(--krds-color-light-navygray-90); /* KRDS #1e2124 */
+  --krds-light-color-text-subtle: var(--krds-color-light-navygray-70); /* KRDS #464c53 */
+  --krds-light-color-text-subtle-inverse: var(--krds-color-light-navygray-30); /* KRDS #b1b8be */
+
+  /* ── ② 역할 색(light 모드) — 추가 ── */
+  --krds-light-color-background-gray-subtlest: var(--krds-color-light-navygray-2);
+  --krds-light-color-button-danger-border: var(--krds-color-light-danger-50);
+  --krds-light-color-button-danger-fill: var(--krds-color-light-danger-50);
+  --krds-light-color-button-danger-fill-hover: var(--krds-color-light-danger-60);
+  --krds-light-color-button-danger-fill-pressed: var(--krds-color-light-danger-70);
+  --krds-light-color-button-danger-light-fill: var(--krds-color-light-danger-5);
+  --krds-light-color-button-danger-light-fill-hover: var(--krds-color-light-danger-10);
+  --krds-light-color-button-danger-light-fill-pressed: var(--krds-color-light-danger-20);
+  --krds-light-color-button-danger-text-pressed: var(--krds-color-light-danger-70);
+  --krds-light-color-button-gray-border: var(--krds-color-light-navygray-50);
+  --krds-light-color-button-gray-fill: var(--krds-color-light-navygray-50);
+  --krds-light-color-button-gray-fill-hover: var(--krds-color-light-navygray-60);
+  --krds-light-color-button-gray-fill-pressed: var(--krds-color-light-navygray-70);
+  --krds-light-color-button-gray-light-fill: var(--krds-color-light-navygray-5);
+  --krds-light-color-button-gray-light-fill-hover: var(--krds-color-light-navygray-10);
+  --krds-light-color-button-gray-light-fill-pressed: var(--krds-color-light-navygray-20);
+  --krds-light-color-button-gray-text-pressed: var(--krds-color-light-navygray-80);
+  --krds-light-color-button-navy-border: var(--krds-color-light-secondary-90);
+  --krds-light-color-button-navy-fill: var(--krds-color-light-secondary-90);
+  --krds-light-color-button-navy-fill-hover: var(--krds-color-light-secondary-80);
+  --krds-light-color-button-navy-fill-pressed: var(--krds-color-light-secondary-70);
+  --krds-light-color-button-navy-text: var(--krds-color-light-secondary-90);
+  --krds-light-color-button-success-border: var(--krds-color-light-success-50);
+  --krds-light-color-button-success-fill: var(--krds-color-light-success-50);
+  --krds-light-color-button-success-fill-hover: var(--krds-color-light-success-60);
+  --krds-light-color-button-success-fill-pressed: var(--krds-color-light-success-70);
+  --krds-light-color-button-success-light-fill: var(--krds-color-light-success-5);
+  --krds-light-color-button-success-light-fill-hover: var(--krds-color-light-success-10);
+  --krds-light-color-button-success-light-fill-pressed: var(--krds-color-light-success-20);
+  --krds-light-color-button-success-text-pressed: var(--krds-color-light-success-70);
+  --krds-light-color-button-warning-border: var(--krds-color-light-warning-50);
+  --krds-light-color-button-warning-fill: var(--krds-color-light-warning-20);
+  --krds-light-color-button-warning-fill-hover: var(--krds-color-light-warning-30);
+  --krds-light-color-button-warning-fill-pressed: var(--krds-color-light-warning-40);
+  --krds-light-color-button-warning-light-fill: var(--krds-color-light-warning-5);
+  --krds-light-color-button-warning-light-fill-hover: var(--krds-color-light-warning-10);
+  --krds-light-color-button-warning-light-fill-pressed: var(--krds-color-light-warning-20);
+  --krds-light-color-button-warning-text-pressed: var(--krds-color-light-warning-70);
+  --krds-light-color-button-white-border: var(--krds-color-light-alpha-white100);
+  --krds-light-color-button-white-disabled-fill: var(--krds-color-light-alpha-white25);
+  --krds-light-color-button-white-disabled-text: var(--krds-color-light-alpha-white50);
+  --krds-light-color-button-white-fill: var(--krds-color-light-alpha-white100);
+  --krds-light-color-button-white-fill-hover: var(--krds-color-brand-blue-5);
+  --krds-light-color-button-white-fill-pressed: var(--krds-color-brand-blue-10);
+  --krds-light-color-button-white-line-fill-hover: var(--krds-color-light-alpha-white10);
+  --krds-light-color-button-white-line-fill-pressed: var(--krds-color-light-alpha-white25);
+  --krds-light-color-button-white-text: var(--krds-color-brand-blue-60);
+  --krds-light-color-chart-1: var(--krds-color-chart-pastel-1);
+  --krds-light-color-chart-2: var(--krds-color-chart-pastel-2);
+  --krds-light-color-chart-3: var(--krds-color-chart-pastel-3);
+  --krds-light-color-chart-4: var(--krds-color-chart-pastel-4);
+  --krds-light-color-chart-5: var(--krds-color-chart-pastel-5);
+  --krds-light-color-divider-gray-lighter: var(--krds-color-light-navygray-10);
+  --krds-light-color-element-logo-text: #575756;
+  --krds-light-color-text-placeholder: var(--krds-color-light-navygray-50);
+  --krds-light-color-text-subtler: var(--krds-color-light-navygray-60);
+  --krds-light-color-toast-icon-danger: var(--krds-color-light-danger-30);
+  --krds-light-color-toast-icon-information: var(--krds-color-light-information-30);
+  --krds-light-color-toast-icon-success: var(--krds-color-light-success-30);
+  --krds-light-color-toast-icon-warning: var(--krds-color-light-warning-30);
+  --krds-light-color-toast-link: var(--krds-color-brand-blue-20);
+}
+
+:root {
+
+  /* ── ③ 글자 — 추가 · 변경 (서체 지정은 krds-base.css) ── */
+  --krds-typo-font-display: var(--krds-typo-font-type);
+  --krds-typo-font-weight-display: 800; /* display 글자 스타일은 ExtraBold (KRDS Bold) */
+  --krds-mobile-font-size-body-xxsmall: 1.1rem;
+  --krds-mobile-font-size-heading-medium-large: 2.2rem;
+  --krds-pc-font-size-body-xxsmall: 1.1rem;
+  --krds-pc-font-size-heading-medium-large: 2.8rem;
+
+  /* ── ④ 간격 — 추가 ── */
+  /* Figma gap · size-height 번호는 10px · 28px이 끼어들어 KRDS 번호와 하나씩 밀려 있습니다.
+     KRDS 컴포넌트가 --krds-gap-N 을 쓰므로 번호를 바꾸지 않고, 값으로 맞춰 씁니다.
+       Figma gap      1  2  3  4    5  6  7  8  9  10 11 12 13
+       값(px)          2  4  8  10   12 16 20 24 32 40 48 64 80
+       CSS --krds-gap- 1  2  3  10px 4  5  6  7  8  9  10 11 12
+       Figma size-height 5    6  7  8  9  10 11 12
+       값(px)             28   32 40 48 56 64 72 80
+       CSS --krds-size-height- 28px 5 6 7 8 9 10 11
+     padding · gap-layout · padding-card 는 번호와 값이 KRDS와 같습니다. */
+  --krds-gap-10px: var(--krds-number-6); /* Figma gap/4 */
+  --krds-size-height-28px: var(--krds-number-11); /* Figma size-height/5 */
+  --krds-padding-11: var(--krds-number-16);
+  --krds-padding-12: var(--krds-number-18);
+  --krds-padding-13: var(--krds-number-20);
+  --krds-padding-layout-page-side: 24rem; /* 화면 좌우 여백 (1920 화면에서 콘텐츠 폭 1440) */
+
+  /* ── ⑤ 그림자 — 추가 ── */
+  --krds-light-shadow-blur-3: 1.6rem;
+  --krds-light-shadow-blur-4: 2.4rem;
+  --krds-light-shadow-y-3: 0.8rem;
+  --krds-light-shadow-y-4: 1.6rem;
+
+  /* ── ⑥ 컴포넌트 크기 토큰 — 추가 (Figma semantic 변수) ── */
+  --krds-button-height-xlarge: var(--krds-size-height-9);
+  --krds-button-height-large: 5.8rem;
+  --krds-button-height-medium: 4.6rem;
+  --krds-button-height-small: var(--krds-size-height-6);
+  --krds-button-height-xsmall: var(--krds-size-height-5);
+  --krds-button-height-xxsmall: var(--krds-size-height-28px);
+  --krds-button-padding-xlarge: 3.2rem;
+  --krds-button-padding-large: 3.2rem;
+  --krds-button-padding-medium: 2rem;
+  --krds-button-padding-small: var(--krds-padding-5);
+  --krds-button-padding-xsmall: var(--krds-padding-4);
+  --krds-button-padding-xxsmall: var(--krds-padding-3);
+  --krds-button-radius-large: 0.2rem;
+  --krds-button-radius-medium: 0.2rem;
+  --krds-button-radius-small: 0.2rem;
+  --krds-input-height-large: var(--krds-button-height-large);
+  --krds-input-height-medium: var(--krds-button-height-medium);
+  --krds-input-height-small: var(--krds-button-height-small);
+  --krds-input-height-xsmall: var(--krds-button-height-xsmall);
+  --krds-chip-height-large: var(--krds-button-height-large);
+  --krds-chip-height-medium: var(--krds-button-height-medium);
+  --krds-chip-height-small: var(--krds-button-height-small);
+  --krds-button-font-weight: var(--krds-font-weight-bold);
+  --krds-input-radius: 0.2rem; /* 누르거나 입력하는 요소는 모두 2px */
+  --krds-select-radius: 0.2rem; /* 누르거나 입력하는 요소는 모두 2px */
+  --krds-chip-radius: 0.2rem; /* 누르거나 입력하는 요소는 모두 2px */
+  --krds-tag-radius: 0.2rem; /* 누르거나 입력하는 요소는 모두 2px */
+}
+/* ==========================================================================
+   ⑦ 컴포넌트 — KRDS 컴포넌트 변수를 이 사업 값으로 바꿈
+   - KRDS가 컴포넌트 변수를 선언한 선택자와 같은 선택자로 덮어씁니다(이 파일이 나중에 불러와져 적용됨).
+   - Figma 「프로젝트 스타일가이드」 06~13 · 20 섹션 기준
+   ========================================================================== */
+
+/* 버튼 (.krds-btn)
+   - 높이  : KRDS xl 64 · l 56 · m 48 · s 40 · xs 32 → 이 사업 xl 64 · l 58 · m 46 · s 40 · xs 32 · xxs 28(추가)
+   - 좌우 여백 : KRDS xl 32 · l 24 · m 20 · s 16 · xs 12 → xl 32 · l 32 · m 20 · s 12 · xs 10 · xxs 8
+   - 모서리 : KRDS 4~8px → 모두 2px / 굵기 : KRDS Regular → Bold
+   - 글자 크기 : KRDS xl·l 19 · m 17 · s·xs 15 → xl·l 17(button/large) · m·s·xs 15(button/medium·small) · xxs 13(button/xsmall)
+   - 아이콘과 글자 사이 : small 2px → 4px */
+.krds-btn {
+  --krds-button--size-height-xlarge: var(--krds-button-height-xlarge);
+  --krds-button--size-height-large: var(--krds-button-height-large);
+  --krds-button--size-height-medium: var(--krds-button-height-medium);
+  --krds-button--size-height-small: var(--krds-button-height-small);
+  --krds-button--size-height-xsmall: var(--krds-button-height-xsmall);
+  --krds-button--size-height-xxsmall: var(--krds-button-height-xxsmall);
+  --krds-button--padding-x-xlarge: var(--krds-button-padding-xlarge);
+  --krds-button--padding-x-large: var(--krds-button-padding-large);
+  --krds-button--padding-x-medium: var(--krds-button-padding-medium);
+  --krds-button--padding-x-small: var(--krds-button-padding-small);
+  --krds-button--padding-x-xsmall: var(--krds-button-padding-xsmall);
+  --krds-button--padding-x-xxsmall: var(--krds-button-padding-xxsmall);
+  --krds-button--radius-xlarge: var(--krds-button-radius-large);
+  --krds-button--radius-large: var(--krds-button-radius-large);
+  --krds-button--radius-medium: var(--krds-button-radius-medium);
+  --krds-button--radius-small: var(--krds-button-radius-medium);
+  --krds-button--radius-xsmall: var(--krds-button-radius-small);
+  --krds-button--radius-xxsmall: var(--krds-button-radius-small);
+  --krds-button--font-weight-xlarge: var(--krds-button-font-weight);
+  --krds-button--font-weight-large: var(--krds-button-font-weight);
+  --krds-button--font-weight-medium: var(--krds-button-font-weight);
+  --krds-button--font-weight-small: var(--krds-button-font-weight);
+  --krds-button--font-weight-xsmall: var(--krds-button-font-weight);
+  --krds-button--font-weight-xxsmall: var(--krds-button-font-weight);
+  --krds-button--pc-font-size-xlarge: var(--krds-pc-font-size-label-medium);
+  --krds-button--pc-font-size-large: var(--krds-pc-font-size-label-medium);
+  --krds-button--pc-font-size-medium: var(--krds-pc-font-size-label-small);
+  --krds-button--pc-font-size-small: var(--krds-pc-font-size-label-small);
+  --krds-button--pc-font-size-xsmall: var(--krds-pc-font-size-label-small);
+  --krds-button--pc-font-size-xxsmall: var(--krds-pc-font-size-label-xsmall);
+  --krds-button--mobile-font-size-xlarge: var(--krds-mobile-font-size-label-medium);
+  --krds-button--mobile-font-size-large: var(--krds-mobile-font-size-label-medium);
+  --krds-button--mobile-font-size-medium: var(--krds-mobile-font-size-label-small);
+  --krds-button--mobile-font-size-small: var(--krds-mobile-font-size-label-small);
+  --krds-button--mobile-font-size-xsmall: var(--krds-mobile-font-size-label-small);
+  --krds-button--mobile-font-size-xxsmall: var(--krds-mobile-font-size-label-xsmall);
+  --krds-button--gap-small: var(--krds-gap-2);
+  --krds-button--gap-xxsmall: var(--krds-gap-1);
+  --krds-button--padding-y-xxsmall: 0;
+}
+/* 버튼 xxsmall — KRDS에 없는 크기 (높이 28 · 여백 8 · 13px) */
+.krds-btn.xxsmall {
+  gap: var(--krds-button--gap-xxsmall);
+  height: var(--krds-button--size-height-xxsmall);
+  padding: var(--krds-button--padding-y-xxsmall) var(--krds-button--padding-x-xxsmall);
+  border-radius: var(--krds-button--radius-xxsmall);
+  font-size: var(--krds-button--pc-font-size-xxsmall);
+  font-weight: var(--krds-button--font-weight-xxsmall);
+}
+@media (max-width: 767px) {
+  .krds-btn.xxsmall {
+    font-size: var(--krds-button--mobile-font-size-xxsmall);
+  }
+}
+.krds-btn.xxsmall .svg-icon {
+  width: var(--krds-icon--size-xsmall);
+  height: var(--krds-icon--size-xsmall);
+}
+
+/* 텍스트 입력 필드 · 날짜 입력 필드 (.krds-input)
+   - 높이 : KRDS s 40 · m 48 · l 56 → s 40 · m 46 · l 58 · xs 32(추가)
+   - 모서리 2px / 글자는 크기와 상관없이 15px(label/small)
+   - 안내 문구(placeholder) 색 : KRDS text-disabled → text-placeholder(navygray 50) */
+.krds-input {
+  --krds-input--size-height-small: var(--krds-input-height-small);
+  --krds-input--size-height-medium: var(--krds-input-height-medium);
+  --krds-input--size-height-large: var(--krds-input-height-large);
+  --krds-input--size-height-xsmall: var(--krds-input-height-xsmall);
+  --krds-input--radius-xsmall: var(--krds-input-radius);
+  --krds-input--radius-small: var(--krds-input-radius);
+  --krds-input--radius-medium: var(--krds-input-radius);
+  --krds-input--radius-large: var(--krds-input-radius);
+  --krds-input--radius-xlarge: var(--krds-input-radius);
+  --krds-input--pc-font-size-xsmall: var(--krds-pc-font-size-label-small);
+  --krds-input--pc-font-size-medium: var(--krds-pc-font-size-label-small);
+  --krds-input--pc-font-size-large: var(--krds-pc-font-size-label-small);
+  --krds-input--mobile-font-size-xsmall: var(--krds-mobile-font-size-label-small);
+  --krds-input--mobile-font-size-medium: var(--krds-mobile-font-size-label-small);
+  --krds-input--mobile-font-size-large: var(--krds-mobile-font-size-label-small);
+  --krds-input--color-text-placeholder: var(--krds-light-color-text-placeholder);
+}
+/* 입력 필드 xsmall — KRDS에 없는 크기 (높이 32 · 좌우 여백 12) */
+.krds-input.xsmall {
+  height: var(--krds-input--size-height-xsmall);
+  padding-right: var(--krds-padding-5);
+  padding-left: var(--krds-padding-5);
+  border-radius: var(--krds-input--radius-xsmall);
+  font-size: var(--krds-input--pc-font-size-xsmall);
+}
+@media (max-width: 767px) {
+  .krds-input.xsmall {
+    font-size: var(--krds-input--mobile-font-size-xsmall);
+  }
+}
+
+/* 셀렉트 (.krds-form-select)
+   - 높이 : 입력 필드와 같음 (s 40 · m 46 · l 58 · xs 32 추가) / 모서리 2px / 글자 15px */
+.krds-form-select {
+  --krds-form-select--size-height-small: var(--krds-input-height-small);
+  --krds-form-select--size-height-medium: var(--krds-input-height-medium);
+  --krds-form-select--size-height-large: var(--krds-input-height-large);
+  --krds-form-select--size-height-xsmall: var(--krds-input-height-xsmall);
+  --krds-form-select--radius-xsmall: var(--krds-select-radius);
+  --krds-form-select--radius-small: var(--krds-select-radius);
+  --krds-form-select--radius-medium: var(--krds-select-radius);
+  --krds-form-select--radius-large: var(--krds-select-radius);
+  --krds-form-select--pc-font-size-medium: var(--krds-pc-font-size-label-small);
+  --krds-form-select--pc-font-size-large: var(--krds-pc-font-size-label-small);
+  --krds-form-select--mobile-font-size-medium: var(--krds-mobile-font-size-label-small);
+  --krds-form-select--mobile-font-size-large: var(--krds-mobile-font-size-label-small);
+}
+/* 셀렉트 xsmall — KRDS에 없는 크기 (높이 32 · 왼쪽 여백 12) */
+.krds-form-select.xsmall {
+  height: var(--krds-form-select--size-height-xsmall);
+  padding: 0 calc(var(--krds-padding-5) + var(--krds-gap-3) + var(--krds-form-select--icon-size-small)) 0 var(--krds-padding-5);
+  background-position: center right var(--krds-padding-5);
+  background-size: var(--krds-form-select--icon-size-small) !important;
+  border-radius: var(--krds-form-select--radius-xsmall);
+  font-size: var(--krds-form-select--pc-font-size-small);
+}
+@media (max-width: 767px) {
+  .krds-form-select.xsmall {
+    font-size: var(--krds-form-select--mobile-font-size-small);
+  }
+}
+
+/* 칩 (.krds-form-chip)
+   - 높이 : KRDS s 40 · m 48 · l 56 → s 40 · m 46 · l 58 / 모서리 2px
+   - 글자 크기 : KRDS l 19 · m 17 · s 15 → l 17(label/medium) · m·s 15(label/small) */
+.krds-form-chip {
+  --krds-form-chip--size-height-small: var(--krds-chip-height-small);
+  --krds-form-chip--size-height-medium: var(--krds-chip-height-medium);
+  --krds-form-chip--size-height-large: var(--krds-chip-height-large);
+  --krds-form-chip--radius-small: var(--krds-chip-radius);
+  --krds-form-chip--radius-medium: var(--krds-chip-radius);
+  --krds-form-chip--radius-large: var(--krds-chip-radius);
+  --krds-form-chip--pc-font-size-large: var(--krds-pc-font-size-label-medium);
+  --krds-form-chip--pc-font-size-medium: var(--krds-pc-font-size-label-small);
+  --krds-form-chip--mobile-font-size-large: var(--krds-mobile-font-size-label-medium);
+  --krds-form-chip--mobile-font-size-medium: var(--krds-mobile-font-size-label-small);
+}
+
+/* 태그 (.krds-tag-wrap .krds-btn-tag)
+   - 크기 · 여백 · 글자는 KRDS와 같고, 모서리만 다름 : KRDS 둥근 알약 모양(높이만큼) → 2px */
+.krds-tag-wrap .krds-btn-tag,
+.krds-tag-wrap.small .krds-btn-tag,
+.krds-tag-wrap.medium .krds-btn-tag,
+.krds-tag-wrap.large .krds-btn-tag {
+  border-radius: var(--krds-tag-radius);
+}
+
+/* 배지 (.krds-badge)
+   - large · 기본(medium)은 KRDS와 같음 / small 추가 (높이 20 · 좌우 4 · 모서리 2 · 13px) */
+.krds-badge.small {
+  height: var(--krds-size-height-3);
+  padding: 0 var(--krds-padding-2);
+  border-radius: var(--krds-radius-xsmall1);
+  line-height: var(--krds-size-height-3);
+  font-size: var(--krds-pc-font-size-label-xsmall);
+}
+@media (max-width: 767px) {
+  .krds-badge.small {
+    font-size: var(--krds-mobile-font-size-label-xsmall);
+  }
+}
