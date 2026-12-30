@@ -231,3 +231,4 @@ PR을 올리거나 `main`에 합칠 때마다 아래에 한 줄씩 남깁니다.
 | 2026-12-30 | UIUX디자인부 | `kr/html/styleguide/styleguide.html` | 컴포넌트 탭(버튼 · 아이콘 버튼 · 텍스트 버튼 · 태그 · 배지 outline · solid · solid-pastel · 비활성 · 점 · 숫자)에 「코드 보기 · 코드 복사」 추가 |
 | 2026-12-30 | UIUX디자인부 | `kr/html/styleguide/styleguide.html` | 탭바 구역의 학교 상세 / 탭 · 학교 보기 / 본문 탭 상태 견본을 좌우로 나란히(기본 → 선택 순서) |
 | 2026-12-30 | UIUX디자인부 | `kr/css/common.css` · `kr/html/styleguide/styleguide.html` | 레이아웃에서 프로젝트 에셋으로 4가지를 빼냄 — 단계 표시(.cm-page-step, 어두운 바탕 .cm-page-step--inverse 추가) · 안내 링크 상자(.cm-guide-link 새 부품, 흰 바탕용 --line) · 로고(.cm-logo, 어두운 바탕 .cm-logo--inverse 추가) · 그림(페이지 타이틀 그림 · 히어로 캐릭터). 스타일가이드 에셋 탭에 21~24 구역으로 추가(Figma 01~20 밖) |
+| 2026-12-30 | UIUX디자인부 | `kr/html/styleguide/styleguide.html` | 스타일가이드 안의 모든 링크 경로를 `javascript:void(0);`로(로고 코드 포함, 붙여 넣은 헤더 · 푸터 링크도 이 화면에서만 바꿈). 그대로 둔 것 : 건너뛰기 링크(#container) · 구역 목록 링크(#sg-…) |
