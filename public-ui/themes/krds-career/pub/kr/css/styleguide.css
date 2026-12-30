@@ -626,8 +626,30 @@
   margin-left: var(--krds-gap-2);
 }
 
-/* 15 ~ 17 헤더 · 푸터 · 페이지 타이틀 : 1920 견본만 구역 끝까지 붙여 놓음 */
-.sg-sub > .sg-holder {
+/* 15 ~ 17 헤더 · 푸터 · 페이지 타이틀 : 1920 견본만 구역 끝까지 붙여 놓음
+   - 넓은 구역은 본문 좌우 여백을 없애고, 견본(.sg-holder)이 아닌 것에만 여백(--sg-side)을 줌 */
+.sg-sec--wide .sg-sec-body,
+.sg-sec--wide .sg-sub {
+  padding-right: 0;
+  padding-left: 0;
+}
+.sg-sec--wide .sg-sub > :not(.sg-holder) {
+  margin-right: var(--sg-side);
+  margin-left: var(--sg-side);
+}
+.sg-sec--wide .sg-sub + .sg-sub {
+  position: relative;
+  border-top: 0;
+}
+.sg-sec--wide .sg-sub + .sg-sub::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: var(--sg-side);
+  left: var(--sg-side);
+  border-top: 0.1rem dashed var(--krds-light-color-divider-gray);
+}
+.sg-holder {
   margin: 0 calc(var(--sg-side) * -1);
 }
 .sg-holder {
