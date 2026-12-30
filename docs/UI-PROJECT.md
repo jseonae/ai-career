@@ -32,7 +32,7 @@ KRDS 원본(`vendor/krds/`), KRDS 기본 보정(`krds-base.*`) 등 원본 파일
 
 | 날짜 | 파일 경로 | 수정 이유 | 변경 내용 | 기준 버전 | 작업자 |
 |---|---|---|---|---|---|
-| | | | | | |
+| 2026-12-30 | `_common/resources/css/krds-base.css` | 이 사업은 Pretendard GOV가 아닌 Pretendard를 씀 | Pretendard GOV `@font-face` 3개를 지우고 Pretendard `@font-face` 9개 굵기(`../font/Pretendard-*.subset.woff2`)로 바꿈. `:root`에서 `--krds-typo-font-type`을 `"Pretendard"`로 지정 | krds-uiux 1.1.0 · 26-003 krds-base.css | UIUX디자인부 |
 
 ## 4. 원본 개선 후보
 
