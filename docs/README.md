@@ -46,7 +46,7 @@ ai-career/
 │     │  ├─ header.html                    공통 머리(헤더 · 전체메뉴 · 설정 창) → 서버 chrome.html
 │     │  ├─ footer.html                    공통 푸터                           → 서버 chrome.html
 │     │  ├─ include.js                     머리 · 푸터를 화면에 붙이는 확인용 스크립트
-│     │  └─ page-top.html                  페이지 타이틀 공통 마크업 견본 (26-003 .cm-page-top 과 같은 구조)
+│     │  └─ cm-page-top.html               페이지 타이틀 공통 마크업 견본 (26-003 .cm-page-top 과 같은 구조)
 │     └─ html/                             퍼블리싱 HTML
 │        ├─ index.html                     메인 화면
 │        ├─ sub-layout.html                서브레이아웃 — 새 서브 화면은 복사해서 시작
@@ -102,7 +102,7 @@ ai-career/
 6. **스타일 · 스크립트는 파일에만 씁니다.** 화면 안 `<style>` · 인라인 `style=""` · `<script>` 코드는 쓰지 않습니다.
 7. **게시판은 공지사항 목록 · 상세(`sub04/sub04_01`, `sub04_01_view`) 한 쌍을 기준으로 만듭니다.** 26-003 게시판 마크업을 유지하고, 다른 게시판도 같은 틀을 씁니다.
 8. **화면 ID를 맨 위 주석에 적습니다.** 화면 이름 · 서버 틀(preview / board)도 같이 적습니다.
-9. **페이지 타이틀은 26-003(nise.go.kr/sedata)과 같은 마크업을 씁니다.** 구조는 `.cm-page-top > .inner > (.cm-page-top-util > 브레드크럼 + .cm-btn-group) + (.cm-page-title > h1.h-tit + p.desc)`이고, 클래스 이름 · 요소 순서를 바꾸거나 요소를 새로 끼우지 않습니다. 모든 서브 화면이 `kr/tmpl/page-top.html`을 복사해 `content:start` 바로 아래에 두고 문구 · 경로만 바꿉니다(개발팀은 이 마크업을 템플릿 조각으로 만들어 CMS 메뉴 데이터로 채움). 디자인 타입은 `.cm-page-top`에 수정자 클래스(`cm-page-top--emphasis` / `--emphasis2` / `--basic`) 하나만 덧붙여 구분하고 모양 차이는 `krds-custom.css`에서만 처리합니다. 메뉴별 배경 이미지는 `style="--page-top-img:url(…)"` 변수 하나로 넘깁니다. 메인(index.html)에는 페이지 타이틀을 두지 않습니다.
+9. **페이지 타이틀은 26-003(nise.go.kr/sedata)과 같은 마크업을 씁니다.** 구조는 `.cm-page-top > .inner > (.cm-page-top-util > 브레드크럼 + .cm-btn-group) + (.cm-page-title > h1.h-tit + p.desc)`이고, 기존 클래스 이름 · 요소 순서는 바꾸지 않고, 디자인에 필요한 요소는 기존 요소 사이가 아닌 앞뒤 정해진 자리에 덧붙입니다. 모든 서브 화면이 `kr/tmpl/cm-page-top.html`을 복사해 `content:start` 바로 아래에 두고 문구 · 경로만 바꿉니다(개발팀은 이 마크업을 템플릿 조각으로 만들어 CMS 메뉴 데이터로 채움). 디자인 타입은 `.cm-page-top`에 수정자 클래스(`cm-page-top--emphasis` / `--emphasis2` / `--basic`) 하나만 덧붙여 구분하고 모양 차이는 `krds-custom.css`에서만 처리합니다. 메뉴별 배경 이미지는 `style="--page-top-img:url(…)"` 변수 하나로 넘깁니다. 메인(index.html)에는 페이지 타이틀을 두지 않습니다.
 
 ### 파일 이름 — 메뉴 뎁스 구조
 
