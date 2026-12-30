@@ -16,6 +16,7 @@
 
 - 폴더 구조: `vendor/krds/` · `public-ui/themes/krds-career/pub/`는 26-003 특수교육원 개발 서버 경로를 그대로 따릅니다(개발팀이 폴더째 복사). 퍼블리싱 HTML도 26-003 작업 서버처럼 `pub/kr/html/` 안에 둡니다(폴더째 같이 복사, 개발팀이 보고 누리지음 CMS 템플릿 · 콘텐츠로 옮김). 테마 이름은 `krds-career`입니다.
 - KRDS 원본은 npm 공식 패키지(krds-uiux 1.1.0, 2026-12-29 받음)를 그대로 넣었습니다. scss · cdn · html · tokens 폴더는 빼고 css · js · fonts · img만 넣었습니다. 26-003 로컬 사본은 아이콘 경로가 data URI로 바뀐 수정본이라 쓰지 않았습니다.
+- 서체 Pretendard: npm 공식 패키지 `pretendard` 1.3.9(OFL-1.1)의 `dist/web/static/woff2-subset` 9개 굵기를 그대로 `_common/resources/font/`에 넣었습니다(라이선스 `Pretendard-LICENSE.txt` 함께 보관). KRDS의 Pretendard GOV와 같은 subset 방식입니다.
 - `krds-base.css`·`krds-base.js`·`krds-display.js`는 26-003 퍼블리싱의 KRDS 기본 보정 파일을 그대로 가져왔습니다(사업 디자인이 아닌 KRDS 사이트 공통 보정).
 - 이벤트 페이지(MBTI 직업 탐색, 진로 행운 타로)는 사이트와 다른 별도 스타일이라 스타일은 `kr/css/event-*.css`로 따로 둡니다. 화면은 `pub/kr/html/event/`에 두고, 서버에서 별도 틀을 쓸지는 개발팀과 정합니다.
 - 서브 레이아웃은 강조형·강조형 타입2·기본형으로 나뉩니다. (자세한 값은 프로젝트 스타일 MD에 정리 예정)
