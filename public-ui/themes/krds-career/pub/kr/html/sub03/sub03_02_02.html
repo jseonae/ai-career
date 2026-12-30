@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>학과 상세 | AI진로탐색</title>
+  <!--
+    파일 : pub/kr/html/sub03/sub03_02_02.html
+    화면 ID : U-03-02-02
+    화면 이름 : 학과 상세 (Figma 「학과 상세」)
+    서버 틀 : preview(서브)
+    경로는 루트 절대경로(/vendor/…, /public-ui/…)로 씁니다. 개발팀은 @{/…} 로 감싸기만 하면 됩니다.
+  -->
+
+  <!-- ① KRDS -->
+  <link rel="stylesheet" href="/vendor/krds/css/component/output.css">
+  <!-- ② 공통 -->
+  <link rel="stylesheet" href="/public-ui/themes/krds-career/pub/_common/resources/css/krds-base.css">
+  <!-- (서버) theme.css — 개발팀 -->
+  <link rel="stylesheet" href="/public-ui/themes/krds-career/pub/_common/resources/css/krds-custom.css">
+  <!-- ③ 아이콘 (.svg-icon.ico-*) -->
+  <link rel="stylesheet" href="/public-ui/themes/krds-career/pub/kr/css/icon.css">
+  <!-- ④ 프로젝트 공통 컴포넌트 (헤더 · 푸터 · 페이지 타이틀 · 유형 칩 · 탭 · 배지 등) -->
+  <link rel="stylesheet" href="/public-ui/themes/krds-career/pub/kr/css/common.css">
+  <!-- ⑤ 화면 전용 -->
+  <link rel="stylesheet" href="/public-ui/themes/krds-career/pub/kr/css/sub03.css">
+
+  <script src="/public-ui/themes/krds-career/pub/_common/resources/js/krds-display.js"></script>
+</head>
+<body>
+  <div id="wrap">
+    <script src="/public-ui/themes/krds-career/pub/kr/tmpl/include.js" data-inc="header"></script>
+
+    <main id="container">
+      <!-- content:start ─ 여기부터 본문. 서버에서는 CMS 콘텐츠 · 기능 화면으로 들어갑니다 -->
+
+      <!-- 페이지 타이틀 -->
+      <div class="cm-page-top cm-page-top--basic dept-view-top">      <!-- data: 타이틀 타입 (메뉴별 설정) -->
+        <div class="inner">
+          <div class="cm-page-top-util">
+            <nav class="krds-breadcrumb-wrap" aria-label="현재 경로">  <!-- data: 메뉴 경로 -->
+              <ol class="breadcrumb">
+                <li class="home"><a href="javascript:void(0);" class="txt">홈</a></li>
+                <li><a href="javascript:void(0);" class="txt">진학 정보</a></li>
+                <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_01.html" class="txt">관심 학과 찾기</a></li>
+                <li><a href="javascript:void(0);" class="txt" aria-current="page">메카트로닉스과</a></li>
+              </ol>
+            </nav>
+          </div>
+          <div class="cm-page-title">
+            <h1 class="h-tit">관심학과</h1>
+            <div class="cm-page-title-actions"><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_01.html" class="krds-btn tertiary navy medium">목록</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 본문 영역 : 콘텐츠는 cm-prose 안에 발행됩니다 -->
+      <div class="cm-contents">
+        <div class="inner cm-prose">
+          <div class="dept-view">
+            <!-- 학과 요약 : 스크롤하면 고정 (kr/js/sub03.js) -->
+            <div class="dept-view-side">
+              <div class="dept-view-sum">
+                <img src="/public-ui/themes/krds-career/pub/kr/img/sub03/dept-view-mecha.jpg" alt="" class="dept-view-img">   <!-- data: 학과 사진 -->
+                <p class="dept-view-type"><img class="cm-type-badge cm-type-badge--30" src="/public-ui/themes/krds-career/pub/kr/img/type/badge-r.png" alt=""><img class="cm-type-badge cm-type-badge--30" src="/public-ui/themes/krds-career/pub/kr/img/type/badge-i.png" alt="">현실형·탐구형 학과</p>
+                <div>
+                  <h2 class="dept-view-name">메카트로닉스과</h2>
+                  <p class="dept-view-desc">스마트공장의 핵심 인력을 기릅니다.</p>
+                </div>
+                <dl class="dept-view-info">
+                  <div><dt>계열</dt><dd>공업 계열 · 기계·로봇 분야</dd></div>
+                  <div><dt>수업 연한</dt><dd>3년 (실습 비중 약 50%)</dd></div>
+                  <div><dt>운영 학교</dt><dd>충남 3곳</dd></div>
+                  <div><dt>진출 직업 <em>3개</em></dt><dd class="dept-view-tags"><span>로봇공학자</span><span>메카트로닉스 기술자</span><span>팹리스 전문가 (반도체 설계)</span></dd></div>
+                </dl>
+                <div class="dept-view-btns">
+                  <a href="#dept-school" class="krds-btn primary large">이 학과가 있는 학교 <span aria-hidden="true">→</span></a>
+                  <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_01.html" class="krds-btn tertiary navy large">다른 학과 더 보기</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- 학과 내용 -->
+            <div class="dept-view-cnt">
+              <p class="dept-view-lead">기계(Mechanics)와 전자(Electronics)를 합친 말로, 기계·전기·전자·컴퓨터 기술을 함께 배워 자동화 설비와 로봇을 설계하고 다루는 학과입니다.</p>
+              <section>
+                <p class="dept-view-cap">추천 학생</p>
+                <h3 class="dept-view-tit">이런 학생에게 추천해요</h3>
+                <ol class="dept-view-fit">
+                  <li><span aria-hidden="true">01</span><span>기계나 전자 제품을 분해하고 조립해 보는 것을 좋아하는 학생</span></li>
+                  <li><span aria-hidden="true">02</span><span>로봇·드론·자동화 기계가 어떻게 움직이는지 궁금한 학생</span></li>
+                  <li><span aria-hidden="true">03</span><span>직접 만들고 고치며 문제를 해결하는 데 보람을 느끼는 학생</span></li>
+                </ol>
+              </section>
+              <section>
+                <p class="dept-view-cap">학년별 교육 과정</p>
+                <h3 class="dept-view-tit">무엇을 배워요?</h3>
+                <ol class="dept-view-course">
+                  <li>
+                    <h4><span>1학년</span>전공 기초</h4>
+                    <ul>
+                      <li>기계 기초</li>
+                      <li>전기·전자 회로 기초</li>
+                      <li>기초 제도·CAD</li>
+                      <li>공업 수학</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <h4><span>2학년</span>전공 심화</h4>
+                    <ul>
+                      <li>PLC 제어</li>
+                      <li>센서 활용</li>
+                      <li>공유압 제어</li>
+                      <li>컴퓨터응용가공</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <h4><span>3학년</span>현장 실무</h4>
+                    <ul>
+                      <li>로봇 제어 프로그래밍</li>
+                      <li>자동화 설비 유지보수</li>
+                      <li>현장 실습</li>
+                      <li>취업 연계 프로젝트</li>
+                    </ul>
+                  </li>
+                </ol>
+                <p class="dept-view-note">※ 교육 과정은 학교마다 다를 수 있습니다. 자세한 내용은 운영 학교에 문의해 주세요.</p>
+              </section>
+              <section>
+                <p class="dept-view-cap">취득 가능 자격증</p>
+                <h3 class="dept-view-tit">어떤 자격증을 딸 수 있어요?</h3>
+                <ul class="dept-view-cert">
+                  <li><strong>생산자동화기능사</strong><span>자동화 설비 조립·운전</span></li>
+                  <li><strong>전기기능사</strong><span>전기 설비 시공·관리</span></li>
+                  <li><strong>컴퓨터응용선반기능사</strong><span>CNC 선반 가공</span></li>
+                  <li><strong>전자기기기능사</strong><span>전자 회로 조립·점검</span></li>
+                </ul>
+              </section>
+              <section>
+                <p class="dept-view-cap">졸업 후 진로</p>
+                <h3 class="dept-view-tit">졸업 후에는 어디로 가요?</h3>
+                <dl class="dept-view-path">
+                  <div><dt>취업</dt><dd>자동차·반도체·이차전지 제조 기업의 생산 설비, 로봇 제조·유지보수 기업</dd></div>
+                  <div><dt>진학</dt><dd>전문대·대학의 기계공학, 로봇공학, 메카트로닉스 관련 학과</dd></div>
+                  <div><dt>기타</dt><dd>일학습병행 기업 연계, 군 기술 특기병 지원</dd></div>
+                </dl>
+              </section>
+              <section>
+                <p class="dept-view-cap">진출 직업</p>
+                <h3 class="dept-view-tit">어떤 직업을 가질 수 있어요?</h3>
+                <!-- data: 직업 그림이 없으면 img 없이 .dept-view-job-img--none -->
+                <ul class="dept-view-job">
+                  <li><a href="javascript:void(0);">
+                    <span class="dept-view-job-img"><img src="/public-ui/themes/krds-career/pub/kr/img/sub03/dept-job-robot.jpg" alt=""></span>
+                    <span class="dept-view-job-txt"><strong>로봇공학자</strong><span>기계와 로봇 시스템을 설계하고 제작하며<br>작동을 시험합니다.</span><span class="dept-view-job-go">직업 알아보기 <span aria-hidden="true">›</span></span></span>
+                  </a></li>
+                  <li><a href="javascript:void(0);">
+                    <span class="dept-view-job-img dept-view-job-img--none"></span>
+                    <span class="dept-view-job-txt"><strong>메카트로닉스 기술자</strong><span>기계와 전자 장치를 결합한 자동화 설비를 점검하고<br>유지관리합니다.</span><span class="dept-view-job-go">직업 알아보기 <span aria-hidden="true">›</span></span></span>
+                  </a></li>
+                  <li><a href="javascript:void(0);">
+                    <span class="dept-view-job-img dept-view-job-img--none"></span>
+                    <span class="dept-view-job-txt"><strong>팹리스 전문가 (반도체 설계)</strong><span>스마트 기기와 AI 시스템에 사용되는 반도체 회로를<br>설계하고 개발합니다.</span><span class="dept-view-job-go">직업 알아보기 <span aria-hidden="true">›</span></span></span>
+                  </a></li>
+                </ul>
+              </section>
+              <section id="dept-school">
+                <p class="dept-view-cap">운영 학교</p>
+                <h3 class="dept-view-tit">어디서 배울 수 있어요? <em>3곳</em></h3>
+                <ul class="dept-view-school">
+                  <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_01_01_detail.html" class="cm-school-item">
+                    <span class="cm-school-item-ico"><i class="svg-icon ico-ph-graduation-cap" aria-hidden="true"></i></span>
+                    <span class="cm-school-item-txt">
+                      <span class="cm-school-item-name">천안공업고등학교</span>
+                      <span class="cm-school-item-meta"><strong>천안시</strong>메카트로닉스과</span>
+                    </span>
+                    <i class="svg-icon ico-arrow-right cm-school-item-arrow" aria-hidden="true"></i>
+                  </a></li>
+                  <li><a href="javascript:void(0);" class="cm-school-item">
+                    <span class="cm-school-item-ico"><i class="svg-icon ico-ph-graduation-cap" aria-hidden="true"></i></span>
+                    <span class="cm-school-item-txt">
+                      <span class="cm-school-item-name">아산스마트팩토리마이스터고등학교</span>
+                      <span class="cm-school-item-meta"><strong>아산시</strong>자동화시스템과</span>
+                    </span>
+                    <i class="svg-icon ico-arrow-right cm-school-item-arrow" aria-hidden="true"></i>
+                  </a></li>
+                  <li><a href="javascript:void(0);" class="cm-school-item">
+                    <span class="cm-school-item-ico"><i class="svg-icon ico-ph-graduation-cap" aria-hidden="true"></i></span>
+                    <span class="cm-school-item-txt">
+                      <span class="cm-school-item-name">충남드론항공고등학교</span>
+                      <span class="cm-school-item-meta"><strong>예산군</strong>드론테크과</span>
+                    </span>
+                    <i class="svg-icon ico-arrow-right cm-school-item-arrow" aria-hidden="true"></i>
+                  </a></li>
+                </ul>
+              </section>
+            </div>
+          </div>
+
+          <!-- 이전 · 다음 학과 -->
+          <div class="dept-view-foot">
+            <div>
+              <a href="javascript:void(0);" class="krds-btn tertiary navy medium"><i class="svg-icon ico-arrow-left" aria-hidden="true"></i>이전 학과 · 기계과</a>
+              <a href="javascript:void(0);" class="krds-btn tertiary navy medium">다음 학과 · 전기전자과<i class="svg-icon ico-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_01.html" class="krds-btn primary navy medium">목록</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- content:end -->
+    </main>
+
+    <script src="/public-ui/themes/krds-career/pub/kr/tmpl/include.js" data-inc="footer"></script>
+  </div>
+
+  <!-- ① KRDS -->
+  <script src="/vendor/krds/js/component/ui-script.js"></script>
+  <!-- ② 공통 -->
+  <script src="/public-ui/themes/krds-career/pub/_common/resources/js/krds-custom.js"></script>
+  <script src="/public-ui/themes/krds-career/pub/_common/resources/js/krds-base.js"></script>
+  <!-- 프로젝트 공통 (이벤트 바로가기 등) -->
+  <script src="/public-ui/themes/krds-career/pub/kr/js/common.js"></script>
+  <!-- (서버) theme.js · menu-popup.js — 개발팀 -->
+  <!-- ③ 화면 전용 -->
+  <script src="/public-ui/themes/krds-career/pub/kr/js/sub03.js"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>학교 비교 - 직업계고 찾기 | AI진로탐색</title>
+  <!--
+    파일 : pub/kr/html/sub03/sub03_01_01_compare.html
+    화면 ID : U-03-01-05
+    화면 이름 : 직업계고 찾기 · 학교 비교 (Figma 「3곳 담은 후 · 시안 A 비교 표」). 비교함의 「비교하기」로 들어옴
+    서버 틀 : preview(서브)
+    경로는 루트 절대경로(/vendor/…, /public-ui/…)로 씁니다. 개발팀은 @{/…} 로 감싸기만 하면 됩니다.
+  -->
+
+  <!-- ① KRDS -->
+  <link rel="stylesheet" href="/vendor/krds/css/component/output.css">
+  <!-- ② 공통 -->
+  <link rel="stylesheet" href="/public-ui/themes/krds-career/pub/_common/resources/css/krds-base.css">
+  <!-- (서버) theme.css — 개발팀 -->
+  <link rel="stylesheet" href="/public-ui/themes/krds-career/pub/_common/resources/css/krds-custom.css">
+  <!-- ③ 아이콘 (.svg-icon.ico-*) -->
+  <link rel="stylesheet" href="/public-ui/themes/krds-career/pub/kr/css/icon.css">
+  <!-- ④ 프로젝트 공통 컴포넌트 (헤더 · 푸터 · 페이지 타이틀 · 유형 칩 · 탭 · 배지 등) -->
+  <link rel="stylesheet" href="/public-ui/themes/krds-career/pub/kr/css/common.css">
+  <!-- ⑤ 화면 전용 -->
+  <link rel="stylesheet" href="/public-ui/themes/krds-career/pub/kr/css/sub03.css">
+
+  <script src="/public-ui/themes/krds-career/pub/_common/resources/js/krds-display.js"></script>
+</head>
+<body>
+  <div id="wrap">
+    <script src="/public-ui/themes/krds-career/pub/kr/tmpl/include.js" data-inc="header"></script>
+
+    <main id="container">
+      <!-- content:start ─ 여기부터 본문. 서버에서는 CMS 콘텐츠 · 기능 화면으로 들어갑니다 -->
+
+      <!-- 페이지 타이틀 -->
+      <div class="cm-page-top cm-page-top--basic">                    <!-- data: 타이틀 타입 (메뉴별 설정) -->
+        <div class="inner">
+          <div class="cm-page-top-util">
+            <nav class="krds-breadcrumb-wrap" aria-label="현재 경로">  <!-- data: 메뉴 경로 -->
+              <ol class="breadcrumb">
+                <li class="home"><a href="javascript:void(0);" class="txt">홈</a></li>
+                <li><a href="javascript:void(0);" class="txt">진학 정보</a></li>
+                <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_01_01.html" class="txt">직업계고 찾기</a></li>
+                <li><a href="javascript:void(0);" class="txt" aria-current="page">학교 비교</a></li>
+              </ol>
+            </nav>
+          </div>
+          <div class="cm-page-title school-vs-title">
+            <h1 class="h-tit">학교 비교</h1>
+            <p class="desc" aria-live="polite">담은 학교 <em class="school-vs-num">3곳</em>을 나란히 비교해요. 학교 이름을 누르면 학교 정보로 이동해요.</p>   <!-- data: 담은 학교 수 -->
+            <div class="cm-page-title-actions">
+              <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_01_01.html" class="krds-btn tertiary navy medium">학교 변경</a>   <!-- 담은 학교를 유지한 채 목록으로 (개발) -->
+              <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_01_01.html" class="krds-btn tertiary navy medium">직업계고 찾기</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 본문 영역 -->
+      <div class="cm-contents">
+        <div class="inner school-vs">
+          <!-- data: 비교함에 담은 학교 2~3곳. 두 곳이면 학교 열을 하나 빼고 묶음 줄 colspan을 3으로, table에 style="--school-vs-num: 2" -->
+          <div class="school-vs-scroll" tabindex="0" role="region" aria-label="학교 비교 표">
+            <table class="school-vs-table">
+              <caption class="sr-only">담은 학교의 개설 학과·교과 과정, 취업·진학, 위치·통학, 입학 전형 비교</caption>
+              <colgroup><col class="school-vs-col"></colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">비교 항목</th>
+                  <th scope="col">
+                    <div class="school-vs-photo">
+                      <img src="/public-ui/themes/krds-career/pub/kr/img/sub03/compare-school1.jpg" alt="">
+                      <button type="button" class="school-vs-del"><i class="svg-icon ico-close" aria-hidden="true"></i><span class="sr-only">천안공업고등학교 비교에서 빼기</span></button>
+                    </div>
+                    <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_01_01_detail.html" class="school-vs-name">천안공업고등학교</a>
+                    <ul class="school-vs-tags"><li class="school-vs-tag">천안시</li><li class="school-vs-tag">공립 · 특성화고</li></ul>
+                  </th>
+                  <th scope="col">
+                    <div class="school-vs-photo">
+                      <img src="/public-ui/themes/krds-career/pub/kr/img/sub03/compare-school2.jpg" alt="">
+                      <button type="button" class="school-vs-del"><i class="svg-icon ico-close" aria-hidden="true"></i><span class="sr-only">연무마이스터고등학교 비교에서 빼기</span></button>
+                    </div>
+                    <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_01_01_detail.html" class="school-vs-name">연무마이스터고등학교</a>
+                    <ul class="school-vs-tags"><li class="school-vs-tag">논산시</li><li class="school-vs-tag">공립 · 마이스터고</li></ul>
+                  </th>
+                  <th scope="col">
+                    <div class="school-vs-photo">
+                      <img src="/public-ui/themes/krds-career/pub/kr/img/sub03/compare-school3.jpg" alt="">
+                      <button type="button" class="school-vs-del"><i class="svg-icon ico-close" aria-hidden="true"></i><span class="sr-only">충남반도체마이스터고등학교 비교에서 빼기</span></button>
+                    </div>
+                    <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_01_01_detail.html" class="school-vs-name">충남반도체마이스터고등학교</a>
+                    <ul class="school-vs-tags"><li class="school-vs-tag">예산군</li><li class="school-vs-tag">공립 · 마이스터고</li></ul>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="rowgroup" colspan="4" class="school-vs-group"><span>개설 학과·교과 과정</span></th></tr>
+                <tr>
+                  <th scope="row">개설 학과</th>
+                  <td><ul class="school-vs-list"><li>메카트로닉스과</li><li>기계과</li><li>전기과</li><li>도시공간건설과</li><li>건축디자인과</li><li>화학공업과</li></ul><p class="school-vs-count">6개 학과</p></td>
+                  <td><ul class="school-vs-list"><li>미래자동차부품가공과</li><li>미래자동차금형과</li><li>미래자동차전기전자과</li></ul><p class="school-vs-count">3개 학과</p></td>
+                  <td><ul class="school-vs-list"><li>디지털전자과</li><li>전기제어과</li><li>반도체융합과</li></ul><p class="school-vs-count">3개 학과</p></td>
+                </tr>
+                <tr>
+                  <th scope="row">교과 과정</th>
+                  <td><dl class="school-vs-dl"><div><dt>메카트로닉스과</dt><dd>전기 회로 · PLC 제어 · 로봇 제어</dd></div><div><dt>기계과</dt><dd>기계 설계 · 기계 가공 · CAD</dd></div><div><dt>전기과</dt><dd>전기 회로 · 전기 설비 · 전기 기기</dd></div><div><dt>화학공업과</dt><dd>화학 분석 · 공정 관리 · 안전 관리</dd></div></dl></td>
+                  <td>CNC 가공 · 금형 · 자동차 전기전자 <span class="school-vs-ex">예시</span></td>
+                  <td>전기 제어 · 정보통신 · 디지털 전자 <span class="school-vs-ex">예시</span></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr><th scope="rowgroup" colspan="4" class="school-vs-group"><span>취업·진학</span></th></tr>
+                <tr>
+                  <th scope="row">취업 분야</th>
+                  <td><ul class="school-vs-tags"><li class="school-vs-tag">제조·설비</li><li class="school-vs-tag">전기</li><li class="school-vs-ex">예시</li></ul></td>
+                  <td><ul class="school-vs-tags"><li class="school-vs-tag">기계 가공</li><li class="school-vs-tag">자동차 부품</li><li class="school-vs-ex">예시</li></ul></td>
+                  <td><ul class="school-vs-tags"><li class="school-vs-tag">반도체</li><li class="school-vs-tag">전자 제조</li><li class="school-vs-ex">예시</li></ul></td>
+                </tr>
+                <tr>
+                  <th scope="row">대표 직무</th>
+                  <td>로봇공학자 · 신재생에너지 발전 기술자 · 메카트로닉스 기술자</td>
+                  <td><span class="school-vs-none">정보 준비 중</span></td>
+                  <td><span class="school-vs-none">정보 준비 중</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">진학 분야</th>
+                  <td><dl class="school-vs-dl"><div><dt>메카트로닉스과</dt><dd>전문대·대학의 기계공학, 로봇공학, 메카트로닉스 관련 학과</dd></div></dl></td>
+                  <td><span class="school-vs-none">정보 준비 중</span></td>
+                  <td><span class="school-vs-none">정보 준비 중</span></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr><th scope="rowgroup" colspan="4" class="school-vs-group"><span>위치·통학</span></th></tr>
+                <tr>
+                  <th scope="row">주소</th>
+                  <td>충남 천안시 동남구 성황5길 17</td>
+                  <td>충남 논산시 연무읍 연무로 268-9</td>
+                  <td>충남 예산군 예산읍 벚꽃로351번길 21</td>
+                </tr>
+                <tr>
+                  <th scope="row">대중교통</th>
+                  <td>천안 시내버스 이용, 성황동 정류장 하차</td>
+                  <td><span class="school-vs-none">정보 준비 중</span></td>
+                  <td><span class="school-vs-none">정보 준비 중</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">자동차</th>
+                  <td>천안IC에서 약 15분</td>
+                  <td><span class="school-vs-none">정보 준비 중</span></td>
+                  <td><span class="school-vs-none">정보 준비 중</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">기숙사</th>
+                  <td><span class="school-vs-none">정보 준비 중</span></td>
+                  <td><span class="school-vs-none">정보 준비 중</span></td>
+                  <td><span class="school-vs-none">정보 준비 중</span></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr><th scope="rowgroup" colspan="4" class="school-vs-group"><span>입학 전형</span></th></tr>
+                <tr>
+                  <th scope="row">기준 학년도</th>
+                  <td>2027학년도</td>
+                  <td><span class="school-vs-none">정보 준비 중</span></td>
+                  <td><span class="school-vs-none">정보 준비 중</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">모집 인원</th>
+                  <td>학과별 2학급 <span class="school-vs-ex">예시</span></td>
+                  <td><span class="school-vs-none">정보 준비 중</span></td>
+                  <td><span class="school-vs-none">정보 준비 중</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">전형</th>
+                  <td>일반 · 특별전형</td>
+                  <td><span class="school-vs-none">정보 준비 중</span></td>
+                  <td><span class="school-vs-none">정보 준비 중</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">원서 접수</th>
+                  <td>2026. 11월 중</td>
+                  <td><span class="school-vs-none">정보 준비 중</span></td>
+                  <td><span class="school-vs-none">정보 준비 중</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">면접</th>
+                  <td>2026. 11월 중</td>
+                  <td><span class="school-vs-none">정보 준비 중</span></td>
+                  <td><span class="school-vs-none">정보 준비 중</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">합격자 발표</th>
+                  <td>2026. 12월 중</td>
+                  <td><span class="school-vs-none">정보 준비 중</span></td>
+                  <td><span class="school-vs-none">정보 준비 중</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">모집요강</th>
+                  <td>2027학년도 신입생 모집요강 (PDF)</td>
+                  <td><span class="school-vs-none">정보 준비 중</span></td>
+                  <td><span class="school-vs-none">정보 준비 중</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="school-vs-note">※ 모집 인원과 일정은 해마다 바뀔 수 있습니다. 정확한 내용은 각 학교 홈페이지의 모집요강을 확인해 주세요.</p>
+          <!-- 학교를 모두 뺐을 때 -->
+          <div class="school-vs-empty" hidden>
+            <p>비교할 학교가 없습니다. 직업계고 찾기에서 학교를 담아 주세요.</p>
+            <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_01_01.html" class="krds-btn primary medium">직업계고 찾기</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- content:end -->
+    </main>
+
+    <script src="/public-ui/themes/krds-career/pub/kr/tmpl/include.js" data-inc="footer"></script>
+  </div>
+
+  <!-- ① KRDS -->
+  <script src="/vendor/krds/js/component/ui-script.js"></script>
+  <!-- ② 공통 -->
+  <script src="/public-ui/themes/krds-career/pub/_common/resources/js/krds-custom.js"></script>
+  <script src="/public-ui/themes/krds-career/pub/_common/resources/js/krds-base.js"></script>
+  <!-- 프로젝트 공통 (이벤트 바로가기 등) -->
+  <script src="/public-ui/themes/krds-career/pub/kr/js/common.js"></script>
+  <!-- (서버) theme.js · menu-popup.js — 개발팀 -->
+  <!-- ③ 화면 전용 -->
+  <script src="/public-ui/themes/krds-career/pub/kr/js/sub03.js"></script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>직업계고 찾기 | AI진로탐색</title>
+  <!--
+    파일 : pub/kr/html/sub03/sub03_01_01_result.html
+    화면 ID : U-03-01-01
+    화면 이름 : 직업계고 찾기 (Figma 「직업계고 찾기 · 상세검색 / 04 상세조건 적용」)
+    서버 틀 : preview(서브)
+    경로는 루트 절대경로(/vendor/…, /public-ui/…)로 씁니다. 개발팀은 @{/…} 로 감싸기만 하면 됩니다.
+  -->
+
+  <!-- ① KRDS -->
+  <link rel="stylesheet" href="/vendor/krds/css/component/output.css">
+  <!-- ② 공통 -->
+  <link rel="stylesheet" href="/public-ui/themes/krds-career/pub/_common/resources/css/krds-base.css">
+  <!-- (서버) theme.css — 개발팀 -->
+  <link rel="stylesheet" href="/public-ui/themes/krds-career/pub/_common/resources/css/krds-custom.css">
+  <!-- ③ 아이콘 (.svg-icon.ico-*) -->
+  <link rel="stylesheet" href="/public-ui/themes/krds-career/pub/kr/css/icon.css">
+  <!-- ④ 프로젝트 공통 컴포넌트 (헤더 · 푸터 · 페이지 타이틀 · 유형 칩 · 탭 · 배지 등) -->
+  <link rel="stylesheet" href="/public-ui/themes/krds-career/pub/kr/css/common.css">
+  <!-- ⑤ 화면 전용 -->
+  <link rel="stylesheet" href="/public-ui/themes/krds-career/pub/kr/css/sub03.css">
+
+  <script src="/public-ui/themes/krds-career/pub/_common/resources/js/krds-display.js"></script>
+</head>
+<body>
+  <div id="wrap">
+    <script src="/public-ui/themes/krds-career/pub/kr/tmpl/include.js" data-inc="header"></script>
+
+    <main id="container">
+      <!-- content:start ─ 여기부터 본문. 서버에서는 CMS 콘텐츠 · 기능 화면으로 들어갑니다 -->
+
+      <!-- 페이지 타이틀 -->
+      <div class="cm-page-top cm-page-top--basic">                    <!-- data: 타이틀 타입 (메뉴별 설정) -->
+        <div class="inner">
+          <div class="cm-page-top-util">
+            <nav class="krds-breadcrumb-wrap" aria-label="현재 경로">  <!-- data: 메뉴 경로 -->
+              <ol class="breadcrumb">
+                <li class="home"><a href="javascript:void(0);" class="txt">홈</a></li>
+                <li><a href="javascript:void(0);" class="txt">진학 정보</a></li>
+                <li><a href="javascript:void(0);" class="txt" aria-current="page">직업계고 찾기</a></li>
+              </ol>
+            </nav>
+          </div>
+          <div class="cm-page-title">
+            <h1 class="h-tit">직업계고 찾기</h1>                        <!-- data: 메뉴 이름 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 본문 영역 : 콘텐츠는 cm-prose 안에 발행됩니다 -->
+      <div class="cm-contents">
+        <div class="inner cm-prose">
+          <!-- 지역 고르기 : 지역 목록 · 충남 지도 -->
+          <section class="school-region">
+            <h2 class="sr-only">지역별 직업계고</h2>
+            <p class="school-region-desc">14개 지역을 누르면 그 지역의 직업계고를 볼 수 있어요.</p>
+            <!-- data: 지역별 학교 수. 고른 지역은 aria-current="true", 학교가 없는 지역은 a 대신 span + .is-empty -->
+            <ul class="school-region-list">
+              <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_01_01.html" class="school-region-item" aria-current="true"><span class="school-region-name">전체</span><span class="school-region-num">38교</span><span class="school-region-arrow"><i class="svg-icon ico-arrow-right" aria-hidden="true"></i></span></a></li>
+              <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_01_01_region.html" class="school-region-item"><span class="school-region-name">천안시</span><span class="school-region-num">6교</span><span class="school-region-arrow"><i class="svg-icon ico-arrow-right" aria-hidden="true"></i></span></a></li>
+              <li><a href="javascript:void(0);" class="school-region-item"><span class="school-region-name">당진시</span><span class="school-region-num">2교</span><span class="school-region-arrow"><i class="svg-icon ico-arrow-right" aria-hidden="true"></i></span></a></li>
+              <li><a href="javascript:void(0);" class="school-region-item"><span class="school-region-name">태안군</span><span class="school-region-num">1교</span><span class="school-region-arrow"><i class="svg-icon ico-arrow-right" aria-hidden="true"></i></span></a></li>
+              <li><a href="javascript:void(0);" class="school-region-item"><span class="school-region-name">홍성군</span><span class="school-region-num">3교</span><span class="school-region-arrow"><i class="svg-icon ico-arrow-right" aria-hidden="true"></i></span></a></li>
+              <li><a href="javascript:void(0);" class="school-region-item"><span class="school-region-name">청양군</span><span class="school-region-num">1교</span><span class="school-region-arrow"><i class="svg-icon ico-arrow-right" aria-hidden="true"></i></span></a></li>
+              <li><span class="school-region-item is-empty"><span class="school-region-name">계룡시</span><span class="school-region-num">0교</span><span class="school-region-arrow"><i class="svg-icon ico-arrow-right" aria-hidden="true"></i></span></span></li>
+              <li><a href="javascript:void(0);" class="school-region-item"><span class="school-region-name">논산시</span><span class="school-region-num">5교</span><span class="school-region-arrow"><i class="svg-icon ico-arrow-right" aria-hidden="true"></i></span></a></li>
+              <li><a href="javascript:void(0);" class="school-region-item"><span class="school-region-name">금산군</span><span class="school-region-num">2교</span><span class="school-region-arrow"><i class="svg-icon ico-arrow-right" aria-hidden="true"></i></span></a></li>
+              <li><a href="javascript:void(0);" class="school-region-item"><span class="school-region-name">아산시</span><span class="school-region-num">2교</span><span class="school-region-arrow"><i class="svg-icon ico-arrow-right" aria-hidden="true"></i></span></a></li>
+              <li><a href="javascript:void(0);" class="school-region-item"><span class="school-region-name">서산시</span><span class="school-region-num">2교</span><span class="school-region-arrow"><i class="svg-icon ico-arrow-right" aria-hidden="true"></i></span></a></li>
+              <li><a href="javascript:void(0);" class="school-region-item"><span class="school-region-name">예산군</span><span class="school-region-num">3교</span><span class="school-region-arrow"><i class="svg-icon ico-arrow-right" aria-hidden="true"></i></span></a></li>
+              <li><a href="javascript:void(0);" class="school-region-item"><span class="school-region-name">공주시</span><span class="school-region-num">3교</span><span class="school-region-arrow"><i class="svg-icon ico-arrow-right" aria-hidden="true"></i></span></a></li>
+              <li><a href="javascript:void(0);" class="school-region-item"><span class="school-region-name">보령시</span><span class="school-region-num">3교</span><span class="school-region-arrow"><i class="svg-icon ico-arrow-right" aria-hidden="true"></i></span></a></li>
+              <li><a href="javascript:void(0);" class="school-region-item"><span class="school-region-name">부여군</span><span class="school-region-num">3교</span><span class="school-region-arrow"><i class="svg-icon ico-arrow-right" aria-hidden="true"></i></span></a></li>
+              <li><a href="javascript:void(0);" class="school-region-item"><span class="school-region-name">서천군</span><span class="school-region-num">2교</span><span class="school-region-arrow"><i class="svg-icon ico-arrow-right" aria-hidden="true"></i></span></a></li>
+            </ul>
+            <div class="school-map">
+              <img src="/public-ui/themes/krds-career/pub/kr/img/sub03/map-chungnam.svg" alt="충청남도 시군 지도">
+              <!-- data: 지역별 학교 수 (위 목록과 같은 값). --x · --y 는 지도 안 라벨 자리 -->
+              <ul>
+                <li style="--x:436;--y:112"><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_01_01_region.html" class="school-map-label">천안시<em>6교</em></a></li>
+                <li style="--x:342;--y:110"><a href="javascript:void(0);" class="school-map-label">아산시<em>2교</em></a></li>
+                <li style="--x:202;--y:60"><a href="javascript:void(0);" class="school-map-label">당진시<em>2교</em></a></li>
+                <li style="--x:120;--y:118"><a href="javascript:void(0);" class="school-map-label">서산시<em>2교</em></a></li>
+                <li style="--x:32;--y:132"><a href="javascript:void(0);" class="school-map-label">태안군<em>1교</em></a></li>
+                <li style="--x:259;--y:184"><a href="javascript:void(0);" class="school-map-label">예산군<em>3교</em></a></li>
+                <li style="--x:189;--y:236"><a href="javascript:void(0);" class="school-map-label">홍성군<em>3교</em></a></li>
+                <li style="--x:383;--y:285"><a href="javascript:void(0);" class="school-map-label">공주시<em>3교</em></a></li>
+                <li style="--x:287;--y:312"><a href="javascript:void(0);" class="school-map-label">청양군<em>1교</em></a></li>
+                <li style="--x:181;--y:356"><a href="javascript:void(0);" class="school-map-label">보령시<em>3교</em></a></li>
+                <li style="--x:487;--y:394"><span class="school-map-label is-empty">계룡시</span></li>
+                <li style="--x:287;--y:409"><a href="javascript:void(0);" class="school-map-label">부여군<em>3교</em></a></li>
+                <li style="--x:419;--y:440"><a href="javascript:void(0);" class="school-map-label">논산시<em>5교</em></a></li>
+                <li style="--x:224;--y:484"><a href="javascript:void(0);" class="school-map-label">서천군<em>2교</em></a></li>
+                <li style="--x:556;--y:477"><a href="javascript:void(0);" class="school-map-label">금산군<em>2교</em></a></li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- 검색 · 학교 목록 -->
+          <section class="school-list">
+            <form class="school-search is-applied" role="search" action="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_01_01_result.html" method="get">
+              <div class="school-search-box">
+                <!-- 지역 선택 : 모바일(767 이하)에서만 보임. 위 지역 목록을 대신함. data: 지역별 학교 수(위 목록과 같은 값), 고른 지역은 selected, 학교가 없는 지역은 disabled -->
+                <div class="school-search-region">
+                  <label for="school-region-select" class="sr-only">지역 선택</label>
+                  <select id="school-region-select" name="region" class="krds-form-select large">
+                    <option value="" selected>전체 (38교)</option>
+                    <option value="cheonan">천안시 (6교)</option>
+                    <option value="dangjin">당진시 (2교)</option>
+                    <option value="taean">태안군 (1교)</option>
+                    <option value="hongseong">홍성군 (3교)</option>
+                    <option value="cheongyang">청양군 (1교)</option>
+                    <option value="gyeryong" disabled>계룡시 (0교)</option>
+                    <option value="nonsan">논산시 (5교)</option>
+                    <option value="geumsan">금산군 (2교)</option>
+                    <option value="asan">아산시 (2교)</option>
+                    <option value="seosan">서산시 (2교)</option>
+                    <option value="yesan">예산군 (3교)</option>
+                    <option value="gongju">공주시 (3교)</option>
+                    <option value="boryeong">보령시 (3교)</option>
+                    <option value="buyeo">부여군 (3교)</option>
+                    <option value="seocheon">서천군 (2교)</option>
+                  </select>
+                </div>
+                <div class="school-search-field">
+                  <label for="school-keyword" class="sr-only">학교명 또는 학과명 검색</label>
+                  <input type="text" id="school-keyword" name="keyword" class="krds-input large" placeholder="검색어를 입력하세요 (학교명 또는 학과명)" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="school-auto">
+                  <!-- 자동완성 : 글자를 입력하면 열림 (kr/js/sub03.js). data: 검색어가 들어간 학교 · 학과. 아래는 「기계」 예시 -->
+                  <div class="school-auto" id="school-auto" role="listbox" aria-label="검색어 자동완성" hidden>
+                    <div class="school-auto-group" role="group" aria-labelledby="school-auto-tit1">
+                    <p class="school-auto-tit" id="school-auto-tit1">학교</p>
+                    <a href="javascript:void(0);" class="school-auto-item" role="option" id="school-auto-1" aria-selected="false" tabindex="-1"><span class="school-auto-name">○○<mark>기계</mark>공업고등학교</span><span class="school-auto-go">학교 상세 보기 <span aria-hidden="true">›</span></span></a>
+                    </div>
+                    <div class="school-auto-group" role="group" aria-labelledby="school-auto-tit2">
+                    <p class="school-auto-tit" id="school-auto-tit2">학과</p>
+                    <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_01_01_result.html" class="school-auto-item" role="option" id="school-auto-2" aria-selected="false" tabindex="-1"><span class="school-auto-name"><mark>기계</mark>과</span><span class="school-auto-go">개설 학교 보기 <span aria-hidden="true">›</span></span></a>
+                    <a href="javascript:void(0);" class="school-auto-item" role="option" id="school-auto-3" aria-selected="false" tabindex="-1"><span class="school-auto-name">동력<mark>기계</mark>과</span><span class="school-auto-go">개설 학교 보기 <span aria-hidden="true">›</span></span></a>
+                    <a href="javascript:void(0);" class="school-auto-item" role="option" id="school-auto-4" aria-selected="false" tabindex="-1"><span class="school-auto-name">정밀<mark>기계</mark>과</span><span class="school-auto-go">개설 학교 보기 <span aria-hidden="true">›</span></span></a>
+                    <a href="javascript:void(0);" class="school-auto-item" role="option" id="school-auto-5" aria-selected="false" tabindex="-1"><span class="school-auto-name">철강<mark>기계</mark>과</span><span class="school-auto-go">개설 학교 보기 <span aria-hidden="true">›</span></span></a>
+                    <a href="javascript:void(0);" class="school-auto-item" role="option" id="school-auto-6" aria-selected="false" tabindex="-1"><span class="school-auto-name">항공<mark>기계</mark>과</span><span class="school-auto-go">개설 학교 보기 <span aria-hidden="true">›</span></span></a>
+                    </div>
+                    <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_01_01_result.html" class="school-auto-all" role="option" id="school-auto-all" aria-selected="false" tabindex="-1"><span class="school-auto-word">‘기계’가</span> 포함된 학교명·학과명 전체 검색 <span aria-hidden="true">›</span></a>
+                  </div>
+                </div>
+                <button type="submit" class="krds-btn primary large">검색</button>
+                <button type="button" class="krds-btn tertiary large school-dept-toggle" aria-expanded="false" aria-controls="school-dept-panel">학과로 찾기 1 <i class="svg-icon ico-arrow-down" aria-hidden="true"></i></button>
+              </div>
+
+              <!-- 학과로 찾기 : 분야별 학과 선택 (kr/js/sub03.js). data: 분야 · 학과 목록. ○○과는 자리 표시 -->
+              <div class="school-dept-panel" id="school-dept-panel" hidden>
+                <div class="school-dept-body">
+                  <ul class="school-field-list" aria-label="관심 분야">
+                  <li><button type="button" class="school-field" data-field="all" aria-pressed="false"><span>전체</span><span class="school-field-num">84개</span></button></li>
+                  <li><button type="button" class="school-field" data-field="machine" aria-pressed="true"><span>기계·자동차·로봇</span><span class="school-field-num">13개</span></button></li>
+                  <li><button type="button" class="school-field" data-field="electric" aria-pressed="false"><span>전기·전자·에너지</span><span class="school-field-num">8개</span></button></li>
+                  <li><button type="button" class="school-field" data-field="build" aria-pressed="false"><span>건설·안전·화학</span><span class="school-field-num">6개</span></button></li>
+                  <li><button type="button" class="school-field" data-field="it" aria-pressed="false"><span>IT·콘텐츠·예술</span><span class="school-field-num">9개</span></button></li>
+                  <li><button type="button" class="school-field" data-field="biz" aria-pressed="false"><span>경영·금융·사무</span><span class="school-field-num">16개</span></button></li>
+                  <li><button type="button" class="school-field" data-field="trade" aria-pressed="false"><span>유통·관광·무역</span><span class="school-field-num">10개</span></button></li>
+                  <li><button type="button" class="school-field" data-field="public" aria-pressed="false"><span>공공·국방</span><span class="school-field-num">3개</span></button></li>
+                  <li><button type="button" class="school-field" data-field="farm" aria-pressed="false"><span>농업·식품·해양</span><span class="school-field-num">15개</span></button></li>
+                  <li><button type="button" class="school-field" data-field="health" aria-pressed="false"><span>보건·미용</span><span class="school-field-num">4개</span></button></li>
+                  </ul>
+                  <div class="school-dept-cnt">
+                    <p class="school-dept-tit" aria-live="polite"><strong>기계·자동차·로봇</strong> <em>13개</em></p>
+                    <ul class="school-dept-list">
+                    <li data-field="machine"><label class="school-dept"><input type="checkbox" name="dept" value="기계과" checked><span>기계과</span></label></li>
+                    <li data-field="machine"><label class="school-dept"><input type="checkbox" name="dept" value="동력기계과"><span>동력기계과</span></label></li>
+                    <li data-field="machine"><label class="school-dept"><input type="checkbox" name="dept" value="정밀기계과"><span>정밀기계과</span></label></li>
+                    <li data-field="machine"><label class="school-dept"><input type="checkbox" name="dept" value="철강기계과"><span>철강기계과</span></label></li>
+                    <li data-field="machine"><label class="school-dept"><input type="checkbox" name="dept" value="항공기계과"><span>항공기계과</span></label></li>
+                    <li data-field="machine"><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="machine"><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="machine"><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="machine"><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="machine"><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="machine"><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="machine"><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="machine"><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="electric" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="electric" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="electric" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="electric" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="electric" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="electric" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="electric" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="electric" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="build" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="build" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="build" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="build" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="build" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="build" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="it" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="it" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="it" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="it" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="it" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="it" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="it" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="it" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="it" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="biz" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="biz" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="biz" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="biz" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="biz" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="biz" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="biz" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="biz" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="biz" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="biz" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="biz" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="biz" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="biz" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="biz" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="biz" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="biz" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="trade" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="trade" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="trade" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="trade" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="trade" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="trade" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="trade" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="trade" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="trade" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="trade" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="public" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="public" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="public" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="farm" hidden><label class="school-dept"><input type="checkbox" name="dept" value="그린바이오과"><span>그린바이오과</span></label></li>
+                    <li data-field="farm" hidden><label class="school-dept"><input type="checkbox" name="dept" value="바이오식품과"><span>바이오식품과</span></label></li>
+                    <li data-field="farm" hidden><label class="school-dept"><input type="checkbox" name="dept" value="바이오제약과"><span>바이오제약과</span></label></li>
+                    <li data-field="farm" hidden><label class="school-dept"><input type="checkbox" name="dept" value="반려동물과"><span>반려동물과</span></label></li>
+                    <li data-field="farm" hidden><label class="school-dept"><input type="checkbox" name="dept" value="생태경관디자인과"><span>생태경관디자인과</span></label></li>
+                    <li data-field="farm" hidden><label class="school-dept"><input type="checkbox" name="dept" value="스마트팜과"><span>스마트팜과</span></label></li>
+                    <li data-field="farm" hidden><label class="school-dept"><input type="checkbox" name="dept" value="식품가공과"><span>식품가공과</span></label></li>
+                    <li data-field="farm" hidden><label class="school-dept"><input type="checkbox" name="dept" value="식품제조공정과"><span>식품제조공정과</span></label></li>
+                    <li data-field="farm" hidden><label class="school-dept"><input type="checkbox" name="dept" value="식품제조과"><span>식품제조과</span></label></li>
+                    <li data-field="farm" hidden><label class="school-dept"><input type="checkbox" name="dept" value="식품품질관리과"><span>식품품질관리과</span></label></li>
+                    <li data-field="farm" hidden><label class="school-dept"><input type="checkbox" name="dept" value="자영수산과"><span>자영수산과</span></label></li>
+                    <li data-field="farm" hidden><label class="school-dept"><input type="checkbox" name="dept" value="조경과"><span>조경과</span></label></li>
+                    <li data-field="farm" hidden><label class="school-dept"><input type="checkbox" name="dept" value="축산자원개발과"><span>축산자원개발과</span></label></li>
+                    <li data-field="farm" hidden><label class="school-dept"><input type="checkbox" name="dept" value="치유농업과"><span>치유농업과</span></label></li>
+                    <li data-field="farm" hidden><label class="school-dept"><input type="checkbox" name="dept" value="해양생산과"><span>해양생산과</span></label></li>
+                    <li data-field="health" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="health" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="health" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    <li data-field="health" hidden><label class="school-dept"><input type="checkbox" name="dept" value="○○과"><span>○○과</span></label></li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="school-dept-foot">
+                  <p class="school-dept-sel">선택한 학과 <em>1개</em></p>
+                  <div class="school-chip-list">
+                    <button type="button" class="school-chip"><strong>기계과</strong><span class="school-chip-x" aria-hidden="true">×</span><span class="sr-only">선택 해제</span></button>
+                  </div>
+                  <button type="button" class="school-dept-clear">전체 해제</button>
+                  <p class="school-dept-guide">선택한 학과 중 하나 이상을 운영하는 학교</p>
+                  <button type="submit" class="krds-btn primary large">검색 결과 3개교 보기</button>   <!-- data: 선택한 학과로 찾은 학교 수 (중복 학교 제외) -->
+                </div>
+              </div>
+            </form>
+
+            <!-- 고른 조건. data: 지역 · 학과 -->
+            <div class="school-cond">
+              <div class="school-chip-list">
+                <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_01_01.html" class="school-chip"><span>학과</span><strong>기계과</strong><span class="school-chip-x" aria-hidden="true">×</span><span class="sr-only">조건 지우기</span></a>
+              </div>
+              <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_01_01.html" class="school-cond-reset"><i class="svg-icon ico-reset" aria-hidden="true"></i>전체 초기화</a>
+              <a href="javascript:void(0);" class="school-cond-link">기계과 알아보기 <span aria-hidden="true">›</span></a>
+            </div>
+
+            <div class="school-list-head">
+              <h2 class="school-list-tit">기계과가 있는 학교 <em>3 교</em></h2>       <!-- data: 고른 지역 · 학교 수 -->
+              <div class="krds-form-check medium">
+                <input type="checkbox" id="school-dorm">
+                <label for="school-dorm">기숙사 있는 학교만</label>
+              </div>
+            </div>
+
+            <!-- data: 학교 목록 (유형 · 기숙사 여부 · 학교명 · 지역 · 대표 학과) -->
+            <ul class="school-card-list">
+              <li class="school-card">
+                <div class="school-card-info">
+                  <div class="school-card-badge">
+                    <span class="krds-badge bg-light-primary">특성화고</span>
+                  </div>
+                  <h3 class="school-card-name">천안공업고등학교</h3>
+                  <p class="school-card-desc">천안시 · 기계과</p>
+                </div>
+                <div class="school-card-foot">
+                  <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_01_01_view.html" class="school-card-link"><span class="sr-only">천안공업고등학교 </span>학교 자세히 보기 <i class="svg-icon ico-arrow-right" aria-hidden="true"></i></a>
+                  <button type="button" class="krds-btn tertiary navy small school-card-compare" aria-pressed="false"><span class="sr-only">천안공업고등학교 </span><span class="school-card-compare-txt">+ 비교</span></button>
+                </div>
+              </li>
+              <li class="school-card">
+                <div class="school-card-info">
+                  <div class="school-card-badge">
+                    <span class="krds-badge bg-light-primary">특성화고</span>
+                    <span class="krds-badge outline-gray">기숙사</span>
+                  </div>
+                  <h3 class="school-card-name">○○고등학교</h3>
+                  <p class="school-card-desc">지역 · 기계과</p>
+                </div>
+                <div class="school-card-foot">
+                  <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_01_01_view.html" class="school-card-link"><span class="sr-only">○○고등학교 </span>학교 자세히 보기 <i class="svg-icon ico-arrow-right" aria-hidden="true"></i></a>
+                  <button type="button" class="krds-btn tertiary navy small school-card-compare" aria-pressed="false"><span class="sr-only">○○고등학교 </span><span class="school-card-compare-txt">+ 비교</span></button>
+                </div>
+              </li>
+              <li class="school-card">
+                <div class="school-card-info">
+                  <div class="school-card-badge">
+                    <span class="krds-badge bg-light-primary">특성화고</span>
+                    <span class="krds-badge outline-gray">기숙사</span>
+                  </div>
+                  <h3 class="school-card-name">○○고등학교</h3>
+                  <p class="school-card-desc">지역 · 기계과</p>
+                </div>
+                <div class="school-card-foot">
+                  <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_01_01_view.html" class="school-card-link"><span class="sr-only">○○고등학교 </span>학교 자세히 보기 <i class="svg-icon ico-arrow-right" aria-hidden="true"></i></a>
+                  <button type="button" class="krds-btn tertiary navy small school-card-compare" aria-pressed="false"><span class="sr-only">○○고등학교 </span><span class="school-card-compare-txt">+ 비교</span></button>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <!-- 비교함 : 학교 카드의 「+ 비교」를 누르면 화면 아래에 고정으로 나타남 (최대 3곳, 2곳부터 비교하기 가능 · kr/js/sub03.js) -->
+          <section class="school-compare" aria-label="비교함" hidden>
+            <div class="school-compare-inner">
+              <p class="school-compare-num" aria-live="polite">비교함 <em>0</em> / 3</p>
+              <ul class="school-compare-list"></ul>
+              <div class="school-compare-btns">
+                <button type="button" class="school-compare-clear">모두 빼기</button>
+                <button type="button" class="krds-btn primary white medium school-compare-go" data-href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_01_01_compare.html" disabled>비교하기</button>   <!-- 누르면 학교 비교 화면으로 (개발) -->
+              </div>
+            </div>
+            <!-- 담은 학교 한 칸 · 빈 자리 모양 (스크립트가 복사해서 씀) -->
+            <template class="school-compare-tmpl">
+              <li class="school-compare-item"><span class="school-compare-name">학교명</span><button type="button" class="school-compare-del"><i class="svg-icon ico-close" aria-hidden="true"></i><span class="sr-only">빼기</span></button></li>
+              <li class="school-compare-empty">+ <span>1</span>곳 더 담을 수 있어요</li>
+            </template>
+          </section>
+        </div>
+      </div>
+
+      <!-- content:end -->
+    </main>
+
+    <script src="/public-ui/themes/krds-career/pub/kr/tmpl/include.js" data-inc="footer"></script>
+  </div>
+
+  <!-- ① KRDS -->
+  <script src="/vendor/krds/js/component/ui-script.js"></script>
+  <!-- ② 공통 -->
+  <script src="/public-ui/themes/krds-career/pub/_common/resources/js/krds-custom.js"></script>
+  <script src="/public-ui/themes/krds-career/pub/_common/resources/js/krds-base.js"></script>
+  <!-- 프로젝트 공통 (이벤트 바로가기 등) -->
+  <script src="/public-ui/themes/krds-career/pub/kr/js/common.js"></script>
+  <!-- (서버) theme.js · menu-popup.js — 개발팀 -->
+  <!-- ③ 화면 전용 -->
+  <script src="/public-ui/themes/krds-career/pub/kr/js/sub03.js"></script>
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>관심 학과 찾기 | AI진로탐색</title>
+  <!--
+    파일 : pub/kr/html/sub03/sub03_02_01.html
+    화면 ID : U-03-02-01
+    화면 이름 : 관심 학과 찾기 (Figma 「관심 학과 찾기 / 01 카드형 · 01-2 목록형 · 02 이름순 · 03 검색 입력 중」)
+    서버 틀 : preview(서브)
+    경로는 루트 절대경로(/vendor/…, /public-ui/…)로 씁니다. 개발팀은 @{/…} 로 감싸기만 하면 됩니다.
+  -->
+
+  <!-- ① KRDS -->
+  <link rel="stylesheet" href="/vendor/krds/css/component/output.css">
+  <!-- ② 공통 -->
+  <link rel="stylesheet" href="/public-ui/themes/krds-career/pub/_common/resources/css/krds-base.css">
+  <!-- (서버) theme.css — 개발팀 -->
+  <link rel="stylesheet" href="/public-ui/themes/krds-career/pub/_common/resources/css/krds-custom.css">
+  <!-- ③ 아이콘 (.svg-icon.ico-*) -->
+  <link rel="stylesheet" href="/public-ui/themes/krds-career/pub/kr/css/icon.css">
+  <!-- ④ 프로젝트 공통 컴포넌트 (헤더 · 푸터 · 페이지 타이틀 · 유형 칩 · 탭 · 배지 등) -->
+  <link rel="stylesheet" href="/public-ui/themes/krds-career/pub/kr/css/common.css">
+  <!-- ⑤ 화면 전용 -->
+  <link rel="stylesheet" href="/public-ui/themes/krds-career/pub/kr/css/sub03.css">
+
+  <script src="/public-ui/themes/krds-career/pub/_common/resources/js/krds-display.js"></script>
+</head>
+<body>
+  <div id="wrap">
+    <script src="/public-ui/themes/krds-career/pub/kr/tmpl/include.js" data-inc="header"></script>
+
+    <main id="container">
+      <!-- content:start ─ 여기부터 본문. 서버에서는 CMS 콘텐츠 · 기능 화면으로 들어갑니다 -->
+
+      <!-- 페이지 타이틀 · 검색 -->
+      <div class="cm-page-top cm-page-top--basic dept-top">           <!-- data: 타이틀 타입 (메뉴별 설정) -->
+        <div class="inner">
+          <div class="cm-page-top-util">
+            <nav class="krds-breadcrumb-wrap" aria-label="현재 경로">  <!-- data: 메뉴 경로 -->
+              <ol class="breadcrumb">
+                <li class="home"><a href="javascript:void(0);" class="txt">홈</a></li>
+                <li><a href="javascript:void(0);" class="txt">진학 정보</a></li>
+                <li><a href="javascript:void(0);" class="txt" aria-current="page">관심 학과 찾기</a></li>
+              </ol>
+            </nav>
+          </div>
+          <div class="cm-page-title">
+            <h1 class="h-tit">관심 학과 찾기</h1>                      <!-- data: 메뉴 이름 -->
+            <form class="dept-search" role="search" action="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_01_result.html" method="get">
+              <div class="school-search-field">
+                <label for="dept-keyword" class="sr-only">학과명 또는 직업명 검색</label>
+                <input type="text" id="dept-keyword" name="keyword" class="krds-input medium" placeholder="학과나 직업 이름으로 찾기" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="school-auto">
+                <button type="button" class="dept-search-clear" hidden><i class="svg-icon ico-close" aria-hidden="true"></i><span class="sr-only">입력 지우기</span></button>
+                <!-- 자동완성 : 글자를 입력하면 열림 (kr/js/sub03.js). data: 검색어가 들어간 학과 · 관련 직업. 아래는 「로봇」 예시 -->
+                <div class="school-auto" id="school-auto" role="listbox" aria-label="검색어 자동완성" hidden>
+                  <div class="school-auto-group" role="group" aria-labelledby="school-auto-tit1">
+                    <p class="school-auto-tit" id="school-auto-tit1">학과명</p>
+                    <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html" class="school-auto-item school-auto-item--name" role="option" id="school-auto-1" aria-selected="false" tabindex="-1"><span class="school-auto-name">철강로봇융합과</span></a>
+                  </div>
+                  <div class="school-auto-group" role="group" aria-labelledby="school-auto-tit2">
+                    <p class="school-auto-tit" id="school-auto-tit2">관련 직업</p>
+                    <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_01_result.html" class="school-auto-item" role="option" id="school-auto-2" aria-selected="false" tabindex="-1"><span class="school-auto-name">로봇공학자</span><span class="school-auto-go">관련 학과 보기 <span aria-hidden="true">›</span></span></a>
+                    <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_01_result.html" class="school-auto-item" role="option" id="school-auto-3" aria-selected="false" tabindex="-1"><span class="school-auto-name">로봇 제어 기술자</span><span class="school-auto-go">관련 학과 보기 <span aria-hidden="true">›</span></span></a>
+                    <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_01_result.html" class="school-auto-item" role="option" id="school-auto-4" aria-selected="false" tabindex="-1"><span class="school-auto-name">로봇 제작 기술자</span><span class="school-auto-go">관련 학과 보기 <span aria-hidden="true">›</span></span></a>
+                  </div>
+                  <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_01_result.html" class="school-auto-all" role="option" id="school-auto-all" aria-selected="false" tabindex="-1"><span class="school-auto-word">‘로봇’</span> 관련 학과 모두 보기 <span aria-hidden="true">›</span></a>
+                </div>
+              </div>
+              <button type="submit" class="krds-btn primary medium">검색</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- 본문 영역 : 콘텐츠는 cm-prose 안에 발행됩니다 -->
+      <div class="cm-contents">
+        <div class="inner cm-prose">
+          <!-- 관심 분야 고르기 -->
+          <section class="dept-field">
+            <h2 class="dept-field-tit">어떤 분야에 관심이 있나요?</h2>
+            <!-- data: 분야별 학과 수. 고른 분야는 aria-current="true" -->
+            <ul class="dept-field-list">
+              <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_01.html" class="dept-field-item" aria-current="true"><span class="dept-field-name">전체 학과</span><span class="dept-field-num">84개</span><span class="dept-field-arrow"><i class="svg-icon ico-arrow-right" aria-hidden="true"></i></span></a></li>
+              <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_01_field.html" class="dept-field-item"><span class="dept-field-name">기계·자동차·로봇</span><span class="dept-field-num">13개</span><span class="dept-field-arrow"><i class="svg-icon ico-arrow-right" aria-hidden="true"></i></span></a></li>
+              <li><a href="javascript:void(0);" class="dept-field-item"><span class="dept-field-name">전기·전자·에너지</span><span class="dept-field-num">8개</span><span class="dept-field-arrow"><i class="svg-icon ico-arrow-right" aria-hidden="true"></i></span></a></li>
+              <li><a href="javascript:void(0);" class="dept-field-item"><span class="dept-field-name">건설·안전·화학</span><span class="dept-field-num">6개</span><span class="dept-field-arrow"><i class="svg-icon ico-arrow-right" aria-hidden="true"></i></span></a></li>
+              <li><a href="javascript:void(0);" class="dept-field-item"><span class="dept-field-name">IT·콘텐츠·예술</span><span class="dept-field-num">9개</span><span class="dept-field-arrow"><i class="svg-icon ico-arrow-right" aria-hidden="true"></i></span></a></li>
+              <li><a href="javascript:void(0);" class="dept-field-item"><span class="dept-field-name">경영·금융·사무</span><span class="dept-field-num">16개</span><span class="dept-field-arrow"><i class="svg-icon ico-arrow-right" aria-hidden="true"></i></span></a></li>
+              <li><a href="javascript:void(0);" class="dept-field-item"><span class="dept-field-name">유통·관광·무역</span><span class="dept-field-num">10개</span><span class="dept-field-arrow"><i class="svg-icon ico-arrow-right" aria-hidden="true"></i></span></a></li>
+              <li><a href="javascript:void(0);" class="dept-field-item"><span class="dept-field-name">공공·국방</span><span class="dept-field-num">3개</span><span class="dept-field-arrow"><i class="svg-icon ico-arrow-right" aria-hidden="true"></i></span></a></li>
+              <li><a href="javascript:void(0);" class="dept-field-item"><span class="dept-field-name">농업·식품·해양</span><span class="dept-field-num">15개</span><span class="dept-field-arrow"><i class="svg-icon ico-arrow-right" aria-hidden="true"></i></span></a></li>
+              <li><a href="javascript:void(0);" class="dept-field-item"><span class="dept-field-name">보건·미용</span><span class="dept-field-num">4개</span><span class="dept-field-arrow"><i class="svg-icon ico-arrow-right" aria-hidden="true"></i></span></a></li>
+            </ul>
+          </section>
+
+          <!-- 학과 목록 : 보기 전환은 data-view 값(card / list / name)만 바꿉니다 (kr/js/sub03.js) -->
+          <section class="dept-result" data-view="card">
+            <div class="dept-head">
+              <h2 class="dept-tit">전체 학과 <em>84개</em></h2>
+              <div class="dept-switch" role="group" aria-label="보기 방식">
+                <button type="button" data-view="card" aria-pressed="true">카드형</button>
+                <button type="button" data-view="list" aria-pressed="false">목록형</button>
+                <button type="button" data-view="name" aria-pressed="false">이름순</button>
+              </div>
+            </div>
+
+            <!-- 카드형 · 목록형 : data: 학과 사진 · 학과명 · 연계 직업(카드형은 대표 직업 외 N개, 목록형은 전체) · 운영 학교 수 -->
+            <ul class="dept-list">
+              <li>
+                <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html" class="dept-card">
+                  <img src="/public-ui/themes/krds-career/pub/kr/img/sub03/dept-mecha.jpg" alt="" class="dept-card-img">
+                  <span class="dept-card-body">
+                    <strong class="dept-card-name">메카트로닉스과</strong>
+                    <span class="dept-card-job">로봇공학자 외 1개</span>
+                    <span class="dept-card-tags"><span>로봇공학자</span><span>메카트로닉스 기술자</span></span>
+                    <span class="dept-card-num">운영 학교 3곳</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html" class="dept-card">
+                  <img src="/public-ui/themes/krds-career/pub/kr/img/sub03/dept-machine.jpg" alt="" class="dept-card-img">
+                  <span class="dept-card-body">
+                    <strong class="dept-card-name">기계과</strong>
+                    <span class="dept-card-job">로봇공학자</span>
+                    <span class="dept-card-tags"><span>로봇공학자</span></span>
+                    <span class="dept-card-num">운영 학교 4곳</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html" class="dept-card">
+                  <img src="/public-ui/themes/krds-career/pub/kr/img/sub03/dept-electric.jpg" alt="" class="dept-card-img">
+                  <span class="dept-card-body">
+                    <strong class="dept-card-name">전기과</strong>
+                    <span class="dept-card-job">신재생에너지 발전 기술자 외 1개</span>
+                    <span class="dept-card-tags"><span>신재생에너지 발전 기술자</span><span>휴머노이드 AI 개발자</span></span>
+                    <span class="dept-card-num">운영 학교 5곳</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html" class="dept-card">
+                  <img src="/public-ui/themes/krds-career/pub/kr/img/sub03/dept-city.jpg" alt="" class="dept-card-img">
+                  <span class="dept-card-body">
+                    <strong class="dept-card-name">도시공간건설과</strong>
+                    <span class="dept-card-job">BIM 전문가 (건축정보모델링) 외 1개</span>
+                    <span class="dept-card-tags"><span>BIM 전문가 (건축정보모델링)</span><span>기후 테크 전문가</span></span>
+                    <span class="dept-card-num">운영 학교 2곳</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html" class="dept-card">
+                  <img src="/public-ui/themes/krds-career/pub/kr/img/sub03/dept-steelrobot.jpg" alt="" class="dept-card-img">
+                  <span class="dept-card-body">
+                    <strong class="dept-card-name">철강로봇융합과</strong>
+                    <span class="dept-card-job">로봇공학자 외 1개</span>
+                    <span class="dept-card-tags"><span>로봇공학자</span><span>휴머노이드 AI 개발자</span></span>
+                    <span class="dept-card-num">운영 학교 1곳</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html" class="dept-card">
+                  <img src="/public-ui/themes/krds-career/pub/kr/img/sub03/dept-control.jpg" alt="" class="dept-card-img">
+                  <span class="dept-card-body">
+                    <strong class="dept-card-name">전기제어과</strong>
+                    <span class="dept-card-job">신재생에너지 발전 기술자</span>
+                    <span class="dept-card-tags"><span>신재생에너지 발전 기술자</span></span>
+                    <span class="dept-card-num">운영 학교 2곳</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html" class="dept-card">
+                  <img src="/public-ui/themes/krds-career/pub/kr/img/sub03/dept-software.jpg" alt="" class="dept-card-img">
+                  <span class="dept-card-body">
+                    <strong class="dept-card-name">소프트웨어개발과</strong>
+                    <span class="dept-card-job">소프트웨어 개발자 외 1개</span>
+                    <span class="dept-card-tags"><span>소프트웨어 개발자</span><span>앱 개발자</span></span>
+                    <span class="dept-card-num">운영 학교 2곳</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html" class="dept-card">
+                  <img src="/public-ui/themes/krds-career/pub/kr/img/sub03/dept-nurse.jpg" alt="" class="dept-card-img">
+                  <span class="dept-card-body">
+                    <strong class="dept-card-name">보건간호과</strong>
+                    <span class="dept-card-job">간호조무사 외 1개</span>
+                    <span class="dept-card-tags"><span>간호조무사</span><span>병원 코디네이터</span></span>
+                    <span class="dept-card-num">운영 학교 2곳</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html" class="dept-card">
+                  <img src="/public-ui/themes/krds-career/pub/kr/img/sub03/dept-smartfarm.jpg" alt="" class="dept-card-img">
+                  <span class="dept-card-body">
+                    <strong class="dept-card-name">스마트팜과</strong>
+                    <span class="dept-card-job">스마트팜 운영자 외 1개</span>
+                    <span class="dept-card-tags"><span>스마트팜 운영자</span><span>농업 드론 방제사</span></span>
+                    <span class="dept-card-num">운영 학교 1곳</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html" class="dept-card">
+                  <img src="/public-ui/themes/krds-career/pub/kr/img/sub03/dept-tour.jpg" alt="" class="dept-card-img">
+                  <span class="dept-card-body">
+                    <strong class="dept-card-name">관광경영과</strong>
+                    <span class="dept-card-job">호텔리어 외 1개</span>
+                    <span class="dept-card-tags"><span>호텔리어</span><span>여행 상품 기획자</span></span>
+                    <span class="dept-card-num">운영 학교 2곳</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html" class="dept-card">
+                  <img src="/public-ui/themes/krds-career/pub/kr/img/sub03/dept-finance.jpg" alt="" class="dept-card-img">
+                  <span class="dept-card-body">
+                    <strong class="dept-card-name">금융회계과</strong>
+                    <span class="dept-card-job">은행원 외 1개</span>
+                    <span class="dept-card-tags"><span>은행원</span><span>회계 사무원</span></span>
+                    <span class="dept-card-num">운영 학교 3곳</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html" class="dept-card">
+                  <img src="/public-ui/themes/krds-career/pub/kr/img/sub03/dept-fire.jpg" alt="" class="dept-card-img">
+                  <span class="dept-card-body">
+                    <strong class="dept-card-name">소방안전과</strong>
+                    <span class="dept-card-job">소방관 외 1개</span>
+                    <span class="dept-card-tags"><span>소방관</span><span>소방 설비 기술자</span></span>
+                    <span class="dept-card-num">운영 학교 1곳</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+            <div class="dept-more">                                    <!-- data: 보이는 수 / 전체 수. 더 불러올 학과가 없으면 숨김 -->
+              <button type="button" class="krds-btn tertiary navy large">학과 더 보기 <span>12 / 84</span></button>
+            </div>
+
+            <!-- 이름순 : data: 초성별 학과 -->
+            <dl class="dept-name">
+              <div class="dept-name-row">
+                <dt>ㄱ</dt>
+                <dd>
+                  <ul>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">건설시스템과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">건축디자인과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">경영사무과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">경영정보과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">경찰사무행정과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">관광경영과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">관광비지니스과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">광고미디어디자인과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">국방경영과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">국제통상과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">국제통상외국어과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">그린바이오과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">금융정보과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">금융회계과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">기계과</a></li>
+                  </ul>
+                </dd>
+              </div>
+              <div class="dept-name-row">
+                <dt>ㄷ</dt>
+                <dd>
+                  <ul>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">도시공간건설과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">동력기계과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">드론비즈과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">드론테크과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">디지털영상과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">디지털전자과</a></li>
+                  </ul>
+                </dd>
+              </div>
+              <div class="dept-name-row">
+                <dt>ㅁ</dt>
+                <dd>
+                  <ul>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">메카트로닉스과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">물류유통과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">미디어콘텐츠과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">미래자동차금형과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">미래자동차부품가공과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">미래자동차전기전자과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">미용과</a></li>
+                  </ul>
+                </dd>
+              </div>
+              <div class="dept-name-row">
+                <dt>ㅂ</dt>
+                <dd>
+                  <ul>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">바이오스마트경영과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">바이오식품과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">바이오제약과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">반도체융합과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">반려동물과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">보건간호과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">부사관경영과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">뷰티디자인과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">뷰티미용과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">비즈니스과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">비즈니스정보과</a></li>
+                  </ul>
+                </dd>
+              </div>
+              <div class="dept-name-row">
+                <dt>ㅅ</dt>
+                <dd>
+                  <ul>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">사무행정과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">사무회계과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">생태경관디자인과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">세무에셋과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">소방안전과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">소프트웨어개발과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">스마트경영과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">스마트팜과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">스마트팩토리과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">식품가공과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">식품제조공정과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">식품제조과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">식품품질관리과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">신재생에너지과</a></li>
+                  </ul>
+                </dd>
+              </div>
+              <div class="dept-name-row">
+                <dt>ㅇ</dt>
+                <dd>
+                  <ul>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">유통물류과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">유통판매과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">융합미디어과</a></li>
+                  </ul>
+                </dd>
+              </div>
+              <div class="dept-name-row">
+                <dt>ㅈ</dt>
+                <dd>
+                  <ul>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">자동차과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">자영수산과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">전기과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">전기전자과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">전기제어과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">전산회계정보과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">전자과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">정밀기계과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">정보처리과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">조경과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">지형공간디자인과</a></li>
+                  </ul>
+                </dd>
+              </div>
+              <div class="dept-name-row">
+                <dt>ㅊ</dt>
+                <dd>
+                  <ul>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">철강기계과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">철강로봇융합과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">축산자원개발과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">치유농업과</a></li>
+                  </ul>
+                </dd>
+              </div>
+              <div class="dept-name-row">
+                <dt>ㅋ</dt>
+                <dd>
+                  <ul>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">콘텐츠마케팅과</a></li>
+                  </ul>
+                </dd>
+              </div>
+              <div class="dept-name-row">
+                <dt>ㅎ</dt>
+                <dd>
+                  <ul>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">항공기계과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">해양생산과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">화학공업과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">회계사무과</a></li>
+                  </ul>
+                </dd>
+              </div>
+              <div class="dept-name-row">
+                <dt>A–Z</dt>
+                <dd>
+                  <ul>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">AI비즈니스과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">AI융합경영과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">AI콘텐츠과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">e-shop경영과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">e-비즈니스과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">IoT기계과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">K-POP공연예술과</a></li>
+                    <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_02_02.html">SNS마케팅과</a></li>
+                  </ul>
+                </dd>
+              </div>
+            </dl>
+          </section>
+        </div>
+      </div>
+
+      <!-- content:end -->
+    </main>
+
+    <script src="/public-ui/themes/krds-career/pub/kr/tmpl/include.js" data-inc="footer"></script>
+  </div>
+
+  <!-- ① KRDS -->
+  <script src="/vendor/krds/js/component/ui-script.js"></script>
+  <!-- ② 공통 -->
+  <script src="/public-ui/themes/krds-career/pub/_common/resources/js/krds-custom.js"></script>
+  <script src="/public-ui/themes/krds-career/pub/_common/resources/js/krds-base.js"></script>
+  <!-- 프로젝트 공통 (이벤트 바로가기 등) -->
+  <script src="/public-ui/themes/krds-career/pub/kr/js/common.js"></script>
+  <!-- (서버) theme.js · menu-popup.js — 개발팀 -->
+  <!-- ③ 화면 전용 -->
+  <script src="/public-ui/themes/krds-career/pub/kr/js/sub03.js"></script>
+</body>
+</html>

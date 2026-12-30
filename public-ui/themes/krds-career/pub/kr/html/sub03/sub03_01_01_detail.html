@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>천안공업고등학교 상세 - 직업계고 찾기 | AI진로탐색</title>
+  <!--
+    파일 : pub/kr/html/sub03/sub03_01_01_detail.html
+    화면 ID : U-03-01-01
+    화면 이름 : 직업계고 찾기 · 학교 상세 (Figma 「학교 상세 · 한 페이지 스크롤(패럴럭스)」). 학교 보기의 「학교 소개 더보기」로 들어옴
+    서버 틀 : preview(서브)
+    경로는 루트 절대경로(/vendor/…, /public-ui/…)로 씁니다. 개발팀은 @{/…} 로 감싸기만 하면 됩니다.
+  -->
+
+  <!-- ① KRDS -->
+  <link rel="stylesheet" href="/vendor/krds/css/component/output.css">
+  <!-- ② 공통 -->
+  <link rel="stylesheet" href="/public-ui/themes/krds-career/pub/_common/resources/css/krds-base.css">
+  <!-- (서버) theme.css — 개발팀 -->
+  <link rel="stylesheet" href="/public-ui/themes/krds-career/pub/_common/resources/css/krds-custom.css">
+  <!-- ③ 아이콘 (.svg-icon.ico-*) -->
+  <link rel="stylesheet" href="/public-ui/themes/krds-career/pub/kr/css/icon.css">
+  <!-- ④ 프로젝트 공통 컴포넌트 (헤더 · 푸터 · 페이지 타이틀 · 유형 칩 · 탭 · 배지 등) -->
+  <link rel="stylesheet" href="/public-ui/themes/krds-career/pub/kr/css/common.css">
+  <!-- ⑤ 화면 전용 -->
+  <link rel="stylesheet" href="/public-ui/themes/krds-career/pub/kr/css/sub03.css">
+
+  <script src="/public-ui/themes/krds-career/pub/_common/resources/js/krds-display.js"></script>
+</head>
+<body>
+  <div id="wrap">
+    <script src="/public-ui/themes/krds-career/pub/kr/tmpl/include.js" data-inc="header"></script>
+
+    <main id="container">
+      <!-- content:start ─ 여기부터 본문. 서버에서는 CMS 콘텐츠 · 기능 화면으로 들어갑니다 -->
+
+      <!-- 페이지 타이틀 -->
+      <div class="cm-page-top cm-page-top--basic">                    <!-- data: 타이틀 타입 (메뉴별 설정) -->
+        <div class="inner">
+          <div class="cm-page-top-util">
+            <nav class="krds-breadcrumb-wrap" aria-label="현재 경로">  <!-- data: 메뉴 경로 -->
+              <ol class="breadcrumb">
+                <li class="home"><a href="javascript:void(0);" class="txt">홈</a></li>
+                <li><a href="javascript:void(0);" class="txt">진학 정보</a></li>
+                <li><a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_01_01.html" class="txt">직업계고 찾기</a></li>
+                <li><a href="javascript:void(0);" class="txt" aria-current="page">학교 상세</a></li>
+              </ol>
+            </nav>
+          </div>
+          <div class="cm-page-title">
+            <h1 class="h-tit">직업계고 찾기<span class="h-tit-sub">학교 상세</span></h1>
+            <div class="cm-page-title-actions">
+              <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_01_01.html" class="krds-btn tertiary navy medium">목록으로</a>
+              <a href="javascript:void(0);" class="krds-btn tertiary navy medium" title="새 창 열림">홈페이지 <span aria-hidden="true">↗</span></a>   <!-- data: 학교 홈페이지 주소, target="_blank" -->
+              <button type="button" class="krds-btn primary medium school-card-compare" aria-pressed="false" data-primary data-school="천안공업고등학교"><span class="sr-only">천안공업고등학교 </span><span class="school-card-compare-txt" data-on="담았음" data-off="+ 비교 담기">+ 비교 담기</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 본문 영역 : 바탕색이 화면 전체 폭이라 .inner를 구역마다 둡니다. data: 고른 학교 정보 -->
+      <div class="cm-contents">
+        <div class="school-detail">
+          <div class="inner school-detail-head">
+            <p class="school-detail-type">공립 · 특성화고</p>
+            <h2 class="school-detail-name">천안공업고등학교</h2>
+            <p class="school-detail-addr"><span class="sr-only">주소</span> 충남 천안시 동남구 성황5길 17</p>
+          </div>
+
+          <!-- 본문 바로가기 : 스크롤하면 위에 붙고, 보고 있는 구역이 표시됨 (kr/js/sub03.js) -->
+          <nav class="school-detail-tab" aria-label="본문 바로가기">
+            <ul class="cm-pill-tab">
+              <li><a href="#school-detail-intro" class="cm-pill-tab-item is-active" aria-current="true">학교 소개</a></li>
+              <li><a href="#school-detail-major" class="cm-pill-tab-item">학과·교육과정</a></li>
+              <li><a href="#school-detail-admission" class="cm-pill-tab-item">입학 정보</a></li>
+              <li><a href="#school-detail-video" class="cm-pill-tab-item">홍보영상</a></li>
+              <li><a href="#school-detail-tour" class="cm-pill-tab-item">시설 탐방</a></li>
+              <li><a href="#school-detail-map" class="cm-pill-tab-item">위치·통학</a></li>
+            </ul>
+          </nav>
+
+          <div class="inner">
+            <p class="school-detail-visual"><img src="/public-ui/themes/krds-career/pub/kr/img/sub03/detail-visual.jpg" alt="천안공업고등학교 전경"></p>   <!-- data: 학교 대표 사진. 스크롤하면 천천히 움직임 -->
+            <dl class="school-detail-spec">
+              <div><dt>설립·유형</dt><dd>공립 · 특성화고</dd></div>
+              <div><dt>개설 학과</dt><dd>4개 학과</dd></div>
+              <div><dt>기숙사</dt><dd>제공</dd></div>
+              <div><dt>모집 인원</dt><dd>학과별 2학급 (예시)</dd></div>
+              <div><dt>전형</dt><dd>일반 · 특별전형</dd></div>
+              <div><dt>원서 접수</dt><dd>2026. 11월 중</dd></div>
+            </dl>
+          </div>
+
+          <section class="school-detail-sec" id="school-detail-intro">
+            <div class="inner">
+              <div class="school-detail-titbox">
+                <h3 class="school-detail-tit">학교 소개</h3>
+                <p class="school-detail-desc">천안공업고등학교는 천안시에 있는 공업 계열 특성화고로,<br> 산업체와 함께하는 현장 실습과 취업 맞춤반을 운영합니다.<br> 학생들이 졸업 전에 전공 자격증을 취득할 수 있도록 방과후 자격증 과정을 지원합니다.</p>
+              </div>
+              <ul class="school-detail-point">
+                <li>산업체 협약 기반 현장 실습·취업 연계</li>
+                <li>전공별 국가기술자격증 취득 지원</li>
+                <li>원거리 통학생을 위한 기숙사 운영</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="school-detail-sec" id="school-detail-major">
+            <div class="inner">
+              <div class="school-detail-titbox">
+                <h3 class="school-detail-tit">학과·교육과정</h3>
+                <p class="school-detail-num">4개 학과</p>
+              </div>
+              <ul class="school-detail-major">   <!-- data: 학과 목록. 영상은 embed/ 뒤가 유튜브 영상 ID (지금은 샘플) -->
+                <li>
+                  <iframe class="school-detail-major-video" src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?rel=0" title="천안공업고등학교 기계과 소개 영상 (유튜브)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                  <h4 class="school-detail-major-tit">기계과</h4>
+                  <p class="school-detail-major-desc">기계 설계·가공·CAD를 배워 제조 현장의 기계 기술자로 성장합니다.</p>
+                  <dl class="school-detail-major-info">
+                    <div><dt>교육과정</dt><dd>기계 설계 · 기계 가공 · CAD</dd></div>
+                    <div><dt>관련 직업</dt><dd>로봇공학자</dd></div>
+                  </dl>
+                  <a href="javascript:void(0);" class="school-detail-major-link"><span class="sr-only">기계과 </span>학과 정보 <span aria-hidden="true">›</span></a>
+                </li>
+                <li>
+                  <iframe class="school-detail-major-video" src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?rel=0" title="천안공업고등학교 메카트로닉스과 소개 영상 (유튜브)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                  <h4 class="school-detail-major-tit">메카트로닉스과</h4>
+                  <p class="school-detail-major-desc">기계·전기·전자·컴퓨터를 함께 배워 자동화 설비와 로봇을 다룹니다.</p>
+                  <dl class="school-detail-major-info">
+                    <div><dt>교육과정</dt><dd>전기 회로 · PLC 제어 · 로봇 제어</dd></div>
+                    <div><dt>관련 직업</dt><dd>로봇공학자 · 메카트로닉스 기술자</dd></div>
+                  </dl>
+                  <a href="javascript:void(0);" class="school-detail-major-link"><span class="sr-only">메카트로닉스과 </span>학과 정보 <span aria-hidden="true">›</span></a>
+                </li>
+                <li>
+                  <iframe class="school-detail-major-video" src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?rel=0" title="천안공업고등학교 전기과 소개 영상 (유튜브)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                  <h4 class="school-detail-major-tit">전기과</h4>
+                  <p class="school-detail-major-desc">전기 회로와 설비를 배워 전기 시공·관리 전문가로 성장합니다.</p>
+                  <dl class="school-detail-major-info">
+                    <div><dt>교육과정</dt><dd>전기 회로 · 전기 설비 · 전기 기기</dd></div>
+                    <div><dt>관련 직업</dt><dd>신재생에너지 발전 기술자</dd></div>
+                  </dl>
+                  <a href="javascript:void(0);" class="school-detail-major-link"><span class="sr-only">전기과 </span>학과 정보 <span aria-hidden="true">›</span></a>
+                </li>
+                <li>
+                  <iframe class="school-detail-major-video" src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?rel=0" title="천안공업고등학교 화학공업과 소개 영상 (유튜브)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                  <h4 class="school-detail-major-tit">화학공업과</h4>
+                  <p class="school-detail-major-desc">화학 분석과 공정 관리를 배워 화학·소재 산업으로 진출합니다.</p>
+                  <dl class="school-detail-major-info">
+                    <div><dt>교육과정</dt><dd>화학 분석 · 공정 관리 · 안전 관리</dd></div>
+                    <div><dt>관련 직업</dt><dd>화장품 연구원 · 기후 테크 전문가</dd></div>
+                  </dl>
+                  <a href="javascript:void(0);" class="school-detail-major-link"><span class="sr-only">화학공업과 </span>학과 정보 <span aria-hidden="true">›</span></a>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="school-detail-sec school-detail-sec--gray" id="school-detail-admission">
+            <div class="inner">
+              <h3 class="school-detail-tit">입학 정보</h3>
+              <div class="school-detail-adm">
+                <div class="school-detail-adm-row">
+                  <h4 class="school-detail-adm-tit"><span aria-hidden="true">01</span>모집 정보</h4>
+                  <dl class="school-detail-spec">
+                    <div><dt>모집 학과</dt><dd>기계과 · 메카트로닉스과 외 2</dd></div>
+                    <div><dt>모집 인원</dt><dd>학과별 2학급 (예시)</dd></div>
+                    <div><dt>전형</dt><dd>일반 · 특별전형</dd></div>
+                  </dl>
+                </div>
+                <div class="school-detail-adm-row">
+                  <h4 class="school-detail-adm-tit"><span aria-hidden="true">02</span>전형 일정</h4>
+                  <ol class="school-detail-step">
+                    <li><span>STEP 01</span><strong>원서 접수</strong><span>2026. 11월 중</span></li>
+                    <li><span>STEP 02</span><strong>면접</strong><span>2026. 11월 중</span></li>
+                    <li><span>STEP 03</span><strong>합격자 발표</strong><span>2026. 12월 중</span></li>
+                    <li><span>STEP 04</span><strong>입학</strong><span>2027. 3월</span></li>
+                  </ol>
+                </div>
+                <div class="school-detail-adm-row school-detail-adm-row--file">
+                  <h4 class="school-detail-adm-tit"><span aria-hidden="true">03</span>모집요강</h4>
+                  <div class="school-detail-file">
+                    <div class="school-detail-file-box">
+                      <p><strong>2027학년도 신입생 모집요강</strong><span>PDF · 1.2MB</span></p>
+                      <a href="javascript:void(0);" class="krds-btn tertiary navy medium"><span class="sr-only">2027학년도 신입생 모집요강 </span>내려받기</a>   <!-- data: 파일 주소 -->
+                    </div>
+                    <p class="school-detail-file-note">※ 모집 인원과 일정은 해마다 바뀔 수 있습니다. 정확한 내용은 학교 홈페이지 모집요강을 확인해 주세요.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="school-detail-sec" id="school-detail-video">
+            <div class="inner">
+              <h3 class="school-detail-tit">홍보영상</h3>
+              <iframe class="school-detail-video" src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?rel=0" title="천안공업고등학교 홍보영상 (유튜브)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>   <!-- data: embed/ 뒤가 유튜브 영상 ID (지금은 샘플) -->
+            </div>
+          </section>
+
+          <section class="school-detail-sec" id="school-detail-tour">
+            <div class="inner">
+              <h3 class="school-detail-tit">시설 탐방</h3>
+              <!-- 분류 : 누르면 같은 data-type 사진만 보임 (kr/js/sub03.js) -->
+              <div class="school-detail-filter" role="group" aria-label="시설 분류">
+                <button type="button" aria-pressed="true" data-filter="">전체</button>
+                <button type="button" aria-pressed="false" data-filter="campus">학교 전경</button>
+                <button type="button" aria-pressed="false" data-filter="lab">실습실</button>
+                <button type="button" aria-pressed="false" data-filter="dorm">기숙사</button>
+              </div>
+              <ul class="school-detail-tour">   <!-- data: 시설 사진. 사진이 없으면 「사진 준비 중」 -->
+                <li data-type="campus"><img src="/public-ui/themes/krds-career/pub/kr/img/sub03/detail-tour1.jpg" alt=""><p>학교 전경</p></li>
+                <li data-type="campus"><img src="/public-ui/themes/krds-career/pub/kr/img/sub03/detail-tour2.jpg" alt=""><p>교정</p></li>
+                <li data-type="lab"><img src="/public-ui/themes/krds-career/pub/kr/img/sub03/detail-tour3.jpg" alt=""><p>용접 실습실</p></li>
+                <li data-type="lab"><img src="/public-ui/themes/krds-career/pub/kr/img/sub03/detail-tour4.jpg" alt=""><p>전기 제어 실습실</p></li>
+                <li data-type="lab"><img src="/public-ui/themes/krds-career/pub/kr/img/sub03/detail-tour5.jpg" alt=""><p>제어반 실습</p></li>
+                <li data-type="dorm"><span class="school-detail-noimg">사진 준비 중</span><p>기숙사</p></li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="school-detail-sec school-detail-sec--gray" id="school-detail-map">
+            <div class="inner">
+              <h3 class="school-detail-tit">위치·통학</h3>
+              <!-- 지도 (예시 그림) : 개발에서 실제 지도로 바꿈 -->
+              <div class="school-detail-map">
+                <div class="school-detail-map-layer">
+                  <img src="/public-ui/themes/krds-career/pub/kr/img/sub03/detail-map.svg" alt="">
+                  <span class="school-detail-map-num" aria-hidden="true">1</span>
+                  <p class="school-detail-map-name">천안공업고등학교</p>
+                </div>
+                <p class="school-detail-map-note"><strong>현재 위치 기준</strong>으로 표시합니다. 위치 정보는 저장하지 않습니다.</p>
+              </div>
+              <dl class="school-detail-spec school-detail-spec--small">
+                <div><dt>주소</dt><dd>충남 천안시 동남구 성황5길 17</dd></div>
+                <div><dt>거리</dt><dd>12.4km</dd></div>
+                <div><dt>대중교통</dt><dd>약 45분 (시내버스 ○○번)</dd></div>
+                <div><dt>자동차</dt><dd>약 20분</dd></div>
+                <div><dt>기숙사</dt><dd>제공 (원거리 통학생 우선)</dd></div>
+              </dl>
+              <a href="javascript:void(0);" class="krds-btn tertiary navy large school-detail-map-link"><span>지도로 학교 찾기</span><i class="svg-icon ico-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </section>
+
+          <div class="school-detail-end">
+            <a href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_01_01.html" class="krds-btn tertiary navy medium">목록으로</a>
+            <a href="javascript:void(0);" class="krds-btn tertiary navy medium" title="새 창 열림">홈페이지 <i class="svg-icon ico-open-new-window" aria-hidden="true"></i></a>   <!-- data: 학교 홈페이지 주소, target="_blank" -->
+            <button type="button" class="krds-btn primary medium school-card-compare" aria-pressed="false" data-primary data-school="천안공업고등학교"><span class="sr-only">천안공업고등학교 </span><span class="school-card-compare-txt" data-on="담았음" data-off="+ 비교 담기">+ 비교 담기</span></button>
+          </div>
+        </div>
+
+      <section class="school-compare" aria-label="비교함" hidden>
+        <div class="school-compare-inner">
+          <p class="school-compare-num" aria-live="polite">비교함 <em>0</em> / 3</p>
+          <ul class="school-compare-list"></ul>
+          <div class="school-compare-btns">
+            <button type="button" class="school-compare-clear">모두 빼기</button>
+            <button type="button" class="krds-btn primary white medium school-compare-go" data-href="/public-ui/themes/krds-career/pub/kr/html/sub03/sub03_01_01_compare.html" disabled>비교하기</button>   <!-- 누르면 학교 비교 화면으로 (개발) -->
+          </div>
+        </div>
+        <!-- 담은 학교 한 칸 · 빈 자리 모양 (스크립트가 복사해서 씀) -->
+        <template class="school-compare-tmpl">
+          <li class="school-compare-item"><span class="school-compare-name">학교명</span><button type="button" class="school-compare-del"><i class="svg-icon ico-close" aria-hidden="true"></i><span class="sr-only">빼기</span></button></li>
+          <li class="school-compare-empty">+ <span>1</span>곳 더 담을 수 있어요</li>
+        </template>
+      </section>
+      </div>
+
+      <!-- content:end -->
+    </main>
+
+    <script src="/public-ui/themes/krds-career/pub/kr/tmpl/include.js" data-inc="footer"></script>
+  </div>
+
+  <!-- ① KRDS -->
+  <script src="/vendor/krds/js/component/ui-script.js"></script>
+  <!-- ② 공통 -->
+  <script src="/public-ui/themes/krds-career/pub/_common/resources/js/krds-custom.js"></script>
+  <script src="/public-ui/themes/krds-career/pub/_common/resources/js/krds-base.js"></script>
+  <!-- 프로젝트 공통 (이벤트 바로가기 등) -->
+  <script src="/public-ui/themes/krds-career/pub/kr/js/common.js"></script>
+  <!-- (서버) theme.js · menu-popup.js — 개발팀 -->
+  <!-- ③ 화면 전용 -->
+  <script src="/public-ui/themes/krds-career/pub/kr/js/sub03.js"></script>
+</body>
+</html>
