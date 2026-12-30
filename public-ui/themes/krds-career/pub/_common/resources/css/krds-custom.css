@@ -205,6 +205,8 @@
   --krds-light-color-button-navy-fill-hover: var(--krds-color-light-secondary-80);
   --krds-light-color-button-navy-fill-pressed: var(--krds-color-light-secondary-70);
   --krds-light-color-button-navy-text: var(--krds-color-light-secondary-90);
+  --krds-light-color-button-navy-line-fill-hover: var(--krds-color-light-navygray-10);
+  --krds-light-color-button-navy-line-fill-pressed: var(--krds-color-light-navygray-20);
   --krds-light-color-button-success-border: var(--krds-color-light-success-50);
   --krds-light-color-button-success-fill: var(--krds-color-light-success-50);
   --krds-light-color-button-success-fill-hover: var(--krds-color-light-success-60);
@@ -565,9 +567,17 @@
   --krds-button--color-secondary-border: var(--krds-light-color-button-success-border);
   --krds-button--color-secondary-text: var(--krds-light-color-text-success);
 }
+/* tertiary navy — Figma button Type=tertiary, Color=navy (2026.12.30 변경)
+   기본 흰 바탕 · 올림 navygray-10 · 누름 navygray-20 · 비활성 테두리 없음(바탕과 같은 색) */
 .krds-btn.tertiary.navy {
+  --krds-button--color-tertiary-fill: var(--krds-light-color-surface-white);
+  --krds-button--color-tertiary-fill-hover: var(--krds-light-color-button-navy-line-fill-hover);
+  --krds-button--color-tertiary-fill-pressed: var(--krds-light-color-button-navy-line-fill-pressed);
   --krds-button--color-tertiary-border: var(--krds-light-color-button-navy-border);
   --krds-button--color-tertiary-text: var(--krds-light-color-button-navy-text);
+  --krds-button--color-tertiary-fill-disabled: var(--krds-light-color-button-disabled-fill);
+  --krds-button--color-tertiary-border-disabled: var(--krds-light-color-button-disabled-fill);
+  --krds-button--color-tertiary-text-disabled: var(--krds-light-color-text-disabled-on);
 }
 .krds-btn.tertiary.white {
   --krds-button--color-tertiary-fill-hover: var(--krds-light-color-button-white-line-fill-hover);

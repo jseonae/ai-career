@@ -76,8 +76,19 @@
   color: var(--krds-light-color-text-bolder);
   text-decoration: underline;
 }
-.sg-sec-tit:focus {
-  outline: none;
+/* 선택(지금 보고 있는 구역) */
+.sg-toc a[aria-current="true"] {
+  font-weight: 700;
+  color: var(--krds-color-brand-blue-60);
+  text-decoration: underline;
+  text-decoration-thickness: 0.2rem;
+  text-underline-offset: 0.5rem;
+}
+/* 구역 목록으로 이동할 때 제목에 포커스만 옮기고 테두리는 그리지 않음 */
+.sg-sec-tit:focus,
+.sg-sec-tit:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 /* 구역 머리 (.section_header) */

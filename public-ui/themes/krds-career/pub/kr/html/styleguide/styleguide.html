@@ -538,7 +538,23 @@
           el.hidden = !(key === 'all' || el.getAttribute('data-sg-group') === key);
         });
         if (!keepHash) history.replaceState(null, '', key === 'all' ? location.pathname : '#' + key);
+        spy();
       }
+      /* 구역 목록 선택 상태 : 탭바 바로 아래에 걸친 구역을 선택으로 표시 */
+      var links = [].slice.call(document.querySelectorAll('.sg-toc a'));
+      var bar = document.querySelector('.sg-tabbar');
+      function spy() {
+        var line = bar.getBoundingClientRect().bottom + 8, cur = null;
+        secs.forEach(function (s) {
+          if (!s.hidden && s.getBoundingClientRect().top <= line) cur = s;
+        });
+        if (!cur) cur = secs.filter(function (s) { return !s.hidden; })[0];
+        links.forEach(function (a) {
+          if (cur && a.getAttribute('href') === '#' + cur.id) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      }
+      window.addEventListener('scroll', spy, { passive: true });
       tabs.forEach(function (t) {
         t.addEventListener('click', function () {
           show(t.getAttribute('data-sg-tab'));
