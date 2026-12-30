@@ -18,7 +18,7 @@
    ⑤ 그림자   : y · blur 3~4단계 추가
    ⑥ 컴포넌트 : 누르거나 입력하는 요소 모서리 2px, 버튼 · 입력 · 셀렉트 · 칩 높이 46 / 58, 버튼 글자 Bold,
                 버튼 xxsmall · 입력 xsmall · 셀렉트 xsmall · 배지 small 크기 추가
-   ⑧ 추가 변형 : 버튼 색 6종(navy · white · gray · danger · warning · success), 네모 테두리 아이콘 버튼, 체크박스 small
+   ⑧ 추가 변형 : 버튼 색 6종(navy · white · gray · danger · warning · success), 네모 테두리 아이콘 버튼, 체크박스 small · 일부 선택(indeterminate)
    ※ 색 변수는 light 모드만 바꿨습니다(고대비 모드는 KRDS 값). 단, ⑧ 버튼 색 변형 · 테두리 아이콘 버튼은 고대비 모드에서도 같은 색으로 보입니다.
    ========================================================================== */
 
@@ -718,4 +718,28 @@
   -webkit-mask-image: url("../../../../../../../vendor/krds/img/component/icon/ico_checkbox_checked.svg");
   mask-image: url("../../../../../../../vendor/krds/img/component/icon/ico_checkbox_checked.svg");
   background-color: var(--krds-form-check--checkbox-check-color-element);
+}
+
+/* 체크박스 small 선택(on) — 위 small 규칙이 KRDS 선택 색을 덮지 않게 다시 지정 */
+.krds-form-check.small > input[type=checkbox]:checked ~ label:after {
+  background-color: var(--krds-form-check--checkbox-check-color-element-checked);
+}
+.krds-form-check.small > input[type=checkbox]:checked:disabled ~ label:after {
+  background-color: var(--krds-form-check--checkbox-check-color-element-disabled);
+}
+
+/* 체크박스 일부 선택(indeterminate) — KRDS에 없는 상태 (Figma checkbox Check=indeterminate)
+   - 스크립트로 켭니다 : input.indeterminate = true
+   - 상자는 선택(on)과 같은 색, 체크 대신 가로줄 */
+.krds-form-check input[type=checkbox]:indeterminate ~ label:before {
+  background-color: var(--krds-form-check--checkbox-button-color-element-checked);
+  border-color: var(--krds-form-check--button-color-border-checked);
+}
+.krds-form-check input[type=checkbox]:indeterminate ~ label:after {
+  background-color: var(--krds-form-check--checkbox-check-color-element-checked);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='7' width='10' height='2' rx='1'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='7' width='10' height='2' rx='1'/%3E%3C/svg%3E");
+}
+.krds-form-check input[type=checkbox]:indeterminate:disabled ~ label:after {
+  background-color: var(--krds-form-check--checkbox-check-color-element-disabled);
 }

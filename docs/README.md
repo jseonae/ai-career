@@ -50,7 +50,7 @@ ai-career/
 │     └─ html/                             퍼블리싱 HTML
 │        ├─ index.html                     메인 화면
 │        ├─ sub-layout.html                서브레이아웃 — 새 서브 화면은 복사해서 시작
-│        ├─ guide/components.html          공통 컴포넌트 모아 보기 (확인용 · 서버에 올리지 않음)
+│        ├─ styleguide/styleguide.html     프로젝트 스타일가이드 (Figma 01~20 구현 · 확인용 · 서버에 올리지 않음)
 │        ├─ sub01/                         1차 메뉴: 진로 진단
 │        ├─ sub02/                         1차 메뉴: 직업 알아보기
 │        ├─ sub03/                         1차 메뉴: 진학 정보
@@ -221,3 +221,4 @@ PR을 올리거나 `main`에 합칠 때마다 아래에 한 줄씩 남깁니다.
 | 2026-12-30 | UIUX디자인부 | `_common/resources/css/krds-custom.css` | Figma 프로젝트 스타일가이드와 KRDS 1.1.0 차이 정리 — 색(navygray · 브랜드 · 차트 · 흥미 유형), 역할 색, 글자, 간격(10px · 28px), 그림자, 버튼 · 입력 · 셀렉트 · 칩 · 태그 · 배지 |
 | 2026-12-30 | UIUX디자인부 | `_common/resources/css/krds-custom.css` | KRDS에 없는 변형 추가 — 버튼 색 클래스(navy · white · gray · danger · warning · success), 네모 테두리 아이콘 버튼(`.krds-btn.icon.border`), 체크박스 small |
 | 2026-12-30 | UIUX디자인부 | `kr/css/common.css` · `kr/tmpl/*` · `kr/img/{common,type,job}` · `kr/html/guide/` | 프로젝트 공통 컴포넌트 작성 — 헤더 · 푸터 · 페이지 타이틀(강조형 · 360 · 기본형) · 흥미 유형 배지 · 직업 캐릭터 · 유형 칩 · 유형 탭 · 동그란 탭 · 밑줄 탭, 모아 보기 페이지 |
+| 2026-12-30 | UIUX디자인부 | `kr/html/styleguide/styleguide.html` · `kr/css/styleguide.css` · `kr/img/styleguide/krds-icon/` · `kr/img/job/hero.png` · `krds-custom.css` | 스타일가이드 페이지 — `guide/components.html`을 `styleguide/styleguide.html`로 바꾸고 Figma 「프로젝트 스타일가이드」 20개 구역(컬러~배지)을 같은 순서 · 문구로 구현. 견본은 실제 CSS로 그리고 마우스 올림 · 누름은 견본 전용 클래스로 고정. KRDS 아이콘 157개 SVG 추가. krds-custom : 체크박스 일부 선택(indeterminate) 추가, 체크박스 small 선택 표시 오류 수정 |
