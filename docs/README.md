@@ -18,6 +18,7 @@
 |---|---|---|---|
 | `vendor/krds/` | KRDS 공식 원본 | **폴더째 그대로 복사** | 외부(수정 금지) |
 | `public-ui/themes/krds-career/pub/` | 퍼블리싱 CSS · JS · 이미지 · **HTML** | **폴더째 그대로 복사** | UIUX디자인부 |
+| `tools/styleguide/` | 스타일가이드 · 아이콘 CSS를 만드는 스크립트 | 올리지 않음 | UIUX디자인부 |
 
 퍼블리싱 HTML은 26-003 작업 서버처럼 `pub/kr/html/` 안에 둡니다(26-003: `pub/kr/html/guide/…`). 서버에도 같은 자리에 올라가고, 개발팀은 이 HTML을 보고 CMS 템플릿 · 콘텐츠로 옮깁니다.
 
@@ -58,6 +59,11 @@ ai-career/
 │        ├─ sub05/                         1차 메뉴: 센터 소개
 │        ├─ event/                         이벤트 페이지 (MBTI · 타로, 메뉴 밖 · 별도 스타일)
 │        └─ sitemap/                       메뉴 밖 화면 (사이트맵 · 개인정보처리방침 등 푸터 링크)
+│
+├─ tools/styleguide/                       ③ 스타일가이드 · 아이콘 CSS 생성 스크립트 (서버에 올리지 않음)
+│  ├─ gen_sg.py · styleguide_base.css      styleguide.html · styleguide.css 생성
+│  ├─ gen_icon.py                          kr/css/icon.css 생성
+│  └─ data/                                색 묶음 · 아이콘 순서 · 구역 설명 등 생성용 자료
 │
 └─ docs/                                   문서 (md 파일은 모두 여기)
    ├─ README.md                            이 문서 — 폴더 구조 · 규칙 · 작업 기록
@@ -241,3 +247,4 @@ PR을 올리거나 `main`에 합칠 때마다 아래에 한 줄씩 남깁니다.
 | 2026-12-30 | UIUX디자인부 | 스타일가이드(`styleguide.html` · `kr/css/styleguide.css`) | 타이포 · 간격 · 모서리 표에 CSS 변수 칸 추가, 누르면 `var(--…)` 복사 — 글자 크기는 pc · mobile 변수 두 개(밑줄은 body, 타이틀 구분선은 heading, 버튼 글자는 label 변수와 같은 크기라 그 변수를 표기), 간격 `--krds-gap-N` · `--krds-padding-N` 등, 모서리 `--krds-button-radius-medium` 등. 변수 값이 표의 px와 같은지 생성할 때 확인 |
 | 2026-12-30 | UIUX디자인부 | 스타일가이드(`styleguide.html`) | 탭 구역 소제목 「tab_wrap」을 「라인 탭」으로 바꿈 |
 | 2026-12-30 | UIUX디자인부 | 스타일가이드(`styleguide.html`) | 탭바 구역 견본 4개(유형 탭 · 라인 탭 · 학교 상세 탭 · 학교 보기 본문 탭)에 코드 보기 · 코드 복사 추가 — 탭(aria-selected · aria-controls)과 탭 내용(role="tabpanel")을 잇는 마크업. 탭 전환 스크립트는 공통 JS에 없어 화면에서 붙인다고 적음 |
+| 2026-12-30 | UIUX디자인부 | `tools/styleguide/` | 스타일가이드 생성 스크립트를 저장소에 올림 — `gen_sg.py` · `styleguide_base.css`(styleguide.html · styleguide.css), `gen_icon.py`(icon.css), `data/` 생성용 자료. 경로는 스크립트 위치 기준이라 어느 컴퓨터에서나 실행됨. styleguide.html · styleguide.css · icon.css는 손으로 고치지 말고 스크립트를 고쳐 다시 만든다 |
