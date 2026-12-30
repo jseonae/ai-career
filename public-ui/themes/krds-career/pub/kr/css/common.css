@@ -26,12 +26,7 @@
   padding-left: var(--cm-inner-side);
 }
 
-/* 프로젝트 아이콘 — KRDS .svg-icon 과 같은 방식(글자색으로 칠함). 그림은 _common/resources/img/ico/
-   예) <i class="svg-icon ico-copy" aria-hidden="true"></i> */
-.svg-icon.ico-copy {
-  -webkit-mask: url("../../_common/resources/img/ico/copy.svg") no-repeat center / contain;
-  mask: url("../../_common/resources/img/ico/copy.svg") no-repeat center / contain;
-}
+/* 아이콘(.svg-icon.ico-*)은 kr/css/icon.css 에 모았습니다. */
 
 /* --------------------------------------------------------------------------
    1. 헤더 (.cm-header) — Figma Header / PC

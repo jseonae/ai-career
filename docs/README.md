@@ -36,9 +36,9 @@ ai-career/
 │  │  ├─ css/ krds-base.css · krds-custom.css
 │  │  ├─ js/  krds-base.js · krds-display.js · krds-custom.js
 │  │  ├─ font/                             프로젝트 별도 사용 글꼴
-│  │  └─ img/ common · ico · logo · sns
+│  │  └─ img/ common · ico(krds · ph) · logo · sns
 │  └─ kr/                                  프로젝트 전용
-│     ├─ css/                              common.css(공통 컴포넌트) · main.css · 화면별 css …
+│     ├─ css/                              icon.css(아이콘 .svg-icon.ico-*) · common.css(공통 컴포넌트) · main.css · 화면별 css …
 │     ├─ js/                               main.js …
 │     ├─ img/ common · type(흥미 유형 배지) · job(직업 캐릭터) · main …
 │     ├─ video/
@@ -158,6 +158,7 @@ ai-career/
 | 3 | `…/pub/_common/resources/css/krds-base.css` | head |
 | – | (서버) `theme.css` — 개발팀 | head |
 | 4 | `…/pub/_common/resources/css/krds-custom.css` | head |
+| 4-1 | `…/pub/kr/css/icon.css` (아이콘 `.svg-icon.ico-*`) | head |
 | 5 | `…/pub/kr/css/common.css` (프로젝트 공통 컴포넌트) | head |
 | 5-1 | `…/pub/kr/css/(화면 전용).css` | head |
 | 6 | `…/pub/_common/resources/js/krds-display.js` | head |
@@ -222,7 +223,8 @@ PR을 올리거나 `main`에 합칠 때마다 아래에 한 줄씩 남깁니다.
 | 2026-12-30 | UIUX디자인부 | `_common/resources/css/krds-custom.css` | Figma 프로젝트 스타일가이드와 KRDS 1.1.0 차이 정리 — 색(navygray · 브랜드 · 차트 · 흥미 유형), 역할 색, 글자, 간격(10px · 28px), 그림자, 버튼 · 입력 · 셀렉트 · 칩 · 태그 · 배지 |
 | 2026-12-30 | UIUX디자인부 | `_common/resources/css/krds-custom.css` | KRDS에 없는 변형 추가 — 버튼 색 클래스(navy · white · gray · danger · warning · success), 네모 테두리 아이콘 버튼(`.krds-btn.icon.border`), 체크박스 small |
 | 2026-12-30 | UIUX디자인부 | `kr/css/common.css` · `kr/tmpl/*` · `kr/img/{common,type,job}` · `kr/html/guide/` | 프로젝트 공통 컴포넌트 작성 — 헤더 · 푸터 · 페이지 타이틀(강조형 · 360 · 기본형) · 흥미 유형 배지 · 직업 캐릭터 · 유형 칩 · 유형 탭 · 동그란 탭 · 밑줄 탭, 모아 보기 페이지 |
-| 2026-12-30 | UIUX디자인부 | `kr/html/styleguide/styleguide.html` · `kr/css/styleguide.css` · `kr/img/styleguide/krds-icon/` · `kr/img/job/hero.png` · `krds-custom.css` | 스타일가이드 페이지 — `guide/components.html`을 `styleguide/styleguide.html`로 바꾸고 Figma 「프로젝트 스타일가이드」 20개 구역(컬러~배지)을 같은 순서 · 문구로 구현. 견본은 실제 CSS로 그리고 마우스 올림 · 누름은 견본 전용 클래스로 고정. KRDS 아이콘 157개 SVG 추가. krds-custom : 체크박스 일부 선택(indeterminate) 추가, 체크박스 small 선택 표시 오류 수정 |
+| 2026-12-30 | UIUX디자인부 | `kr/html/styleguide/styleguide.html` · `kr/css/styleguide.css` · `_common/resources/img/ico/krds/` · `kr/img/job/hero.png` · `krds-custom.css` | 스타일가이드 페이지 — `guide/components.html`을 `styleguide/styleguide.html`로 바꾸고 Figma 「프로젝트 스타일가이드」 20개 구역(컬러~배지)을 같은 순서 · 문구로 구현. 견본은 실제 CSS로 그리고 마우스 올림 · 누름은 견본 전용 클래스로 고정. KRDS 아이콘 157개 SVG 추가. krds-custom : 체크박스 일부 선택(indeterminate) 추가, 체크박스 small 선택 표시 오류 수정 |
 | 2026-12-30 | UIUX디자인부 | `kr/html/styleguide/styleguide.html` · `kr/css/styleguide.css` | 스타일가이드를 탭 6개(전체 · 기초 · 입력·선택 · 컴포넌트 · 레이아웃 · 프로젝트 에셋)로 묶음. 탭바는 위에 붙고 탭 아래 구역 목록으로 이동, 주소 끝(#form 등)에 탭 기억. 20개 구역 폭을 모두 같게(화면 폭 · 내용 1440, 1920 견본만 끝까지) 맞춤 |
 | 2026-12-30 | UIUX디자인부 | `krds-custom.css` · `kr/css/styleguide.css` | 버튼 tertiary navy를 Figma 변경안으로 수정(기본 흰 바탕 · 올림 navygray-10 · 누름 navygray-20 · 비활성 테두리 없음, 변수 button-navy-line-fill-hover/pressed 추가). 스타일가이드 구역 목록에 선택 상태(지금 보는 구역) 추가 |
 | 2026-12-30 | UIUX디자인부 | `kr/tmpl/*` · `kr/html/sub-layout.html` · `kr/html/styleguide/styleguide.html` · `docs/README.md` | `href="#"`를 모두 `href="javascript:void(0);"`로 바꿈(눌러도 위로 튀지 않게), 작업 규칙 10번 추가 |
+| 2026-12-30 | UIUX디자인부 | `kr/css/icon.css` · `_common/resources/img/ico/krds/` · `kr/css/common.css` · `kr/html/{index,sub-layout}.html` · 스타일가이드 | 아이콘 부품 만듦 — KRDS와 같은 `<i class="svg-icon ico-이름">`(KRDS 157 · Phosphor 103), 불러오는 순서 4-1에 icon.css 추가, common.css의 ico-copy는 icon.css로 옮김. 스타일가이드 : 아이콘을 누르면 코드 복사, 입력 · 선택 탭 컴포넌트마다 「코드 보기 · 코드 복사」 추가 |
