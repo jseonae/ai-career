@@ -79,7 +79,7 @@
 /* 선택(지금 보고 있는 구역) */
 .sg-toc a[aria-current="true"] {
   font-weight: 700;
-  color: var(--krds-color-brand-blue-60);
+  color: var(--krds-color-light-primary-60);
   text-decoration: underline;
   text-decoration-thickness: 0.2rem;
   text-underline-offset: 0.5rem;
@@ -465,7 +465,7 @@
 /* 코드 보기 · 복사 ------------------------------------------------------- */
 .sg-code {
   overflow: hidden;
-  border: 0.1rem solid var(--krds-color-brand-blue-20);
+  border: 0.1rem solid var(--krds-color-light-primary-20);
   border-radius: 0.8rem;
   background-color: var(--krds-light-color-background-white);
 }
@@ -476,10 +476,10 @@
   justify-content: space-between;
   gap: var(--krds-gap-3);
   padding: var(--krds-padding-5) var(--krds-padding-7);
-  background-color: var(--krds-color-brand-blue-5);
+  background-color: var(--krds-color-light-primary-5);
   font-size: var(--krds-pc-font-size-body-medium);
   font-weight: 700;
-  color: var(--krds-color-brand-blue-60);
+  color: var(--krds-color-light-primary-60);
   list-style: none;
   cursor: pointer;
 }
@@ -500,14 +500,14 @@
   transform: rotate(180deg);
 }
 .sg-code > summary:hover {
-  background-color: var(--krds-color-brand-blue-10);
+  background-color: var(--krds-color-light-primary-10);
 }
 .sg-code > summary:focus-visible {
-  outline: 0.2rem solid var(--krds-color-brand-blue-60);
+  outline: 0.2rem solid var(--krds-color-light-primary-60);
   outline-offset: -0.2rem;
 }
 .sg-code[open] > summary {
-  border-bottom: 0.1rem solid var(--krds-color-brand-blue-20);
+  border-bottom: 0.1rem solid var(--krds-color-light-primary-20);
 }
 .sg-code-body {
   position: relative;
@@ -764,8 +764,8 @@
 .sg-card--dark {
   background-color: var(--krds-color-light-graphic-90);
 }
-.sg-box--brand {
-  background-color: var(--krds-color-brand-blue-60);
+.sg-box--primary {
+  background-color: var(--krds-color-light-primary-60);
 }
 .sg-illust {
   display: block;
@@ -969,17 +969,17 @@
   background-color: var(--krds-light-color-button-tertiary-fill-pressed);
 }
 .cm-school-item.sg-hover {
-  border-color: var(--krds-color-brand-blue-60);
-  background-color: var(--krds-color-brand-blue-5);
+  border-color: var(--krds-color-light-primary-60);
+  background-color: var(--krds-color-light-primary-5);
 }
 .cm-school-item.sg-hover .cm-school-item-name {
   color: var(--krds-light-color-text-primary);
 }
 .cm-school-item.sg-hover .cm-school-item-arrow {
-  background-color: var(--krds-color-brand-blue-60);
+  background-color: var(--krds-color-light-primary-60);
 }
 .cm-job-card.sg-hover {
-  border-color: var(--krds-color-brand-blue-60);
+  border-color: var(--krds-color-light-primary-60);
   box-shadow: 0 0.8rem 1.6rem rgb(0 0 0 / 12%), 0 0 0.2rem rgb(0 0 0 / 8%);
 }
 .cm-job-card.sg-hover .cm-job-card-name {
