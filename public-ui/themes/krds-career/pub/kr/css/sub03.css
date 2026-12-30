@@ -591,6 +591,7 @@ a.school-map-label:focus-visible {
   list-style: none;
 }
 .school-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--krds-gap-5);
@@ -656,6 +657,27 @@ a.school-map-label:focus-visible {
   line-height: 1.5;
   color: var(--krds-light-color-text-primary);
   text-decoration: none;
+}
+/* 카드 어디를 눌러도 자세히 보기로 가도록 링크의 누르는 영역을 카드 전체로 넓힘 (「+ 비교」만 그 위에 올림) */
+.school-card-link::after {
+  content: "";
+  position: absolute;
+  inset: -0.1rem;
+}
+.school-card:has(.school-card-link:hover) {
+  border-color: var(--krds-color-light-primary-60);
+}
+.school-card-link:focus-visible {
+  outline: 0;
+  box-shadow: none;
+}
+.school-card-link:focus-visible::after {
+  outline: 0.2rem solid var(--krds-color-light-primary-60);
+  outline-offset: 0.2rem;
+}
+.school-card .school-card-compare {
+  position: relative;
+  z-index: 1;
 }
 .school-card-link:hover {
   text-decoration: underline;
