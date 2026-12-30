@@ -208,6 +208,10 @@
   align-items: flex-end;
   gap: var(--krds-gap-10);
 }
+.sg-row--top {
+  align-items: flex-start;
+  gap: var(--krds-gap-10);
+}
 .sg-col {
   display: flex;
   flex-direction: column;
