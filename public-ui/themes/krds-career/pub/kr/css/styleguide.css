@@ -672,24 +672,27 @@
   font-size: var(--krds-pc-font-size-body-small);
   color: var(--krds-light-color-text-inverse-static);
 }
-.sg-job-intro-link {
-  margin: 3.6rem 0 0;
-  padding: 0.9rem 2.1rem;
-  border-radius: 0.2rem;
-  background-color: var(--krds-light-color-background-white);
-  font-size: var(--krds-pc-font-size-body-small);
-  color: var(--krds-color-light-navygray-90);
-}
-.sg-job-intro-link a {
-  margin-left: var(--krds-gap-10px);
-  font-weight: 700;
-  color: var(--krds-color-brand-blue-60);
-  text-decoration: none;
+.sg-job-intro-txt .cm-guide-link {
+  margin-top: 3.6rem;
 }
 .sg-job-intro-hero {
   display: block;
   width: 88rem;
   height: 30.4rem;
+}
+
+/* 21 ~ 24 프로젝트 에셋 */
+.sg-box--brand {
+  background-color: var(--krds-color-brand-blue-60);
+}
+.sg-illust {
+  display: block;
+  width: 20.4rem;
+  height: auto;
+}
+.sg-illust--hero {
+  width: 88rem;
+  max-width: 100%;
 }
 
 /* 18 · 19 · 20 배지 · 캐릭터 -------------------------------------------- */

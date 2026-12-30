@@ -71,6 +71,7 @@
   font-style: normal;
   color: var(--krds-light-color-text-primary);
 }
+/* 로고는 헤더 밖(결과지 · 공유 이미지 등)에서도 같은 마크업을 씁니다. 어두운 바탕 위에서는 .cm-logo--inverse */
 /* 1차 메뉴 */
 .cm-gnb > ul {
   display: flex;
@@ -201,10 +202,13 @@
 }
 .cm-is-main .cm-header .cm-logo a,
 .cm-is-main .cm-header .cm-logo-emblem,
-.cm-is-main .cm-header .cm-gnb a {
+.cm-is-main .cm-header .cm-gnb a,
+.cm-logo--inverse a,
+.cm-logo--inverse .cm-logo-emblem {
   color: var(--krds-light-color-text-inverse-static);
 }
-.cm-is-main .cm-header .cm-logo-txt em {
+.cm-is-main .cm-header .cm-logo-txt em,
+.cm-logo--inverse .cm-logo-txt em {
   color: var(--krds-color-brand-yellow-20);
 }
 .cm-is-main .cm-header .cm-gnb a:hover {
@@ -488,6 +492,7 @@
   font-weight: var(--krds-font-weight-bold);
   color: var(--krds-light-color-text-basic);
 }
+/* 단계 표시는 페이지 타이틀 밖(본문 위 · 팝업)에서도 그대로 씁니다. 어두운 바탕 위에서는 .cm-page-step--inverse */
 /* 제목 줄 오른쪽 버튼 */
 .cm-page-title-actions {
   display: flex;
@@ -531,7 +536,9 @@
 }
 .cm-page-top--emphasis .desc,
 .cm-page-top--emphasis .cm-page-step li,
-.cm-page-top--emphasis .cm-page-step li[aria-current="step"] {
+.cm-page-top--emphasis .cm-page-step li[aria-current="step"],
+.cm-page-step--inverse li,
+.cm-page-step--inverse li[aria-current="step"] {
   color: var(--krds-light-color-text-inverse-static);
 }
 .cm-page-top--emphasis .desc,
@@ -754,4 +761,38 @@
 .cm-line-tab-item[aria-selected="true"]::after,
 .cm-line-tab-item.is-active::after {
   background-color: var(--krds-color-brand-blue-60);
+}
+
+/* --------------------------------------------------------------------------
+   안내 링크 상자 (.cm-guide-link) — Figma 직업 목록 페이지 타이틀의 「내 흥미 유형을 아직 모른다면? 학생 진단 해 보기」
+   - 다른 화면으로 이끄는 짧은 안내 + 링크. 흰 바탕 · 모서리 2px · 링크는 굵은 파란 글자
+   - 흰 바탕 위에서는 .cm-guide-link--line(테두리)
+   예) <p class="cm-guide-link">내 흥미 유형을 아직 모른다면? <a href="주소">학생 진단 해 보기</a></p>
+   -------------------------------------------------------------------------- */
+.cm-guide-link {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--krds-gap-10px);
+  margin: 0;
+  padding: 0.9rem 2.1rem;
+  border: 0.1rem solid transparent;
+  border-radius: var(--krds-button-radius-medium, 0.2rem);
+  background-color: var(--krds-light-color-background-white);
+  font-size: var(--krds-pc-font-size-body-small);
+  line-height: 1.5;
+  color: var(--krds-color-light-navygray-90);
+}
+.cm-guide-link a {
+  font-weight: var(--krds-font-weight-bold);
+  color: var(--krds-color-brand-blue-60);
+  text-decoration: none;
+}
+.cm-guide-link a:hover,
+.cm-guide-link a:focus {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+.cm-guide-link--line {
+  border-color: var(--krds-light-color-border-gray);
 }
