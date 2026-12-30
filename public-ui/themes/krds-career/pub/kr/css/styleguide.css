@@ -85,8 +85,13 @@
   text-underline-offset: 0.5rem;
 }
 /* 구역 목록으로 이동할 때 제목에 포커스만 옮기고 테두리는 그리지 않음 */
+.sg-sub[id] {
+  scroll-margin-top: 13.2rem;
+}
 .sg-sec-tit:focus,
-.sg-sec-tit:focus-visible {
+.sg-sec-tit:focus-visible,
+.sg-sub-tit:focus,
+.sg-sub-tit:focus-visible {
   outline: none !important;
   box-shadow: none !important;
 }
