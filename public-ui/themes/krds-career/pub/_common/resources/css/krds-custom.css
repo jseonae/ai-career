@@ -18,7 +18,8 @@
    ⑤ 그림자   : y · blur 3~4단계 추가
    ⑥ 컴포넌트 : 누르거나 입력하는 요소 모서리 2px, 버튼 · 입력 · 셀렉트 · 칩 높이 46 / 58, 버튼 글자 Bold,
                 버튼 xxsmall · 입력 xsmall · 셀렉트 xsmall · 배지 small 크기 추가
-   ※ light 모드만 바꿨습니다. 고대비(high-contrast) 모드는 KRDS 값 그대로입니다.
+   ⑧ 추가 변형 : 버튼 색 6종(navy · white · gray · danger · warning · success), 네모 테두리 아이콘 버튼, 체크박스 small
+   ※ 색 변수는 light 모드만 바꿨습니다(고대비 모드는 KRDS 값). 단, ⑧ 버튼 색 변형 · 테두리 아이콘 버튼은 고대비 모드에서도 같은 색으로 보입니다.
    ========================================================================== */
 
 :root {
@@ -477,4 +478,244 @@
   .krds-badge.small {
     font-size: var(--krds-mobile-font-size-label-xsmall);
   }
+}
+
+/* ==========================================================================
+   ⑧ 추가 컴포넌트 변형 — KRDS에 없는 것
+   ========================================================================== */
+
+/* 버튼 색 변형 — Figma button 의 Color 속성 (Type × Color)
+   - 쓰는 법 : 버튼 종류 클래스 뒤에 색 클래스를 붙입니다.  예) <button class="krds-btn primary navy medium">
+   - 색 클래스 : navy · white · gray · danger · warning · success  (default 는 붙이지 않음)
+   - 만들어진 조합 : primary — navy · white · gray · danger · warning · success
+                     secondary — gray · danger · warning · success
+                     tertiary — navy · white · danger · warning · success   (tertiary gray 는 기본 tertiary 와 같음)
+   - KRDS 버튼 색 변수(--krds-button--color-*)를 색 클래스 안에서 바꾸는 방식이라 hover · pressed · disabled 규칙은 KRDS 그대로 따릅니다.
+   - white 는 어두운 바탕 위에 놓는 버튼입니다. */
+.krds-btn.primary.navy {
+  --krds-button--color-primary-fill: var(--krds-light-color-button-navy-fill);
+  --krds-button--color-primary-fill-hover: var(--krds-light-color-button-navy-fill-hover);
+  --krds-button--color-primary-fill-pressed: var(--krds-light-color-button-navy-fill-pressed);
+  --krds-button--color-primary-border: var(--krds-light-color-button-navy-fill);
+  --krds-button--color-primary-text: var(--krds-light-color-text-inverse-static);
+}
+.krds-btn.primary.gray {
+  --krds-button--color-primary-fill: var(--krds-light-color-button-gray-fill);
+  --krds-button--color-primary-fill-hover: var(--krds-light-color-button-gray-fill-hover);
+  --krds-button--color-primary-fill-pressed: var(--krds-light-color-button-gray-fill-pressed);
+  --krds-button--color-primary-border: var(--krds-light-color-button-gray-fill);
+  --krds-button--color-primary-text: var(--krds-light-color-text-inverse-static);
+}
+.krds-btn.primary.danger {
+  --krds-button--color-primary-fill: var(--krds-light-color-button-danger-fill);
+  --krds-button--color-primary-fill-hover: var(--krds-light-color-button-danger-fill-hover);
+  --krds-button--color-primary-fill-pressed: var(--krds-light-color-button-danger-fill-pressed);
+  --krds-button--color-primary-border: var(--krds-light-color-button-danger-fill);
+  --krds-button--color-primary-text: var(--krds-light-color-text-inverse-static);
+}
+.krds-btn.primary.warning {
+  --krds-button--color-primary-fill: var(--krds-light-color-button-warning-fill);
+  --krds-button--color-primary-fill-hover: var(--krds-light-color-button-warning-fill-hover);
+  --krds-button--color-primary-fill-pressed: var(--krds-light-color-button-warning-fill-pressed);
+  --krds-button--color-primary-border: var(--krds-light-color-button-warning-fill);
+  --krds-button--color-primary-text: var(--krds-light-color-text-static);
+}
+.krds-btn.primary.success {
+  --krds-button--color-primary-fill: var(--krds-light-color-button-success-fill);
+  --krds-button--color-primary-fill-hover: var(--krds-light-color-button-success-fill-hover);
+  --krds-button--color-primary-fill-pressed: var(--krds-light-color-button-success-fill-pressed);
+  --krds-button--color-primary-border: var(--krds-light-color-button-success-fill);
+  --krds-button--color-primary-text: var(--krds-light-color-text-inverse-static);
+}
+.krds-btn.primary.white {
+  --krds-button--color-primary-fill: var(--krds-light-color-button-white-fill);
+  --krds-button--color-primary-fill-hover: var(--krds-light-color-button-white-fill-hover);
+  --krds-button--color-primary-fill-pressed: var(--krds-light-color-button-white-fill-pressed);
+  --krds-button--color-primary-border: var(--krds-light-color-button-white-border);
+  --krds-button--color-primary-text: var(--krds-light-color-button-white-text);
+  --krds-button--color-primary-fill-disabled: var(--krds-light-color-button-white-disabled-fill);
+  --krds-button--color-primary-border-disabled: var(--krds-light-color-button-white-disabled-fill);
+  --krds-button--color-primary-text-disabled: var(--krds-light-color-button-white-disabled-text);
+}
+.krds-btn.secondary.gray {
+  --krds-button--color-secondary-fill: var(--krds-light-color-button-gray-light-fill);
+  --krds-button--color-secondary-fill-hover: var(--krds-light-color-button-gray-light-fill-hover);
+  --krds-button--color-secondary-fill-pressed: var(--krds-light-color-button-gray-light-fill-pressed);
+  --krds-button--color-secondary-border: var(--krds-light-color-button-gray-border);
+  --krds-button--color-secondary-text: var(--krds-light-color-text-subtle);
+}
+.krds-btn.secondary.danger {
+  --krds-button--color-secondary-fill: var(--krds-light-color-button-danger-light-fill);
+  --krds-button--color-secondary-fill-hover: var(--krds-light-color-button-danger-light-fill-hover);
+  --krds-button--color-secondary-fill-pressed: var(--krds-light-color-button-danger-light-fill-pressed);
+  --krds-button--color-secondary-border: var(--krds-light-color-button-danger-border);
+  --krds-button--color-secondary-text: var(--krds-light-color-text-danger);
+}
+.krds-btn.secondary.warning {
+  --krds-button--color-secondary-fill: var(--krds-light-color-button-warning-light-fill);
+  --krds-button--color-secondary-fill-hover: var(--krds-light-color-button-warning-light-fill-hover);
+  --krds-button--color-secondary-fill-pressed: var(--krds-light-color-button-warning-light-fill-pressed);
+  --krds-button--color-secondary-border: var(--krds-light-color-button-warning-border);
+  --krds-button--color-secondary-text: var(--krds-light-color-text-warning);
+}
+.krds-btn.secondary.success {
+  --krds-button--color-secondary-fill: var(--krds-light-color-button-success-light-fill);
+  --krds-button--color-secondary-fill-hover: var(--krds-light-color-button-success-light-fill-hover);
+  --krds-button--color-secondary-fill-pressed: var(--krds-light-color-button-success-light-fill-pressed);
+  --krds-button--color-secondary-border: var(--krds-light-color-button-success-border);
+  --krds-button--color-secondary-text: var(--krds-light-color-text-success);
+}
+.krds-btn.tertiary.navy {
+  --krds-button--color-tertiary-border: var(--krds-light-color-button-navy-border);
+  --krds-button--color-tertiary-text: var(--krds-light-color-button-navy-text);
+}
+.krds-btn.tertiary.white {
+  --krds-button--color-tertiary-fill-hover: var(--krds-light-color-button-white-line-fill-hover);
+  --krds-button--color-tertiary-fill-pressed: var(--krds-light-color-button-white-line-fill-pressed);
+  --krds-button--color-tertiary-border: var(--krds-light-color-button-white-border);
+  --krds-button--color-tertiary-text: var(--krds-light-color-text-inverse-static);
+  --krds-button--color-tertiary-fill-disabled: var(--krds-light-color-button-white-disabled-fill);
+  --krds-button--color-tertiary-border-disabled: var(--krds-light-color-button-white-disabled-fill);
+  --krds-button--color-tertiary-text-disabled: var(--krds-light-color-button-white-disabled-text);
+}
+.krds-btn.tertiary.danger {
+  --krds-button--color-tertiary-fill: var(--krds-light-color-surface-white);
+  --krds-button--color-tertiary-fill-hover: var(--krds-light-color-button-danger-light-fill-hover);
+  --krds-button--color-tertiary-fill-pressed: var(--krds-light-color-button-danger-light-fill-pressed);
+  --krds-button--color-tertiary-border: var(--krds-light-color-button-danger-border);
+  --krds-button--color-tertiary-text: var(--krds-light-color-text-danger);
+}
+.krds-btn.tertiary.warning {
+  --krds-button--color-tertiary-fill: var(--krds-light-color-surface-white);
+  --krds-button--color-tertiary-fill-hover: var(--krds-light-color-button-warning-light-fill-hover);
+  --krds-button--color-tertiary-fill-pressed: var(--krds-light-color-button-warning-light-fill-pressed);
+  --krds-button--color-tertiary-border: var(--krds-light-color-button-warning-border);
+  --krds-button--color-tertiary-text: var(--krds-light-color-text-warning);
+}
+.krds-btn.tertiary.success {
+  --krds-button--color-tertiary-fill: var(--krds-light-color-surface-white);
+  --krds-button--color-tertiary-fill-hover: var(--krds-light-color-button-success-light-fill-hover);
+  --krds-button--color-tertiary-fill-pressed: var(--krds-light-color-button-success-light-fill-pressed);
+  --krds-button--color-tertiary-border: var(--krds-light-color-button-success-border);
+  --krds-button--color-tertiary-text: var(--krds-light-color-text-success);
+}
+/* 누른 상태에서 글자 색이 진해지는 조합 (Figma pressed) */
+.krds-btn.secondary.gray:active,
+.krds-btn.secondary.gray:focus {
+  color: var(--krds-light-color-button-gray-text-pressed);
+}
+.krds-btn.secondary.danger:active,
+.krds-btn.secondary.danger:focus,
+.krds-btn.tertiary.danger:active,
+.krds-btn.tertiary.danger:focus {
+  color: var(--krds-light-color-button-danger-text-pressed);
+}
+.krds-btn.secondary.warning:active,
+.krds-btn.secondary.warning:focus,
+.krds-btn.tertiary.warning:active,
+.krds-btn.tertiary.warning:focus {
+  color: var(--krds-light-color-button-warning-text-pressed);
+}
+.krds-btn.secondary.success:active,
+.krds-btn.secondary.success:focus,
+.krds-btn.tertiary.success:active,
+.krds-btn.tertiary.success:focus {
+  color: var(--krds-light-color-button-success-text-pressed);
+}
+
+/* 테두리 아이콘 버튼 (.krds-btn.icon.border) — Figma button_icon Type=tertiary
+   - KRDS : 동그란 모양 · 회색 테두리 → 이 사업 : 네모(모서리 2px) · tertiary 버튼 색, 크기는 버튼 높이와 같음
+   - 크기 : medium(기본) 46 · small 40 · xsmall 32 · xxsmall 28 / 아이콘 24 · 20 · 16 · 16 */
+.krds-btn.icon.border {
+  width: var(--krds-button--size-height-medium);
+  height: var(--krds-button--size-height-medium);
+  background-color: var(--krds-light-color-button-tertiary-fill);
+  border: var(--krds-light-border-width-variable-regular) solid var(--krds-light-color-button-tertiary-border);
+  border-radius: var(--krds-button-radius-medium);
+}
+.krds-btn.icon.border:hover {
+  background-color: var(--krds-light-color-button-tertiary-fill-hover);
+}
+.krds-btn.icon.border:active,
+.krds-btn.icon.border:focus {
+  background-color: var(--krds-light-color-button-tertiary-fill-pressed);
+}
+.krds-btn.icon.border[disabled],
+.krds-btn.icon.border.disabled {
+  background-color: var(--krds-light-color-button-disabled-fill);
+  border-color: transparent;
+}
+.krds-btn.icon.border .svg-icon,
+.krds-btn.icon.border.medium .svg-icon,
+.krds-btn.icon.border.large .svg-icon,
+.krds-btn.icon.border.xlarge .svg-icon {
+  width: var(--krds-size-height-4);
+  height: var(--krds-size-height-4);
+}
+.krds-btn.icon.border.xlarge { width: var(--krds-button--size-height-xlarge); height: var(--krds-button--size-height-xlarge); border-radius: var(--krds-button-radius-large); }
+.krds-btn.icon.border.large { width: var(--krds-button--size-height-large); height: var(--krds-button--size-height-large); border-radius: var(--krds-button-radius-large); }
+.krds-btn.icon.border.medium { width: var(--krds-button--size-height-medium); height: var(--krds-button--size-height-medium); }
+.krds-btn.icon.border.small { width: var(--krds-button--size-height-small); height: var(--krds-button--size-height-small); }
+.krds-btn.icon.border.xsmall { width: var(--krds-button--size-height-xsmall); height: var(--krds-button--size-height-xsmall); border-radius: var(--krds-button-radius-small); }
+.krds-btn.icon.border.xxsmall { width: var(--krds-button--size-height-xxsmall); height: var(--krds-button--size-height-xxsmall); border-radius: var(--krds-button-radius-small); }
+.krds-btn.icon.border.small .svg-icon { width: var(--krds-size-height-3); height: var(--krds-size-height-3); }
+.krds-btn.icon.border.xsmall .svg-icon,
+.krds-btn.icon.border.xxsmall .svg-icon { width: var(--krds-size-height-2); height: var(--krds-size-height-2); }
+
+/* 체크박스 small — KRDS에 없는 크기 (상자 16 · 체크 12 · 모서리 4 · 글자 15px)
+   - KRDS medium 규칙을 그대로 옮기고 크기 변수만 small 로 바꿈 (라디오버튼은 small 없음) */
+.krds-form-check {
+  --krds-form-check--button-size-small: var(--krds-size-height-2);
+  --krds-form-check--checkbox-check-size-small: 1.2rem;
+  --krds-form-check--checkbox-button-radius-small: var(--krds-radius-small1);
+  --krds-form-check--pc-font-size-small: var(--krds-pc-font-size-label-small);
+  --krds-form-check--mobile-font-size-small: var(--krds-mobile-font-size-label-small);
+  --krds-form-check--additional-text-pc-font-size-small: var(--krds-pc-font-size-label-xsmall);
+  --krds-form-check--additional-text-mobile-font-size-small: var(--krds-mobile-font-size-label-xsmall);
+}
+.krds-form-check.small > input[type=checkbox] ~ label {
+  gap: var(--krds-form-check--gap);
+  font-size: var(--krds-form-check--pc-font-size-small);
+}
+@media (max-width: 767px) {
+  .krds-form-check.small > input[type=checkbox] ~ label {
+    font-size: var(--krds-form-check--mobile-font-size-small);
+  }
+}
+.krds-form-check.small > input[type=checkbox] ~ label:before {
+  width: var(--krds-form-check--button-size-small);
+  height: var(--krds-form-check--button-size-small);
+  margin-top: var(--krds-form-check--button-margin-top);
+}
+.krds-form-check.small > input[type=checkbox] ~ label + .krds-form-check-cnt {
+  padding-left: calc(var(--krds-form-check--button-size-small) + var(--krds-form-check--gap));
+}
+.krds-form-check.small > input[type=checkbox] ~ label + .krds-form-check-cnt .krds-form-check-p {
+  font-size: var(--krds-form-check--additional-text-pc-font-size-small);
+}
+@media (max-width: 767px) {
+  .krds-form-check.small > input[type=checkbox] ~ label + .krds-form-check-cnt .krds-form-check-p {
+    font-size: var(--krds-form-check--additional-text-mobile-font-size-small);
+  }
+}
+.krds-form-check.small > input[type=checkbox] ~ label:before {
+  border-radius: var(--krds-form-check--checkbox-button-radius-small);
+}
+.krds-form-check.small > input[type=checkbox] ~ label:after {
+  top: calc((var(--krds-form-check--button-size-small) - var(--krds-form-check--checkbox-check-size-small)) / 2 + var(--krds-form-check--button-margin-top));
+  left: calc((var(--krds-form-check--button-size-small) - var(--krds-form-check--checkbox-check-size-small)) / 2);
+  display: inline-flex;
+  width: var(--krds-form-check--checkbox-check-size-small);
+  height: var(--krds-form-check--checkbox-check-size-small);
+  background-color: var(--krds-light-color-text-basic);
+  forced-color-adjust: none;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center center;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center center;
+  mask-size: contain;
+  -webkit-mask-image: url("../../../../../../../vendor/krds/img/component/icon/ico_checkbox_checked.svg");
+  mask-image: url("../../../../../../../vendor/krds/img/component/icon/ico_checkbox_checked.svg");
+  background-color: var(--krds-form-check--checkbox-check-color-element);
 }
