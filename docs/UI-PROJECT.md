@@ -21,7 +21,7 @@
   - `_common/resources/img/ico/ph/` — Phosphor 60개 모양: 선 60개 + 채움(`_fill`) 43개 = 103개. 디자인 파일(WRDS) Phosphor 세트에서 그대로 SVG로 받음(색만 `currentColor`). 화살표처럼 채움 모양이 없는 아이콘은 세트에 있는 것만 넣음. 원본 라이선스 MIT(`Phosphor-LICENSE.txt`). 화면에서 쓴 5개(check, graduation-cap, minus, map-pin, arrow-right) + 비슷한 용도로 쓰일 49개. 2026-12-30 Figma 「프로젝트 스타일가이드」 아이콘 섹션에 있던 6개(chart-bar, certificate, calendar-blank, play-circle, share, megaphone, 선만) 추가 — 스타일가이드 Phosphor 표와 같은 목록.
   - 화면에 직접 그려 넣은 아이콘은 같은 모양의 등록 아이콘으로 대체: CaretRight·ph-caret-right·다음 단계 화살표 → `arrow-right`, 펼침 표시 → `arrow-down`, 홈 → `home_fill`, 체크 → `ph-check`, MapPin → `ph-map-pin`, 버튼 안 화살표 → `ph-arrow-right`.
   - 새 아이콘이 필요하면 Figma 규칙대로 KRDS 아이콘 → Phosphor 순서로 찾고, 공식 패키지가 아니라 디자인 파일 세트에서 SVG로 받아 추가합니다. 선 · 채움은 세트에 실제로 있는 것만 넣습니다.
-- 서체 Pretendard: npm 공식 패키지 `pretendard` 1.3.9(OFL-1.1)의 `dist/web/static/woff2-subset` 9개 굵기를 그대로 `_common/resources/font/`에 넣었습니다(라이선스 `Pretendard-LICENSE.txt` 함께 보관). KRDS의 Pretendard GOV와 같은 subset 방식입니다.
+- 서체 Pretendard: npm 공식 패키지 `pretendard` 1.3.9(OFL-1.1)의 `dist/web/static/woff2-subset`에서 스타일가이드에 있는 굵기 3개(Regular 400 · Bold 700 · ExtraBold 800)만 `_common/resources/font/`에 넣었습니다(라이선스 `Pretendard-LICENSE.txt` 함께 보관). 굵기가 추가되면 같은 패키지에서 해당 파일을 받아 넣고 `krds-base.css`에 `@font-face`를 더합니다. KRDS의 Pretendard GOV와 같은 subset 방식입니다.
 - `krds-base.css`·`krds-base.js`·`krds-display.js`는 26-003 퍼블리싱의 KRDS 기본 보정 파일을 그대로 가져왔습니다(사업 디자인이 아닌 KRDS 사이트 공통 보정).
 - 이벤트 페이지(MBTI 직업 탐색, 진로 행운 타로)는 사이트와 다른 별도 스타일이라 스타일은 `kr/css/event-*.css`로 따로 둡니다. 화면은 `pub/kr/html/event/`에 두고, 서버에서 별도 틀을 쓸지는 개발팀과 정합니다.
 - 서브 레이아웃은 강조형·강조형 타입2·기본형으로 나뉩니다. (자세한 값은 프로젝트 스타일 MD에 정리 예정)

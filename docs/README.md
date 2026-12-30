@@ -212,6 +212,7 @@ PR을 올리거나 `main`에 합칠 때마다 아래에 한 줄씩 남깁니다.
 | 2026-12-30 | UIUX디자인부 | 전체 | 저장소 초기 세팅 — 26-003 특수교육원 개발 서버 구조(`vendor/krds/`, `public-ui/themes/krds-career/pub/`, 퍼블리싱 HTML `pub/kr/html/`), KRDS 원본(krds-uiux 1.1.0), KRDS 기본 보정 파일(26-003), 서브레이아웃 · 공통 조각, 문서(`docs/`) |
 | 2026-12-30 | UIUX디자인부 | `pub/kr/` | 공통 조각 폴더 `html/_inc/` → `kr/tmpl/`로 이름 변경 · html 밖으로 이동 (디자인팀 원본 퍼블리싱의 `kr/tmpl/`과 같은 위치) |
 | 2026-12-30 | UIUX디자인부 | `_common/resources/font/` | Pretendard 1.3.9 웹폰트(woff2 subset 9개 굵기) + OFL 라이선스 추가 |
+| 2026-12-30 | UIUX디자인부 | `_common/resources/font/` · `krds-base.css` | Pretendard GOV 선언을 Pretendard로 교체, 스타일가이드 굵기 3개(400·700·800)만 남기고 나머지 6개 파일 삭제 |
 | 2026-12-30 | UIUX디자인부 | `_common/resources/img/ico/` | 화면에서 쓴 아이콘 추가 — KRDS 시스템 12개(Figma 추출), Phosphor 54개 모양(선 54 + 채움 43 = 97개, 공식 패키지 2.1.1, MIT) |
 | 2026-12-30 | UIUX디자인부 | `_common/resources/img/ico/ph/` | Figma 세트에 없는 채움 아이콘 11개 삭제(check · minus · arrow 계열 · link 계열 · arrows-clockwise · arrow-counter-clockwise의 `_fill`) |
 | 2026-12-30 | UIUX디자인부 | `_common/resources/img/ico/ph/` | Phosphor 97개를 디자인 파일(WRDS) 세트에서 다시 받아 교체(공식 패키지 → 디자인 파일 기준) |
