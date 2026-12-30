@@ -35,7 +35,7 @@ ai-career/
 │  ├─ _common/resources/                   사이트 공통
 │  │  ├─ css/ krds-base.css · krds-custom.css
 │  │  ├─ js/  krds-base.js · krds-display.js · krds-custom.js
-│  │  ├─ font/                             KRDS 외 글꼴
+│  │  ├─ font/                             프로젝트 별도 사용 글꼴
 │  │  └─ img/ common · ico · logo · sns
 │  └─ kr/                                  프로젝트 전용
 │     ├─ css/                              main.css, event-mbti.css …
