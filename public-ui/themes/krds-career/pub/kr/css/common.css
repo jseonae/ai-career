@@ -19,7 +19,7 @@
 .cm-header .inner,
 .cm-footer .inner,
 .cm-page-top .inner,
-.inner.cm-contents {                  /* 본문 영역 : <div class="inner cm-contents"> (한 요소에 두 클래스) */
+.cm-contents .inner {                 /* 본문 영역 : <div class="cm-contents"><div class="inner cm-prose"> */
   width: 100%;
   max-width: calc(var(--cm-inner-width) + var(--cm-inner-side) * 2);
   margin: 0 auto;
