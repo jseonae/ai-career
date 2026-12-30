@@ -84,3 +84,22 @@
 
   [].forEach.call(document.querySelectorAll('.cm-event-link'), init);
 })();
+
+/* --------------------------------------------------------------------------
+   직업 목록 항목 (.cm-job-item) — 펼치기 단추로 아래 내용을 열고 닫음
+   - 단추 : aria-expanded · aria-controls, 숨김 글자 「펼치기 / 접기」를 함께 바꿈
+   -------------------------------------------------------------------------- */
+(function () {
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.cm-job-item-toggle');
+    if (!btn) return;
+    var item = btn.closest('.cm-job-item');
+    var panel = document.getElementById(btn.getAttribute('aria-controls'));
+    var open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    item.classList.toggle('is-open', open);
+    if (panel) panel.hidden = !open;
+    var sr = btn.querySelector('.sr-only');
+    if (sr) sr.textContent = sr.textContent.replace(open ? '펼치기' : '접기', open ? '접기' : '펼치기');
+  });
+})();
