@@ -144,47 +144,91 @@
 .cm-snb a[aria-current="page"]::after {
   background-color: var(--krds-light-color-surface-inverse);
 }
-/* 이벤트 바로가기 (MBTI · 진로 행운 타로) — 한 줄씩 위로 바뀜. 마우스를 올리거나 초점이 가면 멈춤 */
+/* 이벤트 바로가기 (.cm-event-link) — Figma 프로젝트 컴포넌트 「이벤트버튼 롤링」
+   - 헤더 2차 메뉴 줄 오른쪽 끝. 크기 167 × 23
+   - 롤링 : 2.5초마다 MBTI ↔ 타로가 위로 바뀜(0.4초). 움직임은 kr/js/common.js
+   - 펼침 : 마우스를 올리거나 키보드 초점이 들어오면 두 버튼을 나란히(지금 버튼은 오른쪽, 다른 버튼은 왼쪽 · 사이 구분선)
+   - 움직임 줄이기 설정(prefers-reduced-motion)에서는 롤링하지 않음 */
 .cm-event-link {
+  --cm-event-step: 3.1rem;                                  /* 23 + 사이 8 */
+  --cm-event-mbti: linear-gradient(90deg, #1392f4 0%, #8000ff 100%);
+  --cm-event-tarot: linear-gradient(90deg, #822aff 0%, #1f55ea 100%);
+  position: relative;
   overflow: hidden;
-  height: 2.4rem;
+  height: 2.3rem;
+  margin-left: auto;
 }
 .cm-event-link ul {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.8rem;
   margin: 0;
   padding: 0;
   list-style: none;
-  animation: cm-event-roll 8s infinite;
+  transform: translateY(calc(var(--cm-event-index, 0) * var(--cm-event-step) * -1));
 }
-.cm-event-link:hover ul,
-.cm-event-link:focus-within ul {
-  animation-play-state: paused;
+.cm-event-link.is-moving ul {
+  transition: transform .4s ease-in-out;
 }
 .cm-event-link li {
   display: flex;
-  justify-content: flex-end;
-  height: 2.4rem;
+  align-items: center;
+  height: 2.3rem;
 }
 .cm-event-link a {
   display: inline-flex;
   align-items: center;
-  gap: var(--krds-gap-1);
+  gap: 0.2rem;
   font-size: var(--krds-pc-font-size-body-small);
   font-weight: var(--krds-font-weight-bold);
   line-height: 1.5;
-  color: var(--krds-light-color-text-primary);
   text-decoration: none;
 }
+.cm-event-link-txt {
+  background-image: var(--cm-event-mbti);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.cm-event-link .is-tarot .cm-event-link-txt {
+  background-image: var(--cm-event-tarot);
+}
 .cm-event-link a img {
+  flex-shrink: 0;
   width: 2.4rem;
   height: 2.2rem;
 }
-@keyframes cm-event-roll {
-  0%, 42% { transform: translateY(0); }
-  50%, 92% { transform: translateY(-2.4rem); }
-  100% { transform: translateY(0); }
+.cm-event-link .is-clone {
+  visibility: hidden;
+}
+/* 펼침 — 두 버튼을 나란히 */
+.cm-event-link.is-open ul {
+  flex-direction: row;
+  gap: 0;
+  transform: none;
+}
+.cm-event-link.is-open .is-clone {
+  display: none;
+}
+.cm-event-link.is-open li.is-other {
+  order: -1;
+  animation: cm-event-open .25s ease-in-out;
+}
+.cm-event-link.is-open li.is-current::before {
+  content: "";
+  width: 0.1rem;
+  height: 1.2rem;
+  margin: 0 1.6rem;
+  background-color: var(--krds-light-color-divider-gray-light);
+}
+@keyframes cm-event-open {
+  from { opacity: 0; transform: translateX(1.6rem); }
+  to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cm-event-link ul { animation: none; }
+  .cm-event-link.is-moving ul,
+  .cm-event-link.is-open li.is-other { transition: none; animation: none; }
 }
 /* 메인 화면 헤더 */
 .cm-is-main .cm-header {
