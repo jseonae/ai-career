@@ -993,6 +993,54 @@
   margin-top: var(--krds-gap-5);
 }
 
+/* 02~04 타이포 · 간격 · 모서리 변수 이름 (누르면 복사) */
+.sg-var-copy {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 0.2rem 0.8rem;
+  border: 0.1rem solid var(--krds-color-light-primary-20);
+  border-radius: 0.4rem;
+  background-color: var(--krds-color-light-primary-5);
+  color: var(--krds-color-light-primary-60);
+  text-align: left;
+  cursor: copy;
+}
+.sg-var-copy code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 1.3rem;
+  overflow-wrap: anywhere;
+}
+.sg-var-copy:hover,
+.sg-var-copy:focus-visible {
+  border-color: var(--krds-color-light-primary-60);
+  background-color: var(--krds-color-light-primary-10);
+}
+.sg-var-copy--sm {
+  display: flex;
+  width: fit-content;
+  padding: 0.1rem 0.6rem;
+}
+.sg-var-copy--sm + .sg-var-copy--sm {
+  margin-top: 0.4rem;
+}
+.sg-var-copy--sm code {
+  font-size: 1.2rem;
+}
+.sg-var-note {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 1.2rem;
+  color: var(--krds-light-color-text-subtle);
+}
+.sg-table--var th:nth-child(n) { width: auto; }
+.sg-table--var th:nth-child(1) { width: 24%; }
+.sg-table--var th:nth-child(2) { width: 30%; }
+.sg-table--var th:nth-child(3) { width: 10%; }
+.sg-table--token.sg-table--var th:nth-child(5) { width: 10%; }
+.sg-table--typo th:nth-child(1) { width: 16%; }
+.sg-table--typo th:nth-child(2) { width: 32%; }
+
 /* ==========================================================================
    견본 상태 고정 (자동 생성) — 원본 CSS의 :hover · :active · :focus 규칙을 그대로 복사해
    .sg-hover · .sg-pressed · .sg-focus 클래스로 바꿨습니다. 원본 규칙이 바뀌면 다시 만듭니다.
