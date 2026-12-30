@@ -42,14 +42,14 @@ ai-career/
 │     ├─ js/                               main.js …
 │     ├─ img/ main …
 │     ├─ video/
+│     ├─ tmpl/                             공통 조각 (확인용)
+│     │  ├─ header.html                    공통 머리(헤더 · 전체메뉴 · 설정 창) → 서버 chrome.html
+│     │  ├─ footer.html                    공통 푸터                           → 서버 chrome.html
+│     │  ├─ include.js                     머리 · 푸터를 화면에 붙이는 확인용 스크립트
+│     │  └─ page-top.html                  페이지 타이틀 공통 마크업 견본 (타입별 모양은 CSS)
 │     └─ html/                             퍼블리싱 HTML
 │        ├─ index.html                     메인 화면
 │        ├─ sub-layout.html                서브레이아웃 — 새 서브 화면은 복사해서 시작
-│        ├─ _inc/
-│        │  ├─ header.html                 공통 머리(헤더 · 전체메뉴 · 설정 창) → 서버 chrome.html
-│        │  ├─ footer.html                 공통 푸터                           → 서버 chrome.html
-│        │  ├─ include.js                  머리 · 푸터를 화면에 붙이는 확인용 스크립트
-│        │  └─ page-top.html               페이지 타이틀 공통 마크업 견본 (타입별 모양은 CSS)
 │        ├─ sub01/                         1차 메뉴: 진로 진단
 │        ├─ sub02/                         1차 메뉴: 직업 알아보기
 │        ├─ sub03/                         1차 메뉴: 진학 정보
@@ -85,7 +85,7 @@ ai-career/
 
 | 우리가 만드는 것 (`pub/kr/html/`) | 서버에서 들어가는 곳 (CMS 템플릿) |
 |---|---|
-| `_inc/header.html` · `_inc/footer.html` | `fragments/chrome.html` (모든 화면 공통) |
+| `kr/tmpl/header.html` · `kr/tmpl/footer.html` | `fragments/chrome.html` (모든 화면 공통) |
 | 메인 화면 | `pages/preview.html` (메인) |
 | 서브 화면의 `content:start` ~ `content:end` 사이 (페이지 타이틀 포함) | `pages/preview.html` 본문 자리 — CMS 콘텐츠 또는 기능 화면 |
 | 공지사항 목록 · 상세 (`sub04_01`, `sub04_01_view`) | `pages/board-list.html` · `board-post.html` |
@@ -95,14 +95,14 @@ ai-career/
 ## 작성 규칙
 
 1. **새 서브 화면은 서브레이아웃(`sub-layout.html`)을 복사해서 시작합니다.** CSS · JS 불러오는 순서와 페이지 타이틀 · 본문 자리가 이미 들어 있습니다.
-2. **머리 · 푸터는 `_inc/` 파일 하나만 고칩니다.** 화면마다 복사하지 않습니다.
+2. **머리 · 푸터는 `kr/tmpl/` 파일 하나만 고칩니다.** 화면마다 복사하지 않습니다.
 3. **본문은 `<!-- content:start -->` ~ `<!-- content:end -->` 사이에만 씁니다.**
 4. **데이터로 채울 자리는 주석으로 표시합니다.** 예) `<!-- data: 공지사항 최근 3건 -->`
 5. **경로는 루트 절대경로로 씁니다.** `/vendor/…`, `/public-ui/…` — 개발팀은 `@{/…}`로 감싸기만 하면 됩니다.
 6. **스타일 · 스크립트는 파일에만 씁니다.** 화면 안 `<style>` · 인라인 `style=""` · `<script>` 코드는 쓰지 않습니다.
 7. **게시판은 공지사항 목록 · 상세(`sub04/sub04_01`, `sub04_01_view`) 한 쌍을 기준으로 만듭니다.** 26-003 게시판 마크업을 유지하고, 다른 게시판도 같은 틀을 씁니다.
 8. **화면 ID를 맨 위 주석에 적습니다.** 화면 이름 · 서버 틀(preview / board)도 같이 적습니다.
-9. **페이지 타이틀은 공통 마크업 하나로 쓰고, 디자인은 CSS로 나눕니다.** 개발팀은 타이틀을 템플릿 조각으로 만들어 CMS 메뉴 데이터(메뉴 이름 · 설명 등)를 채웁니다. 그래서 모든 화면이 `_inc/page-top.html`의 같은 구조를 복사해 `content:start` 바로 아래에 두고 문구만 바꿉니다. 타입은 수정자 클래스(`cm-page-top--emphasis` / `--emphasis2` / `--basic`) 하나로 구분하고, 모양 차이는 `krds-custom.css`에서만 처리합니다. 타입 전용 래퍼를 만들거나 화면마다 구조를 바꾸지 않습니다. 브라우저 탭 제목(`<title>`)은 서버가 메뉴 이름으로 만듭니다.
+9. **페이지 타이틀은 공통 마크업 하나로 쓰고, 디자인은 CSS로 나눕니다.** 개발팀은 타이틀을 템플릿 조각으로 만들어 CMS 메뉴 데이터(메뉴 이름 · 설명 등)를 채웁니다. 그래서 모든 화면이 `kr/tmpl/page-top.html`의 같은 구조를 복사해 `content:start` 바로 아래에 두고 문구만 바꿉니다. 타입은 수정자 클래스(`cm-page-top--emphasis` / `--emphasis2` / `--basic`) 하나로 구분하고, 모양 차이는 `krds-custom.css`에서만 처리합니다. 타입 전용 래퍼를 만들거나 화면마다 구조를 바꾸지 않습니다. 브라우저 탭 제목(`<title>`)은 서버가 메뉴 이름으로 만듭니다.
 
 ### 파일 이름 — 메뉴 뎁스 구조
 
@@ -171,7 +171,7 @@ ai-career/
 
 1. 이미 있는 공통 스타일 · 컴포넌트로 되는지 먼저 확인 → `_common/resources/css/krds-custom.css`
 2. KRDS 모양을 바꿔야 하면 `vendor/krds/`는 두고 `krds-custom.css`에서 덮어쓰기
-3. 모든 화면 공통 마크업(머리 · 푸터 · 설정 창) → `pub/kr/html/_inc/`
+3. 모든 화면 공통 마크업(머리 · 푸터 · 설정 창) → `pub/kr/tmpl/`
 4. 프로젝트 전용 스타일 · 동작 → `kr/css/`, `kr/js/`
 5. 이벤트 페이지는 사이트 스타일과 섞지 않고 `kr/css/event-*.css`
 6. `vendor/krds/`나 `krds-base.*`를 꼭 고쳐야 하면 멈추고 확인한 뒤, 고친 내용을 `docs/UI-PROJECT.md`에 기록
@@ -210,3 +210,4 @@ PR을 올리거나 `main`에 합칠 때마다 아래에 한 줄씩 남깁니다.
 | 날짜 | 작업자 | 화면·폴더 | 변경 내용 |
 |---|---|---|---|
 | 2026-12-30 | UIUX디자인부 | 전체 | 저장소 초기 세팅 — 26-003 특수교육원 개발 서버 구조(`vendor/krds/`, `public-ui/themes/krds-career/pub/`, 퍼블리싱 HTML `pub/kr/html/`), KRDS 원본(krds-uiux 1.1.0), KRDS 기본 보정 파일(26-003), 서브레이아웃 · 공통 조각, 문서(`docs/`) |
+| 2026-12-30 | UIUX디자인부 | `pub/kr/` | 공통 조각 폴더 `html/_inc/` → `kr/tmpl/`로 이름 변경 · html 밖으로 이동 (디자인팀 원본 퍼블리싱의 `kr/tmpl/`과 같은 위치) |
